@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rationnement des ruminants</title>
+<meta name="description" content="Rationnement des vaches laitières d’après les tables INRA 2018 : besoins, aliments, coût, analyse technique.">
+<meta name="theme-color" content="#2ea3c7">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--teal:#2ea3c7;--nav:#33566f;--or:#f5a000;--bg:#fff;--ink:#333;--mute:#6b7378;--line:#d5d9dc;--head:#e6e9ea;--red:#e5533d;--blue:#3b8be0;--bad:#d03b2c;--green:#8db600;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161c20;--ink:#e6eaec;--mute:#9aa5ab;--line:#33404700;--line:#334047;--head:#222c31;--bad:#ff7d6e}}
+:root[data-theme="dark"]{--bg:#161c20;--ink:#e6eaec;--mute:#9aa5ab;--line:#334047;--head:#222c31;--bad:#ff7d6e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:var(--teal);color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.logo{font:700 26px/1 Georgia,serif}.sub{font-size:15px;letter-spacing:.14em;border-top:2px solid #fff;border-bottom:2px solid #fff;padding:4px 0}
+.mbar{background:#3d474d;padding:0 8px}.mbar button{background:none;border:0;color:#fff;font:inherit;padding:12px 8px}
+nav{display:none;position:absolute;z-index:10;left:0;width:290px;background:var(--nav);color:#fff;padding:10px 0 20px;box-shadow:0 6px 16px rgba(0,0,0,.35)}nav.on{display:block}
+nav b{display:block;padding:14px 18px 4px;font-size:14px;letter-spacing:.03em}
+nav a{display:block;padding:9px 18px 9px 40px;font-size:14px;cursor:pointer}nav a:hover,nav a:focus-visible{background:var(--or)}
+.crumb{padding:12px 16px;color:var(--mute)}.crumb b{color:var(--ink)}
+.tools{display:flex;gap:6px;justify-content:flex-end;padding:0 16px 8px;flex-wrap:wrap}
+.tools button{background:var(--head);border:0;border-radius:4px;padding:9px 12px;font:inherit;color:var(--ink)}.tools button:disabled{color:var(--mute)}
+.tw{overflow-x:auto;padding:0 16px 30px}table{border-collapse:collapse;width:100%;min-width:560px}
+th{background:var(--head);text-align:left;padding:10px;font-size:13px}td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td button{background:none;border:0;font-size:18px;padding:8px;color:var(--ink)}td .o{font:inherit;color:var(--ink);text-align:left;text-decoration:underline;font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 14px;z-index:20}.ov[hidden]{display:none}
+.box{background:var(--bg);border:5px solid var(--teal);border-radius:8px;max-width:1000px;margin:0 auto;padding:6px 18px 18px;position:relative}
+.box h2{font:400 20px system-ui,sans-serif;margin:14px 0 10px}.x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:30px;color:var(--ink)}
+.f{display:grid;grid-template-columns:1fr 140px;gap:10px;align-items:center;margin:9px 0}.f.w{grid-template-columns:1fr 1.2fr}
+label{font-size:14px}label i{color:var(--bad);font-style:normal}
+input,select{width:100%;padding:9px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+input.err{border:2px solid var(--bad)}.et{grid-column:2;font-size:13px;color:var(--bad);margin-top:-6px}.et[hidden]{display:none}
+.dd{display:flex;gap:6px}.dd button{width:42px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font-size:18px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:14px 0 6px}.tabs button{background:none;border:0;padding:11px 12px;font:inherit;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}.bang{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;text-align:center;line-height:18px;font-weight:700;margin-left:4px}.bang[hidden]{display:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+h3{font:400 15px system-ui,sans-serif;margin:12px 0 4px}.lg{display:inline-flex;gap:16px;font-size:12px;margin-left:12px;color:var(--mute)}.lg b{display:inline-block;width:30px;height:12px;border-radius:3px;vertical-align:middle;margin-left:6px}
+svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:10px;align-items:center;margin:12px 0}.sw input{width:22px;height:22px}
+.bt table{min-width:0}.bt td:last-child{text-align:right;font-weight:700}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.acts button{padding:10px 22px;border-radius:20px;font:inherit}
+#dok{background:var(--teal);color:#fff;border:1px solid var(--teal)}#dok:disabled{background:#b9c2c6;border-color:#b9c2c6}#dno2{background:none;border:1px solid var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.addb{display:flex;gap:8px}.addb select{flex:1}.btn2{background:var(--teal);color:#fff;border:0;border-radius:4px;padding:10px 14px;font:inherit}
+#rt input{width:84px}#rt td small{display:block;color:var(--mute);font-size:12px}#rt .rm{font-size:20px;padding:6px 10px;background:none;border:0;color:var(--ink)}
+.cov{font-weight:700}.cov.ok{color:#2e7d4f}.cov.warn{color:#c27c0e}.cov.bad{color:var(--bad)}
+.vd{margin:12px 0;padding:12px;border-left:6px solid var(--line);background:var(--head)}.vd.ok{border-color:#2e7d4f}.vd.warn{border-color:#c27c0e}.vd.bad{border-color:var(--bad)}.vd b{display:block;font-size:16px}
+.sec td{background:var(--head);font-weight:700;font-size:13px;padding:6px 10px}
+.gj{position:relative;height:10px;background:var(--head);border-radius:5px;margin:2px 0 3px;min-width:90px}.gj i{display:block;height:100%;border-radius:5px}
+.gj i.ok{background:#2e7d4f}.gj i.warn{background:#c27c0e}.gj i.bad{background:var(--bad)}.gj s{position:absolute;left:80%;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.sb{position:fixed;left:0;right:0;bottom:0;display:flex;gap:18px;justify-content:center;background:var(--bg);border-top:2px solid var(--teal);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5;font-size:14px}.sb[hidden]{display:none}
+.band{display:block;width:100%;text-align:left;background:var(--head);border:0;border-left:5px solid var(--teal);padding:11px 12px;font:600 14px system-ui,sans-serif;color:var(--ink);margin-bottom:10px}
+.bar2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.btn2.or{background:var(--or);color:#000}.btn3{background:none;border:1.5px solid var(--teal);color:var(--ink);border-radius:4px;padding:9px 12px;font:inherit}
+.dirty{background:var(--or);color:#000;padding:9px 12px;border-radius:4px;font-weight:600;margin:6px 0}.dirty[hidden]{display:none}
+#rtab{min-width:800px}#rt input[type=checkbox]{width:22px;height:22px}#rt input[type=number]{width:70px;padding:7px}#rt input:disabled{background:var(--head)}
+#rtf td{font-weight:700;background:var(--head);padding:8px 10px}
+.flt{margin:6px 0 10px}.flt label{display:inline-flex;gap:6px;align-items:center;margin-right:14px}.flt input{width:auto}
+#atab{min-width:620px}#atab tr[data-a]{cursor:pointer}#atab tr.sel td{background:var(--or);color:#000}
+.sw2{display:inline-flex;align-items:center;gap:8px;padding:8px 4px;font-size:14px;color:var(--ink)}.sw2 input{width:22px;height:22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.cards div{background:var(--head);padding:10px;border-radius:4px}.cards small{display:block;color:var(--mute);font-size:12px;min-height:30px}.cards b{font-size:22px}
+.bar3{display:grid;grid-template-columns:120px 1fr 56px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar3 .gj{margin:0}
+#stab td,#stab th{padding:7px 8px;font-size:14px}#stab tr.m td{background:var(--head)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.tile{background:var(--head);border:0;border-right:8px solid var(--line);padding:12px 14px;font:inherit;color:var(--ink);border-radius:4px}
+.tile.on{outline:2px solid var(--teal)}.tile.s0{border-right-color:#2e7d4f}.tile.s1{border-right-color:#c27c0e}.tile.s2{border-right-color:var(--bad)}.tile.s9{color:var(--mute)}
+.crt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}.crt b{font-size:19px;text-align:right}.crt small{color:var(--mute)}.st0{color:#2e7d4f}.st1{color:#c27c0e}.st2{color:var(--bad)}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0}.ctl label{margin:0;color:var(--ink)}.ctl input{width:80px}
+.pf{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.pf select{width:auto;min-width:120px}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.gauge{background:var(--head);padding:10px;border-radius:4px;text-align:center}.gauge b{display:block;font-size:22px}.gauge small{display:block;color:var(--mute);font-size:12px}.gauge small.st0{color:#2e7d4f}.gauge small.st1{color:#c27c0e}.gauge small.st2{color:var(--bad)}.st9{color:var(--mute)}
+#fcb h2{margin:6px 0}#fcb table{margin:8px 0}#fcb tr.tot td{font-weight:700;background:var(--head)}#fcb .ent{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mute);font-size:14px}
+@media print{:root{--bg:#fff;--ink:#000;--head:#eee;--line:#999;--mute:#444;--card:#fff}body{background:#fff;color:#000}body>*:not(#fic){display:none!important}#fic{position:static;background:none;padding:0;overflow:visible}#fic .box{border:0;max-width:none;margin:0;padding:0}#fic .x,.noprint{display:none!important}#fcb table{min-width:0}}
+.tools .imp{background:var(--head);border-radius:4px;padding:9px 12px;cursor:pointer}#impmsg{padding:0 16px 6px;display:block;min-height:1.2em}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">Rationnement</div><div class="sub">création du contexte et définition des objectifs</div></div>
+<div class="mbar"><button id="menu">≡ Menu</button></div>
+<nav id="nav">
+ <b>TABLE D’ALIMENTS</b><a>Gestion des tables</a><a>Mise à jour des tables</a><a>Recherche d’un aliment</a>
+ <b>RATION</b><a id="goList" tabindex="0">Rations</a>
+ <b>ADMINISTRATION</b><a>Catégories animales</a><a>Caractéristiques d’aliments</a><a>Données régionales</a>
+</nav>
+<div class="crumb lv">Accueil › <b>Liste des rations</b></div>
+<div class="tools lv" role="toolbar"><button id="nouv">＋ Nouvelle ration</button><button id="exp">Exporter</button><label class="imp">Importer<input type="file" id="imp" accept="application/json" hidden></label><button disabled>⇄ Comparer</button><button disabled>▦ Stock</button></div>
+<span class="hint lv" id="impmsg" role="status"></span>
+<div class="tw lv"><table><thead><tr><th>Action</th><th>Ration ↑</th><th>Catégories animales</th><th>Mise à jour ↓</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+<div id="rv" hidden>
+ <div class="crumb"><a id="bk" role="button" tabindex="0" style="cursor:pointer;text-decoration:underline">Liste des rations</a> › <b>Détail ration</b></div>
+ <div style="padding:0 16px 76px">
+  <div class="f w" style="margin:0 0 8px"><label for="rn">Nom <i>*</i></label><input id="rn" autocomplete="off"></div>
+  <div class="f w" style="margin:0 0 8px"><label for="rc">Commentaire</label><input id="rc" autocomplete="off"></div>
+  <button class="band" id="s1"></button>
+  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2 or" id="acost">Au moindre coût</button><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
+  <div class="dirty" id="dirty" hidden></div>
+  <div id="syn" hidden></div>
+  <h3>Ration troupeau</h3>
+  <div class="flt">Exprimées en <label><input type="radio" name="un" value="mb" checked> MB</label><label><input type="radio" name="un" value="ms"> MS</label><label><input type="radio" name="un" value="mix"> MS pour les fourrages, MB pour les concentrés et minéraux</label></div>
+  <div class="ctl"><label for="rf">% de refus</label><input id="rf" type="number" min="0" max="50" step="1" value="0"><span>% de CI : <b id="rci">–</b></span></div>
+  <p class="hint" id="refms"></p>
+  <div class="tw" style="padding:0"><table id="rtab"><thead><tr><th></th><th>Aliment</th><th>À calc.</th><th>Quantité (kg)</th><th>Équivalent (kg)</th><th>Kg MB troupeau</th><th>Kg min</th><th>Kg max</th><th>% MS</th><th>UFL/kg</th><th>UFV/kg</th><th>PDI/kg</th><th>BPR/kg</th><th>Prix (DH par tonne)</th><th></th></tr></thead><tbody id="rt"></tbody><tfoot id="rtf"></tfoot></table></div>
+  <h3>Bilan</h3><div id="bil"></div><div class="sb" id="sb" hidden></div>
+ </div>
+</div>
+<div class="ov" id="fic" hidden><div class="box" role="dialog" aria-labelledby="ft"><button class="x" id="fcx" aria-label="Fermer">×</button><div id="fcb"></div>
+ <div class="acts noprint"><a class="btn3" id="fwa" target="_blank" rel="noopener" style="text-decoration:none">Envoyer par WhatsApp</a><button class="btn3" id="fcp">Copier le texte</button><button class="btn2" id="fpr">Imprimer / PDF</button></div>
+ <details class="noprint"><summary>Texte à copier</summary><textarea id="ftx" readonly rows="9" style="min-height:0"></textarea></details>
+ <p class="hint noprint">« Imprimer / PDF » ouvre la boîte d’impression du téléphone : choisis « Enregistrer au format PDF » pour garder la fiche.</p>
+</div></div>
+<div class="ov" id="eco" hidden><div class="box" role="dialog" aria-labelledby="et"><button class="x" id="ecx" aria-label="Fermer">×</button><h2 id="et">Analyse économique de la ration</h2><div id="ecb"></div></div></div>
+<div class="ov" id="stk" hidden><div class="box" role="dialog" aria-labelledby="skt"><button class="x" id="skx" aria-label="Fermer">×</button><h2 id="skt">Gestion des rations et prévisions des stocks</h2>
+ <div class="f"><label for="sj">Nombre de jours</label><input id="sj" type="number" min="1" value="30"></div><div id="skb"></div></div></div>
+<div class="ov" id="tec" hidden><div class="box" role="dialog" aria-labelledby="tt"><button class="x" id="tcx" aria-label="Fermer">×</button><h2 id="tt">Analyse technique de la ration</h2>
+ <p class="hint" id="tcn"></p><div class="tiles" id="tiles"></div><div id="tpan"></div>
+</div></div>
+<div class="ov" id="sol" hidden><div class="box" role="dialog" aria-labelledby="sot"><button class="x" id="sox" aria-label="Fermer">×</button><h2 id="sot">Choisissez une solution</h2>
+ <div class="tw" style="padding:0"><table id="stab"></table></div>
+ <p class="hint">Quantités en kg brut par vache et par jour. Solution n°1 : couvre l’énergie et les PDI. Solution n°2 : les couvre au moindre coût (prix requis pour les aliments « À calc. »).</p>
+ <div class="acts"><button class="btn3" id="sn1">Choisir la solution n°1</button><button class="btn2" id="sn2">Choisir la solution n°2</button></div>
+</div></div>
+<div class="ov" id="adl" hidden><div class="box" role="dialog" aria-labelledby="adt"><button class="x" id="adx" aria-label="Fermer">×</button><h2 id="adt">Ajout d’aliments à la ration</h2>
+ <div class="flt"><label><input type="radio" name="at" value="f" checked> 🌿 Fourrages</label><label><input type="radio" name="at" value="c"> 🌾 Concentrés</label><label><input type="radio" name="at" value="m"> 💎 Minéraux et vitamines</label></div>
+ <input id="aq" type="search" placeholder="Code ou libellé" aria-label="Rechercher un aliment">
+ <p class="hint">Touche une ligne pour la sélectionner. La sélection reste quand tu changes de catégorie.</p>
+ <button class="btn3" id="mnew" hidden>＋ Créer un produit minéral ou vitaminé</button>
+ <div id="mform" hidden><h3>Nouveau produit minéral ou vitaminé</h3>
+  <div class="f w"><label for="mn_n">Nom</label><input id="mn_n" autocomplete="off"></div>
+  <div class="f"><label for="mn_ca">Calcium total (g/kg)</label><input id="mn_ca" type="number"></div>
+  <div class="f"><label for="mn_cc">Absorption du calcium (%)</label><input id="mn_cc" type="number"></div>
+  <div class="f"><label for="mn_p">Phosphore total (g/kg)</label><input id="mn_p" type="number"></div>
+  <div class="f"><label for="mn_pc">Absorption du phosphore (%)</label><input id="mn_pc" type="number"></div>
+  <div class="f"><label for="mn_mg">Magnésium total (g/kg)</label><input id="mn_mg" type="number"></div>
+  <div class="f"><label for="mn_na">Sodium total (g/kg)</label><input id="mn_na" type="number"></div>
+  <p class="hint">Teneurs : étiquette du produit. Coefficients d’absorption : à saisir, car les tables imprimées de tes deux livres ne les donnent pas pour les minéraux. Laisse vide un élément que le produit n’apporte pas.</p>
+  <div class="acts"><button class="btn3" id="mn_no">Annuler</button><button class="btn2" id="mn_ok">Enregistrer</button></div></div>
+ <div class="tw" style="padding:0"><table id="atab"><thead><tr><th></th><th>Code</th><th>Libellé</th><th>MS %</th><th>UFL</th><th>UFV</th><th>PDI</th><th>UEL</th><th>P abs</th><th>Ca abs</th></tr></thead><tbody id="atb"></tbody></table></div>
+ <div class="acts"><button class="btn3" id="ano">Annuler</button><button class="btn2" id="aok">Ajouter (0)</button></div>
+</div></div>
+<div class="ov" id="dlg" hidden><div class="box" role="dialog" aria-labelledby="dt">
+ <button class="x" id="dno" aria-label="Fermer">×</button><h2 id="dt">Nouveau contexte</h2>
+ <div class="f w"><label for="dn">Nom</label><input id="dn" class="err" autocomplete="off"></div>
+ <div class="f w"><label for="dd">Date du contexte</label><div class="dd"><input id="dd" type="date"><button id="ddr" aria-label="Date d’aujourd’hui">↻</button></div></div>
+ <div class="f w"><label for="dc">Catégorie animale</label><select id="dc"></select></div>
+ <p class="hint" id="soon" hidden>Les champs de cette catégorie seront ajoutés ensuite.</p>
+ <div id="vl" hidden>
+  <div class="tabs"><button id="t1" class="on">Troupeau</button><button id="t2">Objectif de rationnement<span class="bang" id="bang">!</span></button></div>
+  <div class="cols"><div>
+   <div id="p1"></div>
+   <div id="p2" hidden></div>
+  </div><div>
+   <h3>Production laitière <span class="lg">Primipare<b style="background:var(--red)"></b>Multipare<b style="background:var(--blue)"></b></span></h3>
+   <svg id="g1" viewBox="0 0 340 190" role="img" aria-label="Production laitière potentielle"></svg>
+   <h3>Capacité d’ingestion (UEL) <span class="lg">Primipare<b style="background:var(--red)"></b>Multipare<b style="background:var(--blue)"></b></span></h3>
+   <svg id="g2" viewBox="0 0 340 190" role="img" aria-label="Capacité d’ingestion"></svg>
+   <p class="hint">Équations 17.1, 17.2 et 17.36 de l’INRA 2018, par semaine de lactation. Lait au pic estimé à partir du lait sur 305 jours.</p>
+  </div></div>
+ </div>
+ <div class="acts"><button id="dno2">Annuler</button><button id="dok" disabled>Créer</button></div>
+</div></div>
+<script>
+const $=s=>document.getElementById(s),n=id=>parseFloat($(id).value)||0,E=Math.exp,f=(x,d=1)=>x.toFixed(d).replace(".",",");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fd=s=>s.split("-").reverse().join("/"),today=()=>new Date().toISOString().slice(0,10);
+const fl=(id,l,v,req)=>`<div class="f"><label for="${id}">${l}${req?" <i>*</i>":""}</label><input id="${id}" type="number" step="any" value="${v}"${req?' placeholder="Obligatoire"':""}></div>${req?`<div class="et" id="e_${id}" hidden>Ce champ est obligatoire.</div>`:""}`;
+$("p1").innerHTML=[["eff","Effectif",1],["L","Lait potentiel 305 jours (kg/VL/an)",10000],["pv","Poids vif (kg)",650],["pp","% primipares",30],["nec","Note d’état",2.5],["tb","TB annuel (g/kg)",40],["tp","TP annuel (g/kg)",33]].map(a=>fl(...a)).join("")+
+ `<div class="f"><label for="act">Activité</label><select id="act"><option value="0.95">Stabulation entravée</option><option value="1" selected>Stabulation libre</option><option value="1.1">Pâturage de plaine</option><option value="1.2">Pâturage vallonné</option><option value="1.3">Pâturage de montagne</option></select></div>`+
+ [["temp","Température ambiante (°C)",15],["necv","Note d’état au vêlage",3],["ivv","Intervalle vêlage-vêlage (jours)",400],["pvv","Poids du veau à la naissance (kg)",40],["age","Âge au vêlage (mois)",65]].map(a=>fl(...a)).join("");
+$("p2").innerHTML=fl("lo","Lait objectif 305 jours (kg/VL/an)",9000)+fl("st","Stade moyen (mois)","",1)+`<p class="hint" id="pot"></p>`+fl("ld","Lait objectif (kg/VL/jour)","",1)+
+ `<div class="sw"><input id="semi" type="checkbox"><label for="semi">Ration semi-complète</label></div>`+fl("ecart","Écart aux variations des réserves (UFL/jour)",0)+fl("mgb","Besoin en magnésium (g/j), facultatif","")+fl("nab","Besoin en sodium (g/j), facultatif","")+
+ `<div class="f"><label for="strat">Stratégie</label><select id="strat"><option>À définir</option></select></div><h3>Besoins du jour</h3><div id="bes" class="hint bt"></div>`;
+function PL(sl,pic,pr){const sg=Math.max(0,sl+1-13),g=pr?0.69*E(-0.16*(45-sg)):0.5*E(-0.12*(45-sg));
+ return Math.max(0,pic*(pr?-0.55+1.66*E(-0.0065*sl)-0.72*E(-0.44*sl)-g:-0.83+1.92*E(-0.0083*sl)-0.74*E(-0.88*sl)-g))}
+const pic=pr=>n("L")*(pr?0.0038:0.00435);
+function CI(sl,pr){const sg=Math.max(0,sl+1-13),a=pr?0.6:0.7,age=pr?26:n("age"),il=a+(1-a)*(1-E(-0.25*sl)),ig=0.8+0.2*(1-E(-0.25*Math.max(0,40-sg))),im=-0.1+1.1*(1-E(-0.08*age));
+ return(14.25+0.015*(n("pv")-600)+0.11*PL(sl,pic(pr),pr)+(2.5-n("nec")))*il*ig*im}
+function chart(id,fn,y0,y1,step){const W=340,H=190,l=34,r=8,t=10,b=24,X=s=>l+(W-l-r)*(s-1)/48,Y=v=>H-b-(H-t-b)*(v-y0)/(y1-y0);let h="";
+ for(let v=y0;v<=y1;v+=step)h+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-5}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${v}</text>`;
+ for(let s=1;s<=49;s+=12)h+=`<text x="${X(s)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--mute)">${s}</text>`;
+ [[true,"--red"],[false,"--blue"]].forEach(([pr,c])=>{let d="";for(let s=1;s<=49;s++)d+=(s>1?"L":"M")+X(s).toFixed(1)+" "+Y(Math.min(y1,Math.max(y0,fn(s,pr)))).toFixed(1);h+=`<path d="${d}" fill="none" stroke="var(${c})" stroke-width="2.5"/>`});$(id).innerHTML=h}
+const GM=[[22,0,0],[26,1.9,1.5],[30,3.8,2.8],[35,6.7,4.2],[39,9.7,5.3],[45,9.7,5.3]];
+function gi(sg,k){for(let i=1;i<GM.length;i++)if(sg<=GM[i][0]){const a=GM[i-1],b=GM[i];return a[k]+(b[k]-a[k])*(sg-a[0])/(b[0]-a[0])}return GM[GM.length-1][k]}
+function calcBes(){if($("st").value===""||$("ld").value==="")return null;
+ const pv=n("pv"),l=n("ld"),ag=n("age")+n("st"),sl=Math.max(1,n("st")*4.33),sg=Math.max(0,sl-(n("ivv")-282)/7),pp=n("pp")/100,pvv=n("pvv"),ef=0.67,
+ ci=pp*CI(sl,true)+(1-pp)*CI(sl,false),msi=ci/0.85,gr=ag<40,
+ uE=0.0536*Math.pow(pv,0.75)*n("act"),uC=gr?3.14-0.077*ag:0,uL=l*(0.42+0.0053*(n("tb")-40)+0.0032*(n("tp")-31)),uG=sg>0?0.000695*pvv*E(0.116*sg):0,uR=n("ecart");
+ return{u:uE+uC+uL+uG+uR,uE,uC,uL,uG,uR,ci,msi,sg,
+ pd:0.312*pv+0.2*Math.pow(pv,0.6)/ef+msi*5*(0.57+0.0074*280)/ef+(gr?(270-6.66*ag)/ef:0)+l*n("tp")/ef+(sg>0?0.0448*pvv*E(0.111*sg)/ef:0),
+ ca:0.663*msi+0.008*pv+1.25*l+gi(sg,1)+(gr?-0.189*ag+8.03:0),ph:0.83*msi+0.002*pv+0.9*l+gi(sg,2)+(gr?-0.112*ag+4.76:0)}}
+function bes(){const el=$("bes"),b=calcBes();if(!b){el.textContent="Renseigne le stade et le lait objectif.";return}
+ el.innerHTML=`<table><tr><td>Énergie (UFL/j)</td><td>${f(b.u,2)}</td></tr><tr><td>PDI (g/j)</td><td>${f(b.pd,0)}</td></tr><tr><td>Calcium absorbable (g/j)</td><td>${f(b.ca)}</td></tr><tr><td>Phosphore absorbable (g/j)</td><td>${f(b.ph)}</td></tr><tr><td>MS ingérée estimée (kg/j)</td><td>${f(b.msi)}</td></tr><tr><td>Semaine de gestation</td><td>${b.sg>0?f(b.sg,0):"non gestante"}</td></tr></table><p class="hint">Énergie : entretien ${f(b.uE,2)} + lait ${f(b.uL,2)} + gestation ${f(b.uG,2)} + croissance ${f(b.uC,2)} + réserves ${f(b.uR,2)}. Ingestion = capacité d’ingestion ÷ 0,85 UEL/kg MS ; MOND 280 g/kg MS ; efficacité des PDI 0,67.</p>`}
+function tab(k){["1","2"].forEach(i=>{$("t"+i).classList.toggle("on",i==k);$("p"+i).hidden=i!=k})}
+const IDS=["eff","L","pv","pp","nec","tb","tp","act","temp","necv","ivv","pvv","age","lo","st","ld","ecart","mgb","nab","strat"],DEFV={};IDS.forEach(i=>DEFV[i]=$(i).value);
+let R=[{n:"Démo 3R",d:"2026-11-14",c:"Vache laitière",v:"vl",vals:{st:"6",ld:"30"},ali:{FE4720:22,FF3330:4,CC0010:4,CX0240:3.5,CS0010:1.5},cfg:{CC0010:{c:true,mn:"",mx:""},CX0240:{c:true,mn:"",mx:""}}},{n:"Maïs herbe",d:"2026-11-08",c:"Vache laitière",v:"vl",vals:{st:"4",ld:"35"}},{n:"Test ration",d:"2026-11-08",c:"Vache laitière",v:"vl",vals:{st:"8",ld:"28"}}],ei=null;
+try{const s=JSON.parse(localStorage.getItem("rat_list"));if(Array.isArray(s))R=s}catch(e){}
+const sv=()=>{try{localStorage.setItem("rat_list",JSON.stringify(R))}catch(e){}};
+function rows(){$("rows").innerHTML=R.length?R.map((r,i)=>`<tr><td><button data-x="${i}" aria-label="Supprimer ${esc(r.n)}">🗑</button><button data-c="${i}" aria-label="Dupliquer ${esc(r.n)}">⧉</button></td><td><button class="o" data-o="${i}">${esc(r.n)}</button></td><td>${esc(r.c)}</td><td>${fd(r.d)}</td></tr>`).join(""):'<tr><td colspan="4" class="hint">Aucune ration.</td></tr>'}
+function chk(){const nm=$("dn").value.trim(),vl=$("dc").value==="vl",ms=vl&&($("st").value===""||$("ld").value==="");
+ $("vl").hidden=!vl;$("soon").hidden=!($("dc").value&&!vl);$("bang").hidden=!ms;$("dn").classList.toggle("err",!nm);
+ ["st","ld"].forEach(i=>{const b=$(i).value==="";$(i).classList.toggle("err",b);$("e_"+i).hidden=!b});
+ $("dok").disabled=!(nm&&$("dc").value&&!ms);$("dok").textContent=ei===null?"Créer":"Enregistrer";if(vl){chart("g1",(s,p)=>PL(s,pic(p),p),0,60,10);chart("g2",CI,10,24,2);
+ const sl=Math.max(1,Math.round(n("st")*4.33)),pp=n("pp")/100;$("pot").textContent=$("st").value!==""?"Lait potentiel à ce stade : "+f(pp*PL(sl,pic(true),true)+(1-pp)*PL(sl,pic(false),false))+" kg/j.":"";bes()}}
+function openCtx(i){ei=i;const r=i===null?{n:"",d:today(),v:"",vals:{}}:R[i];$("dt").textContent=i===null?"Nouveau contexte":"Contexte de la ration";
+ $("dn").value=r.n;$("dd").value=r.d;$("dc").value=r.v;IDS.forEach(k=>{$(k).value=r.vals&&r.vals[k]!==undefined?r.vals[k]:DEFV[k]});tab(1);$("dlg").hidden=false;chk();$("dn").focus()}
+$("dc").innerHTML='<option value="">&nbsp;</option><optgroup label="Bovin lait"><option value="vl">Vache laitière</option><option>Vache tarie</option><option>Génisse laitière</option><option>Taurillon laitier</option><option>Vache de réforme laitière</option><option>Bœuf laitier</option></optgroup><optgroup label="Bovin viande"><option>Vache allaitante</option><option>Génisse viande de renouvellement</option><option>Taurillon viande</option><option>Génisse viande à l’engraissement</option><option>Vache allaitante à l’engraissement</option><option>Bœufs viande</option></optgroup>';
+$("menu").onclick=()=>$("nav").classList.toggle("on");$("goList").onclick=()=>{$("nav").classList.remove("on");showList()};
+$("nouv").onclick=()=>openCtx(null);$("dno").onclick=$("dno2").onclick=()=>{$("dlg").hidden=true};$("ddr").onclick=()=>{$("dd").value=today()};
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+$("dlg").addEventListener("input",chk);$("dlg").addEventListener("change",chk);
+$("dok").onclick=()=>{const r={n:$("dn").value.trim(),d:$("dd").value||today(),c:$("dc").selectedOptions[0].text,v:$("dc").value,vals:Object.fromEntries(IDS.map(k=>[k,$(k).value]))};r.ali=ei!==null&&R[ei].ali?R[ei].ali:{};ei===null?R.unshift(r):R[ei]=r;sv();$("dlg").hidden=true;rows();if(ei===null)openRation(0);else if(!$("rv").hidden)openRation(ei)};
+$("rows").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+ if(D.o!==undefined)openRation(+D.o);if(D.c!==undefined){R.splice(+D.c+1,0,{...R[+D.c],n:R[+D.c].n+" (copie)",d:today()});sv();rows()}if(D.x!==undefined){R.splice(+D.x,1);sv();rows()}});
+// code, nom, type, MS %, UFL, UFV, PDI, UEL/kg MS (concentrés : bVEc), P abs, Ca abs (null = pas encore lu)
+const AL=[["MS0010","Sel (chlorure de sodium)","m",100,0,0,0,0,0,0],["FP0020","Paille de blé","f",88,.43,.32,48,1.60,0.5,0.8],["FP0060","Paille d’orge","f",88,.46,.35,50,1.60,0.5,1.4],["FP0090","Paille d’avoine","f",88,.51,.41,50,1.55,0.5,1.4],
+["FF3330","Foin de luzerne, bourgeonnement","f",85,.72,.63,86,1.03,1.4,3.8],["FF3350","Foin de luzerne, floraison","f",85,.66,.56,82,1.04,1.3,3.8],["FF3450","Foin de luzerne, floraison (pluie)","f",85,.58,.47,78,1.10,1.3,3.8],
+["FF0700","Foin de prairie, épiaison (fané au sol)","f",85,.75,.67,77,1.04,1.2,1.4],["FF0710","Foin de prairie, fructification (fané au sol)","f",85,.60,.49,62,1.11,.9,1.3],["FF0720","Foin de prairie, 2e cycle (fané au sol)","f",85,.77,.69,84,.97,1.3,2.0],
+["FE4720","Ensilage de maïs, vitreux 35 % MS","f",34.7,.96,.92,62,.95,1.3,0.8],["FE4710","Ensilage de maïs, pâteux 30 % MS","f",29.8,.95,.91,61,1.01,1.3,0.8],["FR0010","Betterave fourragère","f",13,1.22,1.27,77,1.00,1.1,0.5],
+["CC0010","Orge","c",87.2,1.09,1.08,86,.19,2.9,.4],["CS0010","Son de blé tendre","c",86.9,.91,.85,89,.31,8.3,.8],["CC0020","Maïs grain","c",86.3,1.24,1.26,94,.34,2.2,.2],
+["CX0240","Tourteau de soja 48 %","c",88,1.28,1.29,227,.25,4.9,2.1],["CP0010","Pulpe de betterave déshydratée","c",88.8,1.04,1.03,92,.31,.9,2.9],["CC0150","Blé tendre","c",86.9,1.19,1.21,89,.15,2.6,.4],
+["CP0170","Mélasse de betterave","c",75.5,.95,.95,70,.04,.2,.6],["CP0280","Coques de soja","c",88.8,1.08,1.07,95,.44,null,3.1],["CX0300","Tourteau de tournesol non décortiqué","c",88.9,.64,.53,106,.39,7.2,2.3],
+["CC0140","Blé dur","c",87.8,1.19,1.21,95,.15,2.8,.4],["CC0070","Avoine","c",87.6,.99,.95,73,.31,2.7,.6],["CC0120","Sorgho","c",87.9,1.21,1.23,97,.26,2.6,.2],
+["CP0120","Pulpe d’agrumes déshydratée","c",90.2,1.12,1.13,83,.22,.9,3.4],["CX0140","Grignon d’olive","c",89.3,.22,.11,60,.56,0.8,4.7],["CX0040","Tourteau de coton","c",90.7,1.03,.98,215,.32,8.1,1.2],
+["CP0180","Mélasse de canne","c",72.3,.79,.76,58,.04,.5,5],["CD0010","Luzerne déshydratée","c",91.4,.73,.64,93,.38,2.0,6.6],["CN0060","Féverole à fleurs colorées","c",86.6,1.26,1.28,112,.17,4.0,0.8],
+["CN0080","Féverole à fleurs blanches","c",85.9,1.25,1.28,116,.17,4.1,0.8],["CN0030","Vesce commune (graine)","c",88.1,1.26,1.30,137,.24,null,3.0],["CN0040","Graine de coton","c",92,1.10,1.02,95,.51,4.3,0.9],
+["CS0120","Remoulage de blé tendre","c",87.9,1.04,1.00,93,.29,7.1,.7],["CS0130","Remoulage de blé dur","c",87.1,1.04,1.01,92,.27,6.9,.7],["CS0060","Farine basse de blé tendre","c",87.7,1.31,1.35,94,.15,3.3,.5],
+["CS0030","Son de blé dur","c",86.6,.93,.87,88,.30,7.8,.7],["CS0340","Drêches d’orge de brasserie","c",90.9,.83,.74,166,.51,4.6,1.4],["CS0210","Drêches de maïs de distillerie","c",88.3,1.15,1.15,162,.28,6.5,1.3]];
+const AM=Object.fromEntries(AL.map(a=>[a[0],a]));let cur=null,CUS=[],PR={};
+try{CUS=JSON.parse(localStorage.getItem("rat_min"))||[]}catch(e){}
+try{PR=JSON.parse(localStorage.getItem("rat_prix"))||{}}catch(e){}
+const MG={MS0010:0,FP0020:1.0,FP0060:1.0,FP0090:1.0,FF3330:2.5,FF3350:2.5,FF3450:2.5,FF0700:2.3,FF0710:2.2,FF0720:2.2,FE4720:1.2,FE4710:1.2,FR0010:1.3,CC0010:1.3,CS0010:4.2,CC0020:1.2,CX0240:3.1,CP0010:1.8,CC0150:1.1,CP0170:.3,CP0280:2.5,CX0300:5.3,CC0140:1.2,CC0070:1.0,CC0120:1.7,CP0120:1.3,CX0040:5.8,CP0180:4.3,CD0010:2.0,CN0060:1.9,CN0080:2.0,CN0030:1.6,CN0040:3.5,CS0120:4.0,CS0060:1.8,CS0030:3.1,CS0340:2.5,CS0210:3.3};
+AL.forEach(a=>{a[10]=a[0] in MG?MG[a[0]]:null;a[11]=a[0]=="MS0010"?393:null});
+// composition g/kg MS (INRA 2018) : MAT, CB, NDF, BE (mEq/kg MS), BPR (g/kg MS)
+const CP={FP0020:[35,420,798,238,-55],FP0060:[38,420,798,238,-55],FP0090:[32,420,760,282,-61],FF3330:[174,351,548,464,37],FF3350:[163,374,564,464,30],FF3450:[158,417,594,464,31],FF0700:[113,327,622,470,-15],FF0710:[71,390,683,388,-38],FF0720:[138,282,579,234,1],FE4720:[76,200,400,176,-35],FE4710:[78,207,413,176,-32],FR0010:[104,70,130,226,-28],
+CC0010:[112,54,215,115,-23],CS0010:[176,106,458,324,34],CC0020:[89,26,125,77,-53],CX0240:[526,68,142,603,244],CP0010:[89,194,471,125,-57],CC0150:[126,28,149,91,-13],CP0170:[142,0,0,1463,25],CP0280:[129,391,652,330,-32],CX0300:[307,296,471,373,150],CC0140:[163,30,159,105,16],CC0070:[108,133,361,112,-14],CC0120:[105,28,110,97,-48],CP0120:[69,140,216,289,-63],CX0140:[116,402,702,271,-19],CX0040:[469,128,268,408,194],CP0180:[58,0,0,761,-48],CD0010:[154,306,467,498,6],CN0060:[295,90,155,280,129],CN0080:[312,86,149,289,142],CN0030:[279,47,215,null,87],CN0040:[220,276,456,288,65],CS0120:[179,79,351,274,35],CS0130:[179,80,356,273,36],CS0060:[152,11,83,144,6],CS0030:[173,108,467,311,33],CS0340:[263,156,570,108,34],CS0210:[279,83,361,440,59]};
+AL.forEach(a=>{const c=CP[a[0]];[12,13,14,15,16].forEach((k,i)=>a[k]=c?c[i]:null)});
+// acides gras (g/kg MS), LysDI et MetDI (% PDI), INRA 2018
+const CQ={FP0020:[7,7.45,2.20],FP0060:[7,7.54,2.26],FP0090:[7,7.50,2.23],FF3330:[16,6.93,1.74],FF3350:[15,6.82,1.77],FF3450:[15,6.83,1.77],FF0700:[12,7.07,1.96],FF0710:[8,7.27,2.05],FF0720:[14,6.97,1.92],FE4720:[24,7.03,2.17],FE4710:[24,7.00,2.16],FR0010:[3,7.14,1.98],
+CC0010:[15,6.61,2.05],CS0010:[30,6.53,1.98],CC0020:[43,5.82,2.14],CX0240:[13,6.84,1.55],CP0010:[4,7.54,2.08],CC0150:[12,6.38,2.02],CP0170:[2,7.06,1.98],CP0280:[20,7.66,1.85],CX0300:[16,5.81,2.31],CC0140:[15,5.99,1.95],CC0070:[49,6.95,2.13],CC0120:[30,5.44,1.90],CP0120:[15,7.03,2.04],CX0140:[19,4.96,1.83],CX0040:[26,5.45,1.61],CP0180:[12,7.62,2.23],CD0010:[12,6.69,1.68],CN0060:[12,7.41,1.48],CN0080:[10,7.35,1.44],CN0030:[12,7.13,1.63],CN0040:[188,6.51,2.00],CS0120:[36,6.47,1.95],CS0130:[38,6.49,1.96],CS0060:[22,6.58,2.00],CS0030:[41,6.50,1.97],CS0340:[39,5.25,1.75],CS0210:[38,5.08,2.06]};
+AL.forEach(a=>{const c=CQ[a[0]];[17,18,19].forEach((k,i)=>a[k]=c?c[i]:null)});
+CUS.forEach(a=>{AL.push(a);AM[a[0]]=a});
+function showList(){$("rv").hidden=true;$("sb").hidden=true;document.querySelectorAll(".lv").forEach(e=>e.style.display="");cur=null;rows()}
+function rfac(){const x=Math.min(.9,Math.max(0,n("rf")/100));return 1/(1-x)}
+function openRation(i){cur=i;const r=R[i];IDS.forEach(k=>{$(k).value=r.vals&&r.vals[k]!==undefined?r.vals[k]:DEFV[k]});$("dc").value=r.v;
+ document.querySelectorAll(".lv").forEach(e=>e.style.display="none");$("rv").hidden=false;$("nav").classList.remove("on");$("rn").value=r.n;$("rf").value=r.rf||0;SN=JSON.stringify(r);$("rc").value=r.cm||"";document.querySelector("input[name=un][value="+(r.un||"mb")+"]").checked=true;$("s1").textContent=r.c+" · Contexte · "+fd(r.d)+" ✎";dirty=false;drawR();scrollTo(0,0)}
+const refMS=()=>{const r=R[cur];if(!r||r.v!=="vl")return null;const b=calcBes();return b?b.msi:null};
+const unitOf=a=>{const u=(R[cur]&&R[cur].un)||"mb";return u=="mix"?(a[2]=="f"?"ms":"mb"):u};
+function drawR(){const r=R[cur];r.ali=r.ali||{};r.cfg=r.cfg||{};const REF=refMS();const ids=Object.keys(r.ali).filter(c=>AM[c]);
+ const rowOf=c=>{const a=AM[c],q=r.ali[c],g=cf(c),cc=a[2]!="m",u=unitOf(a);
+  return`<tr><td>${{f:"🌿",c:"🌾",m:"💎"}[a[2]]}</td><td>${a[1]}<small>${c}</small></td><td>${cc?`<input type="checkbox" data-k="${c}" ${g.c?"checked":""} aria-label="À calculer : ${a[1]}">`:""}</td><td><input type="number" step="${a[2]=="m"?0.05:0.5}" min="0" data-q="${c}" data-u="${u}" value="${+(u=="ms"?q*a[3]/100:q).toFixed(2)}" ${g.c?"disabled":""} aria-label="kg ${u=="ms"?"de MS":"bruts"} de ${a[1]}"><small>${u.toUpperCase()}</small></td><td id="ms_${c}"></td><td id="mt_${c}"></td><td>${cc?`<input type="number" step="0.5" min="0" data-mn="${c}" value="${g.mn}" aria-label="Minimum ${a[1]}">`:""}</td><td>${cc?`<input type="number" step="0.5" min="0" data-mx="${c}" value="${g.mx}" aria-label="Maximum ${a[1]}">`:""}</td><td id="pc_${c}">${a[2]=="f"&&REF?`<input type="number" step="1" min="0" data-pc="${c}" aria-label="Part de ${a[1]} en % de la MS">`:""}</td><td>${f(a[4],2)}</td><td>${f(a[5],2)}</td><td>${f(a[6],0)}</td><td>${a[16]==null?"–":f(a[16],0)}</td><td><input type="number" step="50" min="0" data-px="${c}" class="${PR[c]>0&&PR[c]<50?"err":""}" title="Prix en DH par tonne, pas par kg" value="${PR[c]!=null?PR[c]:""}" aria-label="Prix en dirhams par tonne : ${a[1]}"></td><td><button class="rm" data-d="${c}" aria-label="Retirer ${a[1]}">×</button></td></tr>`};
+ const sec=(t,nm)=>{const L=ids.filter(c=>AM[c][2]==t);return L.length?`<tr class="sec"><td colspan="15">${nm}</td></tr>`+L.map(rowOf).join(""):""};
+ $("rt").innerHTML=ids.length?sec("f","Fourrages")+sec("c","Concentrés")+sec("m","Minéraux et vitamines"):'<tr><td colspan="15" class="hint">Aucun aliment. Utilise « Ajouter un aliment ».</td></tr>';updTot()}
+const cf=c=>{const r=R[cur];r.cfg=r.cfg||{};return r.cfg[c]=r.cfg[c]||{c:false,mn:"",mx:""}};
+function setDirty(msg){$("dirty").textContent=msg||"La ration doit être recalculée";$("dirty").hidden=false}
+function updTot(){const r=R[cur],ids=Object.keys(r.ali).filter(c=>AM[c]);const ref=refMS();$("refms").textContent=ref?"MS de référence : "+f(ref,1)+" kg MS par vache (capacité d’ingestion estimée). Les parts en % se calculent sur cette valeur ; saisis-les pour les fourrages.":"Renseigne le contexte (stade moyen et lait objectif) pour saisir les fourrages en % de la MS.";let tq=0,tm=0,uf=0,uv=0,bp=0,pd=0,cost=0,miss=0;
+ ids.forEach(c=>{const a=AM[c],m=r.ali[c]*a[3]/100;tq+=r.ali[c];tm+=m;uf+=m*a[4];uv+=m*a[5];bp+=m*(a[16]||0);pd+=m*a[6];if(PR[c]!=null)cost+=r.ali[c]*PR[c]/1000;else if(r.ali[c]>0)miss++});
+ ids.forEach(c=>{const m=r.ali[c]*AM[c][3]/100,u=unitOf(AM[c]);$("mt_"+c).textContent=f(r.ali[c]*(n("eff")||1)*rfac(),0);$("ms_"+c).innerHTML=f(u=="ms"?r.ali[c]:m,2)+" <small>"+(u=="ms"?"MB":"MS")+"</small>";{const pc=ref?m/ref*100:(tm?m/tm*100:0),cell=$("pc_"+c),inp=cell.querySelector("input");if(inp){if(document.activeElement!==inp)inp.value=+pc.toFixed(1)}else cell.textContent=f(pc,0)}});
+ $("rtf").innerHTML=ids.length?`<tr><td colspan="3">Total</td><td colspan="2">MB ${f(tq)} · MS ${f(tm)}<br><small>MS de la ration : ${tq?f(tm/tq*100,0):0} %</small></td><td>${f(tq*(n("eff")||1)*rfac(),0)}</td><td></td><td></td><td>${ref?f(tm/ref*100,0):100}</td><td>${tm?f(uf/tm,2):"0"}</td><td>${tm?f(uv/tm,2):"0"}</td><td>${tm?f(pd/tm,0):"0"}</td><td>${tm?f(bp/tm,0):"0"}</td><td>${cost?f(cost,2)+" DH/j"+(miss?" (incomplet)":""):""}</td><td></td></tr>`:"";
+ const b0=r.v==="vl"?calcBes():null;$("rci").textContent=b0?f(metrics(r.ali,b0).uel/b0.ci*100,0)+" %":"–";if(!dirty)$("dirty").hidden=true;bilan();drawSyn()}
+function solve(cm,dry){const r=R[cur],b=calcBes();if(!b){dirty=true;setDirty("Renseigne le stade moyen et le lait objectif dans le contexte pour calculer.");return}
+ const ids=Object.keys(r.ali).filter(c=>AM[c]),fl=ids.filter(c=>cf(c).c),fx=ids.filter(c=>!cf(c).c);
+ if(!fl.length){dirty=true;setDirty("Coche « À calc. » pour au moins un aliment.");return}
+ if(cm){const mp=fl.filter(c=>PR[c]==null).map(c=>AM[c][1]);if(mp.length){dirty=true;setDirty("Prix manquant pour : "+mp.join(", "));return}}
+ const vec=c=>{const a=AM[c],k=a[3]/100;return[k*a[4],k*a[6],k*a[7]]},F=[0,0,0];
+ fx.forEach(c=>{const v=vec(c);for(let i=0;i<3;i++)F[i]+=r.ali[c]*v[i]});
+ const lo=fl.map(c=>Math.max(0,+cf(c).mn||0)),hi=fl.map((c,i)=>Math.max(lo[i],cf(c).mx!==""?+cf(c).mx:(AM[c][2]=="f"?80:30))),V=fl.map(vec),q=lo.slice();
+ const PX=fl.map(c=>PR[c]!=null?PR[c]/1000:0);
+ const J=()=>{let u=F[0],p=F[1],e=F[2],s=0,co=0;q.forEach((x,i)=>{u+=x*V[i][0];p+=x*V[i][1];e+=x*V[i][2];s+=x*x;co+=x*PX[i]});const ex=Math.max(0,e-b.ci);
+  if(cm)return co/50+5000*(Math.max(0,(b.u-u)/b.u)**2+Math.max(0,(b.pd-p)/b.pd)**2)+4*(ex/b.ci)**2+1e-6*s;
+  return((u-b.u)/b.u)**2+((p-b.pd)/b.pd)**2+4*(ex/b.ci)**2+1e-5*s};
+ let done=false;
+ if(cm){let best=null;const n=fl.length;
+  const tryq=qq=>{if(qq.some((x,i)=>!(x>=lo[i]-1e-9&&x<=hi[i]+1e-9)))return;let u=F[0],p=F[1],e=F[2],co=0;qq.forEach((x,i)=>{u+=x*V[i][0];p+=x*V[i][1];e+=x*V[i][2];co+=x*PX[i]});
+   if(u>=b.u-1e-6&&p>=b.pd-1e-6&&e<=b.ci+1e-6&&(best==null||co<best.co))best={co,q:qq.slice()}};
+  tryq(lo.slice());
+  for(let i=0;i<n;i++)for(const k of [0,1]){let u=F[0],p=F[1];lo.forEach((x,j)=>{u+=x*V[j][0];p+=x*V[j][1]});const need=k?b.pd-p:b.u-u;if(V[i][k]>0&&need>0){const qq=lo.slice();qq[i]=lo[i]+need/V[i][k];tryq(qq)}}
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let u=F[0],p=F[1];lo.forEach((x,k)=>{if(k!=i&&k!=j){u+=x*V[k][0];p+=x*V[k][1]}});
+   const det=V[i][0]*V[j][1]-V[j][0]*V[i][1];if(Math.abs(det)<1e-9)continue;const R0=b.u-u,R1=b.pd-p;
+   const qq=lo.slice();qq[i]=(R0*V[j][1]-V[j][0]*R1)/det;qq[j]=(V[i][0]*R1-R0*V[i][1])/det;tryq(qq)}
+  if(best){q.splice(0,q.length,...best.q);done=true}}
+ if(!done)for(let it=0;it<60;it++)q.forEach((_,i)=>{let l=lo[i],hh=hi[i];for(let k=0;k<40;k++){const m1=l+(hh-l)/3,m2=hh-(hh-l)/3;q[i]=m1;const j1=J();q[i]=m2;const j2=J();if(j1<j2)hh=m2;else l=m1}q[i]=(l+hh)/2});
+ const out=fl.map((c,i)=>cm?Math.ceil(q[i]*10-1e-9)/10:Math.round(q[i]*10)/10);if(dry)return{fl,out};fl.forEach((c,i)=>{r.ali[c]=out[i]});dirty=false;sv();drawR()}
+function fillA(){const r=R[cur],t=document.querySelector("input[name=at]:checked").value,q=$("aq").value.trim().toLowerCase();
+ $("mnew").hidden=t!=="m"||!$("mform").hidden;$("atb").innerHTML=AL.filter(a=>a[2]==t&&!(a[0] in r.ali)&&(a[0]+" "+a[1]).toLowerCase().includes(q)).map(a=>`<tr data-a="${a[0]}" class="${selA.has(a[0])?"sel":""}"><td>${{f:"🌿",c:"🌾",m:"💎"}[a[2]]}</td><td>${a[0]}</td><td>${a[1]}</td><td>${a[3]}</td><td>${f(a[4],2)}</td><td>${f(a[5],2)}</td><td>${f(a[6],0)}</td><td>${f(a[7],2)}</td><td>${a[8]==null?"–":f(a[8])}</td><td>${a[9]==null?"–":f(a[9])}</td></tr>`).join("")||'<tr><td colspan="10" class="hint">Aucun aliment.</td></tr>'}
+let dirty=false,selA=new Set(),SN=null;
+function bilan(){const r=R[cur],el=$("bil");$("sb").hidden=true;
+ if(r.v!=="vl"){el.innerHTML='<p class="hint">Les besoins de cette catégorie seront ajoutés ensuite.</p>';return}
+ const b=calcBes();if(!b){el.innerHTML='<p class="hint">Renseigne le stade moyen et le lait objectif dans le contexte pour voir le bilan.</p>';return}
+ let ms=0,mc=0,uf=0,pd=0,ca=0,p=0,uel=0,qb=0,cost=0,mg=0,na=0;const mq=[],mp=[],mgm=[];
+ Object.entries(r.ali||{}).forEach(([c,q])=>{const a=AM[c];if(!a)return;const m=q*a[3]/100;qb+=q;ms+=m;if(a[2]=="c")mc+=m;if(q>0){if(PR[c]!=null)cost+=q*PR[c]/1000;else mp.push(a[1])}uf+=m*a[4];pd+=m*a[6];uel+=m*a[7];if(a[10]!=null)mg+=m*a[10];else if(m>0)mgm.push(a[1]);if(a[11]!=null)na+=m*a[11];if(m>0&&(a[8]==null||a[9]==null))mq.push(a[1]);ca+=m*(a[9]||0);p+=m*(a[8]||0)});
+ const opt=(nm,a,bs,d)=>bs>0?`<tr><td>${nm}</td><td>${f(a,d)}</td><td>${f(bs,d)}</td><td><div class="gj"><i class="${cl(a/bs,0)}" style="width:${Math.min(100,a/bs*80)}%"></i><s></s></div><span class="cov ${cl(a/bs,0)}">${f(a/bs*100,0)} %</span></td></tr>`:`<tr><td>${nm}</td><td>${f(a,d)}</td><td>–</td><td class="hint">besoin à saisir (contexte)</td></tr>`;
+ const cl=(x,uelrow)=>uelrow?(x>1.05?"bad":x>=.9?"ok":"warn"):(x>=.95&&x<=1.1?"ok":x>=.85?"warn":"bad");
+ const L=[["Énergie (UFL)",uf,b.u,2,0],["PDI (g)",pd,b.pd,0,0],["Calcium absorbable (g)",ca,b.ca,1,0],["Phosphore absorbable (g)",p,b.ph,1,0],["Encombrement (UEL)",uel,b.ci,1,1]];
+ let t='<table><tr><th>Critère</th><th>Apport</th><th>Besoin</th><th>Couverture</th></tr>'+L.map(([nm,a,bs,d,u])=>{const q=a/bs;return`<tr><td>${nm}</td><td>${f(a,d)}</td><td>${f(bs,d)}</td><td><div class="gj"><i class="${cl(q,u)}" style="width:${Math.min(100,q*80)}%"></i><s></s></div><span class="cov ${cl(q,u)}">${f(q*100,0)} %</span></td></tr>`}).join("")+opt("Magnésium total (g)",mg,n("mgb"),1)+opt("Sodium total (g)",na,n("nab"),1)+`<tr><td>Ration brute / MS (kg)</td><td colspan="3">${f(qb)} / ${f(ms)}</td></tr><tr><td>Concentrés dans la MS</td><td colspan="3">${ms?f(mc/ms*100,0):0} %</td></tr><tr><td>Coût de la ration (DH/vache/jour)</td><td colspan="3">${cost?f(cost,2)+(mp.length?" (incomplet)":""):"prix à saisir"}</td></tr><tr><td>Coût par kg de lait (DH)</td><td colspan="3">${cost&&n("ld")?f(cost/n("ld"),2):"–"}</td></tr></table>${mp.length?`<p class="hint">Prix manquant : ${mp.join(", ")}. Ils sont comptés pour 0 : le coût réel est plus élevé.</p>`:""}${Object.keys(r.ali).some(c=>PR[c]>0&&PR[c]<50)?`<p class="hint">Un prix est inférieur à 50 : il se saisit en DH par tonne (3 200 pour 3,2 DH/kg).</p>`:""}${mgm.length?`<p class="hint">Magnésium non lu dans les tables pour : ${mgm.join(", ")}.</p>`:""}<p class="hint">Magnésium : apport total, car l’absorption dépend du potassium de la ration, absent des tables imprimées. Sodium : seuls le sel et tes produits minéraux sont comptés.</p>`;
+ const re=uf/b.u,rp=pd/b.pd;let k="ok",v="Ration équilibrée",m="Énergie et protéines couvertes, encombrement respecté.";
+ if(ms==0){k="";v="Ajoute des aliments";m="Compose la ration avec la liste ci-dessus."}
+ else if(uel>b.ci*1.05){k="bad";v="Ration trop encombrante";m="Remplace du fourrage par du concentré : la vache ne pourra pas tout manger."}
+ else if(re<.85||rp<.85){k="bad";v="Ration insuffisante";m=re<rp?"Énergie trop basse : ajoute un concentré énergétique (orge, maïs).":"PDI trop bas : ajoute un tourteau."}
+ else if(re<.95||rp<.95){k="warn";v="Ration légèrement courte";m="Complète l’"+(re<rp?"énergie":"azote")+" pour approcher 100 %."}
+ else if(re>1.1||rp>1.15){k="warn";v="Ration trop riche";m="Réduis le concentré."}
+ if(ms>0&&k==="ok"&&(ca/b.ca<.85||p/b.ph<.85)){k="warn";v="Énergie et protéines couvertes, minéraux à compléter";m="Calcium ou phosphore sous 85 % du besoin : prévois un minéral (CMV)."}
+ if(mq.length)m+=" Calcium ou phosphore non lus dans les tables pour : "+mq.join(", ")+" (leur apport minéral est compté à 0).";
+ $("sb").innerHTML=[L[0],L[1],L[4]].map(([nm,a,bs,d,u])=>{const q=a/bs;return`<span>${nm.split(" ")[0]} <b class="cov ${cl(q,u)}">${f(q*100,0)} %</b></span>`}).join("");$("sb").hidden=ms==0;el.innerHTML=t+`<div class="vd ${k}"><b>${v}</b>${m}</div><p class="hint">Encombrement des concentrés calculé simplement avec bVEc. Besoins : équations INRA 2018 (étape 1).</p>`}
+$("bk").onclick=showList;$("rclose").onclick=showList;$("s1").onclick=()=>openCtx(cur);
+$("rn").addEventListener("input",()=>{R[cur].n=$("rn").value;sv()});
+$("acalc").onclick=()=>solve(false);$("acost").onclick=()=>solve(true);
+$("rcopy").onclick=()=>{const r=R[cur];R.splice(cur+1,0,{...r,n:r.n+" (copie)",d:today(),ali:{...r.ali},cfg:JSON.parse(JSON.stringify(r.cfg||{}))});sv();openRation(cur+1)};
+$("aopen").onclick=()=>{selA=new Set();$("aq").value="";$("aok").textContent="Ajouter (0)";$("adl").hidden=false;fillA()};
+$("adx").onclick=$("ano").onclick=()=>{$("adl").hidden=true};
+$("aq").addEventListener("input",fillA);document.querySelectorAll("input[name=at]").forEach(e=>e.addEventListener("change",fillA));
+$("atb").addEventListener("click",e=>{const tr=e.target.closest("tr[data-a]");if(!tr)return;const c=tr.dataset.a;selA.has(c)?selA.delete(c):selA.add(c);tr.classList.toggle("sel");$("aok").textContent="Ajouter ("+selA.size+")"});
+$("aok").onclick=()=>{const r=R[cur];selA.forEach(c=>{if(!(c in r.ali))r.ali[c]=0});$("adl").hidden=true;sv();drawR()};
+$("rt").addEventListener("input",e=>{const t=e.target,r=R[cur];
+ if(t.dataset.pc){const ref=refMS();if(ref){const c=t.dataset.pc,a=AM[c],v=Math.max(0,parseFloat(t.value)||0);r.ali[c]=(v/100*ref)/(a[3]/100);const qi=document.querySelector('[data-q="'+c+'"]');if(qi)qi.value=+(qi.dataset.u=="ms"?v/100*ref:r.ali[c]).toFixed(2);if(Object.keys(r.ali).some(k=>cf(k).c)){dirty=true;setDirty()}sv();updTot()}return}
+ if(t.dataset.px){t.classList.toggle("err",t.value!==""&&+t.value>0&&+t.value<50);if(t.value==="")delete PR[t.dataset.px];else PR[t.dataset.px]=+t.value;try{localStorage.setItem("rat_prix",JSON.stringify(PR))}catch(x){}updTot();return}
+ if(t.dataset.q){const v=Math.max(0,parseFloat(t.value)||0),a=AM[t.dataset.q];r.ali[t.dataset.q]=t.dataset.u=="ms"?v*100/a[3]:v;if(Object.keys(r.ali).some(c=>cf(c).c)){dirty=true;setDirty()}}
+ if(t.dataset.mn){cf(t.dataset.mn).mn=t.value;dirty=true;setDirty()}
+ if(t.dataset.mx){cf(t.dataset.mx).mx=t.value;dirty=true;setDirty()}
+ sv();updTot()});
+$("rt").addEventListener("change",e=>{const t=e.target;if(t.dataset.k){cf(t.dataset.k).c=t.checked;dirty=true;setDirty();sv();drawR()}});
+$("rt").addEventListener("click",e=>{const c=e.target.dataset.d;if(!c)return;delete R[cur].ali[c];if(R[cur].cfg)delete R[cur].cfg[c];sv();drawR()});
+$("mnew").onclick=()=>{$("mform").hidden=false;$("mnew").hidden=true;["mn_n","mn_ca","mn_p","mn_cc","mn_pc","mn_mg","mn_na"].forEach(i=>$(i).value="")};
+$("mn_no").onclick=()=>{$("mform").hidden=true;fillA()};
+$("mn_ok").onclick=()=>{const nm=$("mn_n").value.trim();$("mn_n").classList.toggle("err",!nm);if(!nm)return;
+ const ab=(t,c)=>t===""?0:(c===""?null:+t*+c/100);
+ const a=["MIN"+Date.now().toString(36),nm,"m",100,0,0,0,0,ab($("mn_p").value,$("mn_pc").value),ab($("mn_ca").value,$("mn_cc").value),$("mn_mg").value===""?0:+$("mn_mg").value,$("mn_na").value===""?0:+$("mn_na").value];
+ AL.push(a);AM[a[0]]=a;CUS.push(a);try{localStorage.setItem("rat_min",JSON.stringify(CUS))}catch(e){}
+ $("mform").hidden=true;fillA()};
+function metrics(ali,b){let ms=0,ufc=0,uf=0,pd=0,ca=0,p=0,uel=0,cost=0,conc=0;
+ Object.entries(ali).forEach(([c,q])=>{const a=AM[c];if(!a)return;const m=q*a[3]/100;ms+=m;if(a[2]=="c")ufc+=m*a[4];uf+=m*a[4];pd+=m*a[6];uel+=m*a[7];ca+=m*(a[9]||0);p+=m*(a[8]||0);if(PR[c]!=null)cost+=q*PR[c]/1000;if(a[2]=="c")conc+=q});
+ const k=0.42+0.0053*(n("tb")-40)+0.0032*(n("tp")-31),tp=n("tp")/0.67,lU=(uf-(b.u-n("ld")*k))/k,lP=(pd-(b.pd-n("ld")*tp))/tp;
+ return{ms,ufc,uf,pd,ca,p,uel,cost,conc,lait:Math.max(0,Math.min(lU,lP)),lU:Math.max(0,lU),lP:Math.max(0,lP)}}
+function drawSyn(){const el=$("syn");if(!$("syn-t").checked||cur===null){el.hidden=true;return}
+ const r=R[cur],b=r.v==="vl"?calcBes():null;el.hidden=false;
+ if(!b){el.innerHTML='<p class="hint">Renseigne le contexte (stade moyen et lait objectif) pour voir l’analyse.</p>';return}
+ const m=metrics(r.ali,b),cl=x=>x>=.95&&x<=1.1?"ok":x>=.85?"warn":"bad";
+ const T=tech(r.ali),G=(nm,v,ob,s)=>`<div class="gauge"><small>${nm}</small><b class="st${s}">${v}</b><small>${ob}</small><small class="st${s}">${s==9?"non disponible":stT[s]}</small></div>`,
+ gz='<div class="gauges">'+G("NDF des fourrages (g/kg MS)",f(T.ndff,0),"objectif 280–320",rgS(T.ndff,280,320))+G("Amidon (g/kg MS)","–","absent des tables pour les fourrages",9)+G("BPR (g/kg MS)",f(T.bpr,1),"objectif 0–3",rgS(T.bpr,0,3))+"</div>";
+ const bars=[["Énergie (UFL)",m.uf/b.u],["PDI",m.pd/b.pd],["Calcium abs.",m.ca/b.ca],["Phosphore abs.",m.p/b.ph]];
+ el.innerHTML=`<h3>Analyse synthétique</h3><div class="pf"><select id="prof" aria-label="Profil"><option>Profil maïs</option></select><select id="anl" aria-label="Analyses"><option value="">Analyses…</option><option value="tec">Technique</option><option value="eco">Économique</option><option value="stk">Stocks</option><option value="env">Environnement</option></select></div><div class="cards"><div><small>Lait permis par la ration (kg/vache/jour)</small><b>${f(m.lait,2)}</b></div><div><small>Coût (DH pour 1 000 L)</small><b>${m.cost&&m.lait>0?f(m.cost/m.lait*1000,0):"–"}</b></div><div><small>Concentré par kg de lait (g/kg)</small><b>${m.lait>0?f(m.conc/m.lait*1000,0):"–"}</b></div></div>`+
+ bars.map(([nm,x])=>`<div class="bar3"><span>${nm}</span><div class="gj"><i class="${cl(x)}" style="width:${Math.min(100,x*80)}%"></i><s></s></div><b class="cov ${cl(x)}">${f(x*100,0)} %</b></div>`).join("")+
+ gz+'<p class="hint">Lait permis : le plus petit des laits que l’énergie et les PDI de la ration permettent de produire. Le coût et le concentré sont rapportés à ce lait.</p>'}
+let SOL=null;
+function openSol(){const r=R[cur],b=calcBes();if(!b){dirty=true;setDirty("Renseigne le stade moyen et le lait objectif dans le contexte.");return}
+ const s1=solve(false,true);if(!s1)return;const s2=solve(true,true);
+ const A1={...r.ali},A2=s2?{...r.ali}:null;s1.fl.forEach((c,i)=>A1[c]=s1.out[i]);if(s2)s2.fl.forEach((c,i)=>A2[c]=s2.out[i]);SOL={A1,A2};
+ const ids=Object.keys(r.ali).filter(c=>AM[c]),M=[metrics(r.ali,b),metrics(A1,b),A2?metrics(A2,b):null];
+ const mr=(nm,fn)=>`<tr class="m"><td>${nm}</td>${M.map(x=>`<td>${x?fn(x):"–"}</td>`).join("")}</tr>`;
+ $("stab").innerHTML='<tr><th>Aliment (kg brut)</th><th>Actuelle</th><th>Solution n°1</th><th>Solution n°2</th></tr>'+
+  ids.map(c=>`<tr><td>${AM[c][1]}</td><td>${f(r.ali[c],1)}</td><td>${f(A1[c],1)}</td><td>${A2?f(A2[c],1):"–"}</td></tr>`).join("")+
+  mr("Énergie (% du besoin)",x=>f(x.uf/b.u*100,0))+mr("PDI (% du besoin)",x=>f(x.pd/b.pd*100,0))+mr("Calcium abs. (%)",x=>f(x.ca/b.ca*100,0))+mr("Phosphore abs. (%)",x=>f(x.p/b.ph*100,0))+mr("Encombrement (%)",x=>f(x.uel/b.ci*100,0))+
+  mr("Lait permis (kg/j)",x=>f(x.lait,1))+mr("Coût (DH/vache/jour)",x=>x.cost?f(x.cost,2):"–");
+ $("sn2").hidden=!A2;$("sol").hidden=false}
+const pick=k=>{if(!SOL||!SOL[k])return;R[cur].ali={...SOL[k]};dirty=false;sv();$("sol").hidden=true;drawR()};
+$("syn-t").addEventListener("change",drawSyn);$("acomp").onclick=openSol;
+$("sox").onclick=()=>{$("sol").hidden=true};$("sn1").onclick=()=>pick("A1");$("sn2").onclick=()=>pick("A2");
+function tech(ali){let ms=0,fo=0,mat=0,cb=0,ndf=0,ndff=0,be=0,mbe=0,bpr=0;const miss=[],missBE=[];
+ Object.entries(ali).forEach(([c,q])=>{const a=AM[c];if(!a||a[2]=="m")return;const m=q*a[3]/100;if(m<=0)return;
+  if(a[12]==null){miss.push(a[1]);return}
+  ms+=m;if(a[2]=="f")fo+=m;mat+=m*a[12];cb+=m*a[13];ndf+=m*a[14];bpr+=m*a[16];if(a[2]=="f")ndff+=m*a[14];
+  if(a[15]!=null){be+=m*a[15];mbe+=m}else missBE.push(a[1])});
+ return{ms,four:ms?fo/ms*100:0,conc:ms?(ms-fo)/ms*100:0,mat:ms?mat/ms:0,cb:ms?cb/ms:0,ndf:ms?ndf/ms:0,ndff:ms?ndff/ms:0,bpr:ms?bpr/ms:0,be:mbe?be/mbe:null,miss,missBE}}
+const rkS=(x,hi,t1,t2)=>hi?(x<t1?2:x<t2?1:0):(x>t1?2:x>t2?1:0),
+ rgS=(x,lo,hi)=>{const mg=(hi-lo)*0.5;return x>=lo&&x<=hi?0:(x>=lo-mg&&x<=hi+mg?1:2)},
+ stT=["Dans l’objectif","Proche de l’objectif","Hors objectif"],riT=["Pas de risque","Risque faible","Risque fort"];
+let TR="equilibre";
+function techRub(T){const o=(n,v,d,ob,s,tx)=>({n,v:v==null?"–":f(v,d),ob,s:v==null?0:s,tx:tx||stT[s]});
+ return{
+ fibre:{nom:"Fibre",it:[o("% fourrages dans la MS",T.four,0,"objectif 40–60 %",rgS(T.four,40,60)),o("Cellulose brute (g/kg MS)",T.cb,0,"objectif 180–200",rgS(T.cb,180,200)),o("NDF (g/kg MS)",T.ndf,0,"objectif 380–420",rgS(T.ndf,380,420)),o("NDF des fourrages (g/kg MS)",T.ndff,0,"objectif 280–320",rgS(T.ndff,280,320))]},
+ sante:{nom:"Santé",it:[o("Concentré (% de la MS)",T.conc,0,"risque faible > 40, fort > 50",rkS(T.conc,0,50,40),riT[rkS(T.conc,0,50,40)]),o("NDF des fourrages (g/kg MS)",T.ndff,0,"risque faible < 300, fort < 250",rkS(T.ndff,1,250,300),riT[rkS(T.ndff,1,250,300)]),o("NDF total (g/kg MS)",T.ndf,0,"risque faible < 350, fort < 300",rkS(T.ndf,1,300,350),riT[rkS(T.ndf,1,300,350)]),o("Bilan électrolytique (mEq/kg MS)",T.be,0,"risque faible < 250, fort < 200",T.be==null?0:rkS(T.be,1,200,250),T.be==null?"–":riT[rkS(T.be,1,200,250)])]},
+ azote:{nom:"Azote",it:[o("Matière azotée totale (g/kg MS)",T.mat,0,"objectif 130–150",rgS(T.mat,130,150)),o("Bilan protéique du rumen, BPR (g/kg MS)",T.bpr,1,"objectif 0–3",rgS(T.bpr,0,3))]}}}
+const OI=(n,v,d,ob,s,tx)=>({n,v:v==null||!isFinite(v)?"–":f(v,d),ob,s:v==null||!isFinite(v)?0:s,tx:tx||stT[s]});
+function water(ali,b,M){let fm=0,fmat=0,mb=0;Object.entries(ali).forEach(([c,q])=>{const a=AM[c];if(!a)return;mb+=q;const m=q*a[3]/100;if(a[2]=="f"&&a[12]!=null){fm+=m;fmat+=m*a[12]}});
+ const ms=M.ms,msp=mb?ms/mb*100:0,pfo=ms?fm/ms:0,matf=fm?fmat/fm:0,T=n("temp"),pv=n("pv");
+ const e=Math.max(0,-4.34+0.88*n("ld")+ms*(4.6-(msp?100/msp:0))+0.0012*Math.pow(matf*pfo,2));
+ const th=T>15?Math.max(0,((85.2*Math.exp((T-24.9)/8)+2.25*Math.exp((T-12)/6.8)-28.2)*0.14*Math.pow(pv,0.57)*86.4)/2500):0;
+ return{e,th,tot:e+th}}
+function eqRub(M,b){const W=water(R[cur].ali,b,M),cu=M.uf/b.u*100,cp=M.pd/b.pd*100,ue=M.uel/b.ci*100;
+ return{nom:"Équilibre de ration",it:[
+  OI("Taux de couverture UFL (%)",cu,0,"objectif 98–102 %",rgS(cu,98,102)),
+  OI("Taux de couverture PDI (%)",cp,0,"repère de l’application : 95–110 %",rgS(cp,95,110)),
+  OI("PDI par UFL (g/UFL)",M.uf?M.pd/M.uf:null,1,"pas d’objectif lu",0,"–"),
+  OI("Matière sèche ingérée (kg MS)",M.ms,1,"capacité estimée "+f(b.msi,1)+" kg MS",ue>105?2:ue>=90?0:1,ue>105?"Au-dessus de la capacité":ue>=90?"Capacité bien utilisée":"Sous la capacité"),
+  OI("Encombrement (% de la capacité)",ue,0,"au plus 100 %",ue>105?2:ue>100?1:0,ue>105?"Trop encombrante":ue>100?"Limite":"Respecté"),
+  OI("Efficacité alimentaire (kg de lait par kg de MS)",M.ms?M.lait/M.ms:null,2,"objectif 1,3–2",rgS(M.ms?M.lait/M.ms:0,1.3,2)),
+  OI("Eau à boire (l/j)",W.tot,0,"équations 17.59 à 17.61 ; température saisie : "+f(n("temp"),0)+" °C, dont "+f(W.th,0)+" l pour la chaleur",0,"–")]}}
+function enRub(M,b){const ld=n("ld"),st=(x)=>x>=ld*0.98?0:x>=ld*0.9?1:2;
+ return{nom:"Énergie",it:[
+  OI("Énergie apportée (UFL/j)",M.uf,2,"besoin "+f(b.u,2)+" UFL",rgS(M.uf/b.u*100,98,102)),
+  OI("Concentration énergétique (UFL/kg MS)",M.ms?M.uf/M.ms:null,2,"pas d’objectif lu",0,"–"),
+  OI("Part des concentrés dans l’énergie (%)",M.uf?M.ufc/M.uf*100:null,0,"pas d’objectif lu",0,"–"),
+  OI("Lait permis par l’énergie (kg/j)",M.lU,1,"lait objectif "+f(ld,1)+" kg",st(M.lU),st(M.lU)==0?"Objectif atteint":st(M.lU)==1?"Proche de l’objectif":"Insuffisant"),
+  OI("Lait permis par les PDI (kg/j)",M.lP,1,"lait objectif "+f(ld,1)+" kg",st(M.lP),st(M.lP)==0?"Objectif atteint":st(M.lP)==1?"Proche de l’objectif":"Insuffisant")]}}
+const stc=x=>["Couvert","Proche du besoin","Insuffisant"][x];
+function minRub(ali,M,b){let mg=0,na=0;const mm=[];
+ Object.entries(ali).forEach(([c,q])=>{const a=AM[c];if(!a)return;const m=q*a[3]/100;if(m<=0)return;if(a[10]!=null)mg+=m*a[10];else mm.push(a[1]);if(a[11]!=null)na+=m*a[11]});
+ const cc=M.ca/b.ca*100,pc=M.p/b.ph*100,mgb=n("mgb"),nab=n("nab"),st=(x,y)=>y>0?(x/y>=1?0:x/y>=0.9?1:2):0;
+ return{nom:"Minéraux",it:[
+  OI("Calcium absorbable (g/j)",M.ca,1,"besoin "+f(b.ca,1)+" g ; repère de l’application 95–110 %",rgS(cc,95,110)),
+  OI("Phosphore absorbable (g/j)",M.p,1,"besoin "+f(b.ph,1)+" g ; repère de l’application 95–110 %",rgS(pc,95,110)),
+  OI("Calcium / phosphore absorbables",M.p?M.ca/M.p:null,2,"pas d’objectif lu",0,"–"),
+  OI("Magnésium total (g/j)",mg,1,(mgb>0?"besoin saisi : "+f(mgb,1)+" g":"besoin à saisir dans le contexte")+(mm.length?" ; non lu : "+mm.join(", "):""),st(mg,mgb),mgb>0?stc(st(mg,mgb)):"–"),
+  OI("Sodium total (g/j)",na,1,(nab>0?"besoin saisi : "+f(nab,1)+" g":"besoin à saisir dans le contexte")+" ; sel et produits minéraux seulement",st(na,nab),nab>0?stc(st(na,nab)):"–")]}}
+function aaMat(ali){let ms=0,ag=0,pd=0,ly=0,me=0;const miss=[];
+ Object.entries(ali).forEach(([c,q])=>{const a=AM[c];if(!a||a[2]=="m")return;const m=q*a[3]/100;if(m<=0)return;if(a[17]==null){miss.push(a[1]);return}
+  ms+=m;ag+=m*a[17];const p=m*a[6];pd+=p;ly+=p*a[18];me+=p*a[19]});
+ return{ms,ag:ms?ag/ms:0,agj:ag,lys:pd?ly/pd:null,met:pd?me/pd:null,miss}}
+const itp=(x,P)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return P[P.length-1][1]},
+ LYP=[[5.8,-1.0],[6.1,-0.4],[6.4,0.1],[6.7,0.6],[7.0,1.1],[7.3,1.7]],MEP=[[1.6,-1.9],[1.9,0],[2.2,0.9],[2.4,1.1],[2.7,1.2]];
+function agRub(A){return{nom:"Matière grasse",it:[OI("Acides gras totaux (g/kg MS)",A.ms?A.ag:null,0,"pas d’objectif dans tes livres",0,"–"),OI("Acides gras apportés (g par vache et par jour)",A.ms?A.agj:null,0,"pas d’objectif dans tes livres",0,"–")]}}
+function aaRub(A){const ly=A.lys,me=A.met,rl=ly==null?null:itp(ly,LYP),rm=me==null?null:itp(me,MEP),rt=rl==null?null:Math.min(rl,rm);
+ return{nom:"Acides aminés",it:[
+  OI("Lysine digestible (LysDI, % des PDI)",ly,2,"tableau 17.5 : 7,0 ou plus donne la réponse maximale",ly==null?0:ly>=7?0:ly>=6.4?1:2,ly==null?"–":ly>=7?"Réponse maximale":ly>=6.4?"Réponse partielle":"Insuffisante"),
+  OI("Méthionine digestible (MetDI, % des PDI)",me,2,"tableau 17.5 : 2,4 ou plus donne la réponse maximale",me==null?0:me>=2.4?0:me>=1.9?1:2,me==null?"–":me>=2.4?"Réponse maximale":me>=1.9?"Réponse partielle":"Insuffisante"),
+  OI("Réponse du taux protéique du lait (g/kg)",rt,1,"maximum 1,2 g/kg dans le tableau 17.5 (minimum des deux acides aminés)",rt==null?0:rt>=1?0:rt>=0?1:2,rt==null?"–":rt>=1?"Réponse maximale":rt>=0?"Réponse partielle":"Baisse du taux")]}}
+function openTec(){const r=R[cur],T=tech(r.ali),b=r.v==="vl"?calcBes():null,M=b?metrics(r.ali,b):null;$("tec").hidden=false;
+ const U0=techRub(T),U={};if(M)U.equilibre=eqRub(M,b);U.sante=U0.sante;if(M)U.energie=enRub(M,b);U.azote=U0.azote;U.fibre=U0.fibre;if(M)U.mineraux=minRub(r.ali,M,b);const A=aaMat(r.ali);U.grasse=agRub(A);U.amines=aaRub(A);
+ if(!U[TR])TR="sante";const sw=k=>k=="grasse"?9:Math.max(...U[k].it.map(i=>i.s));
+ const iras=U0.sante.it.filter(i=>i.v!="–").map(i=>i.s),ira=iras.length?iras.reduce((a,c)=>a+c,0)/iras.length:null;
+ $("tiles").innerHTML=Object.keys(U).map(k=>`<button class="tile s${sw(k)}${TR==k?" on":""}" data-t="${k}">${U[k].nom}</button>`).join("")+(M?[]:["Équilibre de ration","Énergie","Minéraux"]).map(nm=>`<button class="tile s9" disabled title="Indisponible">${nm}</button>`).join("");
+ $("tpan").innerHTML=`<h3>${U[TR].nom}</h3>`+U[TR].it.map(i=>`<div class="crt"><div>${i.n}<br><small>${i.ob}</small></div><b class="st${i.s}">${i.v}<br><small class="st${i.s}">${i.tx}</small></b></div>`).join("")+(TR=="sante"&&ira!=null?`<p class="hint">Indice de risque d’acidose (moyenne des critères, 0 = aucun risque, 2 = risque élevé) : <b>${f(ira,2)}</b></p>`:"");
+ $("tcn").innerHTML=`Ration : ${esc(r.n)}. Santé : seuils d’acidose de l’INRA 2018 (figure 15.5). Fibre, azote, couverture UFL et efficacité alimentaire : objectifs d’INRAtion lus sur tes captures. Minéraux : besoins en calcium et phosphore de l’INRA 2018 ; magnésium et sodium : besoins saisis par toi. Matière grasse : valeur seule, sans objectif dans tes livres. Acides aminés : réponse du taux protéique du tableau 17.5. Les autres repères sont ceux de l’application.`+(M?"":" Équilibre et énergie demandent le contexte (stade moyen et lait objectif).")+(T.miss.length?` Composition non lue pour : ${T.miss.join(", ")}.`:"")+(T.missBE.length?` Bilan électrolytique non lu pour : ${T.missBE.join(", ")} (non compté).`:"")+(T.ms==0?" Ajoute des aliments à la ration.":"")}
+$("atec").onclick=openTec;$("tcx").onclick=()=>{$("tec").hidden=true};
+$("tiles").addEventListener("click",e=>{const k=e.target.dataset.t;if(k){TR=k;openTec()}});
+document.querySelectorAll("input[name=un]").forEach(e=>e.addEventListener("change",()=>{R[cur].un=e.value;sv();drawR()}));
+$("rc").addEventListener("input",()=>{R[cur].cm=$("rc").value;sv()});
+function openEco(){const r=R[cur],b=r.v==="vl"?calcBes():null,M=b?metrics(r.ali,b):null,ids=Object.keys(r.ali).filter(c=>AM[c]&&r.ali[c]>0);
+ let tot=0;const rows=ids.map(c=>{const a=AM[c],q=r.ali[c],px=PR[c],co=px!=null?q*px/1000:null;if(co!=null)tot+=co;return[a[1],q,px,co]});
+ const miss=rows.filter(x=>x[3]==null).map(x=>x[0]),eff=n("eff")||1;
+ $("ecb").innerHTML=`<div class="cards"><div><small>Coût (DH/vache/jour)</small><b>${f(tot,2)}</b></div><div><small>Coût du troupeau (DH/jour)</small><b>${f(tot*eff*rfac(),0)}</b></div><div><small>Coût par kg de lait permis (DH)</small><b>${M&&M.lait>0&&tot?f(tot/M.lait,2):"–"}</b></div></div>`+
+ `<div class="tw" style="padding:0"><table><tr><th>Aliment</th><th>kg MB</th><th>DH/t</th><th>DH/jour</th><th>Part</th></tr>${rows.map(x=>`<tr><td>${x[0]}</td><td>${f(x[1],1)}</td><td>${x[2]!=null?f(x[2],0):"–"}</td><td>${x[3]!=null?f(x[3],2):"–"}</td><td>${x[3]!=null&&tot?f(x[3]/tot*100,0)+" %":"–"}</td></tr>`).join("")}</table></div>`+
+ (miss.length?`<p class="hint">Prix manquant : ${miss.join(", ")}.</p>`:"")+`<p class="hint">Troupeau : ${f(eff,0)} vache(s), ${f(n("rf"),0)} % de refus (quantités à distribuer).</p>`;$("eco").hidden=false}
+function fillStk(){const r=R[cur],d=Math.max(1,n("sj")||30),eff=n("eff")||1,fac=rfac(),ids=Object.keys(r.ali).filter(c=>AM[c]&&r.ali[c]>0);
+ $("skb").innerHTML=`<div class="tw" style="padding:0"><table><tr><th>Aliment</th><th>kg MB par jour (troupeau)</th><th>kg MB sur ${d} j</th><th>Tonnes</th></tr>${ids.map(c=>{const day=r.ali[c]*eff*fac;return`<tr><td>${AM[c][1]}</td><td>${f(day,0)}</td><td>${f(day*d,0)}</td><td>${f(day*d/1000,2)}</td></tr>`}).join("")}</table></div><p class="hint">${f(eff,0)} vache(s), ${f(n("rf"),0)} % de refus : quantités à distribuer.</p>`}
+function openStk(){$("stk").hidden=false;fillStk()}
+$("ecx").onclick=()=>{$("eco").hidden=true};$("skx").onclick=()=>{$("stk").hidden=true};$("sj").addEventListener("input",fillStk);
+$("syn").addEventListener("change",e=>{if(e.target.id!="anl")return;const v=e.target.value;e.target.value="";if(v=="tec")openTec();else if(v=="eco")openEco();else if(v=="stk")openStk();else if(v=="env"){dirty=true;setDirty("Analyse environnementale : pas encore disponible.");setTimeout(()=>{dirty=false;$("dirty").hidden=true},2500)}});
+$("rf").addEventListener("input",()=>{R[cur].rf=$("rf").value;sv();updTot()});
+$("rsave").onclick=()=>{SN=JSON.stringify(R[cur]);sv();dirty=true;setDirty("Ration enregistrée.");setTimeout(()=>{dirty=false;$("dirty").hidden=true},1500)};
+$("rcancel").onclick=()=>{if(SN){R[cur]=JSON.parse(SN);sv();openRation(cur)}};
+function openFic(){const r=R[cur],b=r.v==="vl"?calcBes():null,M=b?metrics(r.ali,b):null,eff=n("eff")||1,fac=rfac();
+ const ids=Object.keys(r.ali).filter(c=>AM[c]&&r.ali[c]>0);let tmb=0,tms=0,cost=0,miss=0;const tl=[];
+ const grp=(t,nm)=>{const L=ids.filter(c=>AM[c][2]==t);if(!L.length)return"";tl.push(nm+" :");return`<tr class="sec"><td colspan="6">${nm}</td></tr>`+L.map(c=>{const a=AM[c],q=r.ali[c],m=q*a[3]/100,px=PR[c],co=px!=null?q*px/1000:null;tmb+=q;tms+=m;if(co!=null)cost+=co;else miss++;tl.push("- "+a[1]+" : "+f(q,1)+" kg brut");return`<tr><td>${a[1]}</td><td>${f(q,1)}</td><td>${f(m,1)}</td><td>${f(q*eff*fac,0)}</td><td>${px!=null?f(px,0):"–"}</td><td>${co!=null?f(co,2):"–"}</td></tr>`}).join("")};
+ const body=grp("f","Fourrages")+grp("c","Concentrés")+grp("m","Minéraux et vitamines");
+ const cov=b?[["Énergie (UFL)",M.uf,b.u,2],["PDI (g)",M.pd,b.pd,0],["Calcium absorbable (g)",M.ca,b.ca,1],["Phosphore absorbable (g)",M.p,b.ph,1],["Encombrement (UEL)",M.uel,b.ci,1]]:[];
+ const vd=document.querySelector("#bil .vd"),ctx=r.v==="vl"?`${f(eff,0)} vache${eff>1?"s":""} · ${f(n("pv"),0)} kg · lait objectif ${f(n("ld"),1)} kg/j · stade ${f(n("st"),1)} mois · TB ${f(n("tb"),0)} / TP ${f(n("tp"),0)}`:"";
+ $("fcb").innerHTML=`<h2 id="ft">Fiche de ration : ${esc(r.n)}</h2><div class="ent"><span>${esc(r.c)}</span><span>Contexte du ${fd(r.d)}</span><span>Établie le ${fd(today())}</span></div><p>${ctx}</p>`+
+ `<div class="tw" style="padding:0"><table><tr><th>Aliment</th><th>kg brut / vache / j</th><th>kg MS</th><th>Troupeau (kg brut/j)</th><th>DH/t</th><th>DH/j</th></tr>${body}<tr class="tot"><td>Total</td><td>${f(tmb,1)}</td><td>${f(tms,1)}</td><td>${f(tmb*eff*fac,0)}</td><td></td><td>${cost?f(cost,2):"–"}</td></tr></table></div>`+
+ (b?`<h3>Couverture des besoins</h3><table><tr><th>Critère</th><th>Apport</th><th>Besoin</th><th>Couverture</th></tr>${cov.map(([nm,a,bs,d])=>`<tr><td>${nm}</td><td>${f(a,d)}</td><td>${f(bs,d)}</td><td>${f(a/bs*100,0)} %</td></tr>`).join("")}</table><p>Lait permis par la ration : <b>${f(M.lait,1)} kg/j</b>${cost&&M.lait>0?` · coût : <b>${f(cost,2)} DH/vache/j</b>, ${f(cost/M.lait,2)} DH par kg de lait`:""}</p>`:"")+
+ (vd?`<div class="vd">${vd.innerHTML}</div>`:"")+(miss?`<p class="hint">Prix manquant pour ${miss} aliment${miss>1?"s":""} : le coût est incomplet.</p>`:"")+(r.cm?`<p><b>Commentaire :</b> ${esc(r.cm)}</p>`:"")+
+ `<p class="hint">Valeurs de la table INRA 2018, calcul indicatif à valider par le technicien.</p>`;
+ const txt=`Ration ${r.n} (${r.c}, ${fd(r.d)})\n${ctx}\nPar vache et par jour (kg brut) :\n${tl.join("\n")}\n`+(b?`Couverture : `+cov.slice(0,4).map(([nm,a,bs])=>nm.split(" ")[0]+" "+f(a/bs*100,0)+" %").join(", ")+`\nLait permis : ${f(M.lait,1)} kg/j`:"")+(cost?`\nCoût : ${f(cost,2)} DH/vache/jour`:"");
+ $("ftx").value=txt;$("fwa").href="https://wa.me/?text="+encodeURIComponent(txt);$("fic").hidden=false}
+$("afic").onclick=openFic;$("fcx").onclick=()=>{$("fic").hidden=true};
+$("fpr").onclick=()=>{try{window.print()}catch(e){}};
+$("fcp").onclick=()=>{const t=$("ftx");t.parentElement.open=true;t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}};
+$("exp").onclick=()=>{const blob=new Blob([JSON.stringify({v:1,R,PR,CUS},null,1)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="rationnement-sauvegarde-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);$("impmsg").textContent="Sauvegarde exportée : "+R.length+" ration(s)."};
+$("imp").addEventListener("change",e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();
+ rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!Array.isArray(j.R))throw 0;R=j.R;PR=j.PR||{};CUS=j.CUS||[];CUS.forEach(a=>{if(!(a[0] in AM)){AL.push(a);AM[a[0]]=a}});sv();try{localStorage.setItem("rat_prix",JSON.stringify(PR));localStorage.setItem("rat_min",JSON.stringify(CUS))}catch(x){}rows();$("impmsg").textContent="Sauvegarde importée : "+R.length+" ration(s)."}catch(x){$("impmsg").textContent="Fichier non reconnu : choisis une sauvegarde exportée par l’application."}};
+ rd.readAsText(fl);e.target.value=""});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+rows();
+</script>
+</body>
+</html>
