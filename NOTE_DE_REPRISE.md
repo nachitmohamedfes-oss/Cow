@@ -4,7 +4,7 @@ Je suis Nachit, technicien d’élevage. Je construis avec toi une application w
 
 ## Ce qui est fait
 - **Catégories** : vache laitière (complète), veau d’élevage (avant et après sevrage, lait et aliments d’allaitement compris), génisse laitière, taurillon laitier et taurillon viande (6 types de tableaux 5.3 à 5.8, énergie en UFV).
-- **Écrans** : liste des rations, fenêtre « Nouveau contexte » (nom, date, catégorie, troupeau, objectifs), écran de la ration (ajout d’aliments, quantités en MB, MS ou mixte, % de la MS des fourrages, prix en DH/t, % de refus, effectif), bilan, vue synthétique, comparaison de deux solutions, calcul automatique (couvre l’énergie et les PDI, ou au moindre coût), analyses économique et stocks, analyse technique, fiche de ration à imprimer ou envoyer par WhatsApp, export et import de sauvegarde.
+- **Écrans** : liste des rations, fenêtre « Nouveau contexte » (nom, date, catégorie, troupeau, objectifs), écran de la ration (ajout d’aliments, quantités en MB, MS ou mixte, % de la MS des fourrages, prix en DH/t, % de refus, effectif), bilan, vue synthétique, comparaison de deux solutions, calcul automatique (couvre l’énergie et les PDI, ou au moindre coût), analyses économique et stocks, analyse technique, fiche de ration à imprimer ou envoyer par WhatsApp, **plan par paliers de 50 kg** (génisses et taurillons : durée, quantités et coût de chaque palier, totaux de la période), export et import de sauvegarde.
 - **Analyse technique** (vache laitière) : équilibre, santé (acidose, seuils de la figure 15.5), énergie, azote, fibre, minéraux, matière grasse, acides aminés. Veaux, génisses et taurillons : équilibre, énergie, minéraux.
 - **Aliments** : 40 aliments de la table INRA 2018 lus sur images (locaux et importés), plus 4 aliments lactés, le sel et des produits minéraux créés par l’utilisateur.
 
@@ -22,7 +22,7 @@ Je suis Nachit, technicien d’élevage. Je construis avec toi une application w
 - Tout est testé dans un navigateur simulé, jamais sur un vrai téléphone.
 
 ## Prochaine étape
-1. Reprendre de mon ancienne application taurillons ce qui manque ici : le **plan par paliers de 50 kg** (une ration par palier de poids), la **densité énergétique visée**, la **composition de 16 concentrés** et le **CMV**, les dossiers clients et les rappels (WhatsApp, agenda).
+1. Reprendre de mon ancienne application taurillons ce qui manque ici : la **densité énergétique visée**, la **composition de 16 concentrés** et le **CMV**, les dossiers clients avec photos et les rappels (WhatsApp, agenda).
 2. Comparer 3 ou 4 rations avec mon Excel `taurillons.xlsm` pour contrôler les calculs.
 3. Brebis et agneaux (tableau 6.10 et modèle AlimOVINSv5.1).
 4. Garder la même méthode : lire les tableaux dans les PDF, afficher les valeurs lues pour que je les contrôle, puis intégrer, tester, mettre à jour `sw.js` (numéro de version) et le guide.

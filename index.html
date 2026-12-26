@@ -72,8 +72,9 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
 .pf{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.pf select{width:auto;min-width:120px}
 .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.gauge{background:var(--head);padding:10px;border-radius:4px;text-align:center}.gauge b{display:block;font-size:22px}.gauge small{display:block;color:var(--mute);font-size:12px}.gauge small.st0{color:#2e7d4f}.gauge small.st1{color:#c27c0e}.gauge small.st2{color:var(--bad)}.st9{color:var(--mute)}
 #fcb h2{margin:6px 0}#fcb table{margin:8px 0}#fcb tr.tot td{font-weight:700;background:var(--head)}#fcb .ent{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mute);font-size:14px}
-@media print{:root{--bg:#fff;--ink:#000;--head:#eee;--line:#999;--mute:#444;--card:#fff}body{background:#fff;color:#000}body>*:not(#fic){display:none!important}#fic{position:static;background:none;padding:0;overflow:visible}#fic .box{border:0;max-width:none;margin:0;padding:0}#fic .x,.noprint{display:none!important}#fcb table{min-width:0}}
+@media print{:root{--bg:#fff;--ink:#000;--head:#eee;--line:#999;--mute:#444;--card:#fff}body{background:#fff;color:#000}body>*:not(#fic):not(#pln){display:none!important}#fic,#pln{position:static;background:none;padding:0;overflow:visible}#fic .box,#pln .box{border:0;max-width:none;margin:0;padding:0}#fic .x,#pln .x,.noprint{display:none!important}#fcb table,#plb table{min-width:0}}
 .tools .imp{background:var(--head);border-radius:4px;padding:9px 12px;cursor:pointer}#impmsg{padding:0 16px 6px;display:block;min-height:1.2em}
+#plb tr.tot td{font-weight:700;background:var(--head)}#plb table{min-width:0;font-size:13px}#plb td,#plb th{padding:6px 5px;text-align:right}#plb td:first-child,#plb th:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -95,7 +96,7 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
   <div class="f w" style="margin:0 0 8px"><label for="rn">Nom <i>*</i></label><input id="rn" autocomplete="off"></div>
   <div class="f w" style="margin:0 0 8px"><label for="rc">Commentaire</label><input id="rc" autocomplete="off"></div>
   <button class="band" id="s1"></button>
-  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2 or" id="acost">Au moindre coût</button><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
+  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Au moindre coût</button><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
   <div class="dirty" id="dirty" hidden></div>
   <div id="syn" hidden></div>
   <details id="plan" hidden><summary>Plan d’allaitement (tableaux 4.1 et 4.2 du livre INRA 2007)</summary>
@@ -111,6 +112,12 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
   <h3>Bilan</h3><div id="bil"></div><div class="sb" id="sb" hidden></div>
  </div>
 </div>
+<div class="ov" id="pln" hidden><div class="box" role="dialog" aria-labelledby="plt"><button class="x" id="plx" aria-label="Fermer">×</button><h2 id="plt">Plan de rationnement par paliers de 50 kg</h2>
+ <div class="ctl noprint"><label for="pl0">Du poids (kg)</label><input id="pl0" type="number" step="50"><label for="pl1">au poids (kg)</label><input id="pl1" type="number" step="50"></div>
+ <div class="ctl noprint"><label class="sw2"><input type="checkbox" id="plsc" checked> Adapter les aliments non calculés à la capacité d’ingestion</label><select id="plm" aria-label="Mode de calcul"><option value="cv">Couvre l’énergie et les PDI</option><option value="cm">Au moindre coût (prix requis)</option></select></div>
+ <div id="plb"></div>
+ <div class="acts noprint"><a class="btn3" id="plwa" target="_blank" rel="noopener" style="text-decoration:none">Envoyer par WhatsApp</a><button class="btn2" id="plpr">Imprimer / PDF</button></div>
+</div></div>
 <div class="ov" id="fic" hidden><div class="box" role="dialog" aria-labelledby="ft"><button class="x" id="fcx" aria-label="Fermer">×</button><div id="fcb"></div>
  <div class="acts noprint"><a class="btn3" id="fwa" target="_blank" rel="noopener" style="text-decoration:none">Envoyer par WhatsApp</a><button class="btn3" id="fcp">Copier le texte</button><button class="btn2" id="fpr">Imprimer / PDF</button></div>
  <details class="noprint"><summary>Texte à copier</summary><textarea id="ftx" readonly rows="9" style="min-height:0"></textarea></details>
@@ -241,7 +248,11 @@ function bracket(ks,x){ks=ks.map(Number).sort((a,b)=>a-b);if(x<=ks[0])return[ks[
 function atW(row,g,k){const ks=Object.keys(row).filter(x=>row[x][k]!=null).map(Number);if(!ks.length)return null;const[a,b]=bracket(ks,g);return lin(g,a,b,row[a][k],row[b][k])}
 function interp(T,pv,g,k){const ws=Object.keys(T).map(Number).filter(w=>atW(T[w],g,k)!=null);if(!ws.length)return null;const[w0,w1]=bracket(ws,pv);return lin(pv,w0,w1,atW(T[w0],g,k),atW(T[w1],g,k))}
 function capI(P,x){const[a,b]=bracket(P.map(r=>r[0]),x),ya=P.find(r=>r[0]==a)[1],yb=P.find(r=>r[0]==b)[1];return lin(x,a,b,ya,yb)}
-function besVG(cat){const pv=n("vpv"),g=n("vgmq");if(!(pv>0)||!(g>0))return null;const note=[];
+function gainRange(T,pv){const ks=Object.keys(T).map(Number).sort((a,b)=>a-b);let rows;if(T[pv])rows=[T[pv]];else{const[a,b]=bracket(ks,pv);rows=a===b?[T[a]]:[T[a],T[b]]}
+ const mm=rows.map(r=>{const g=Object.keys(r).map(Number);return[Math.min(...g),Math.max(...g)]}),lo=Math.max(...mm.map(x=>x[0])),hi=Math.min(...mm.map(x=>x[1]));return lo<=hi?[lo,hi]:[Math.min(...mm.map(x=>x[0])),Math.max(...mm.map(x=>x[1]))]}
+function besVG(cat){const b=besVG0(cat);if(!b)return b;const pv=n("vpv"),g=n("vgmq"),T=cat==="ve"?VEAU:isTa(cat)?TAU[$("vtyp").value].d:GEN,[gl,gh]=gainRange(T,pv);
+ if((g<gl||g>gh)&&!b.note.some(x=>x.startsWith("gain")))b.note.push("gain hors de la table à ce poids ("+gl+" à "+gh+" g/j) : besoins pris à la limite du tableau");return b}
+function besVG0(cat){const pv=n("vpv"),g=n("vgmq");if(!(pv>0)||!(g>0))return null;const note=[];
  if(isTa(cat)){const typ=$("vtyp").value,T=TAU[typ],u=interp(T.d,pv,g,0),pd=interp(T.d,pv,g,1),ca=interp(T.d,pv,g,2),p=interp(T.d,pv,g,3),cap=capI(T.c,pv),ws=Object.keys(T.d).map(Number),gs=[].concat(...Object.values(T.d).map(r=>Object.keys(r).map(Number)));
   if(pv<Math.min(...ws)||pv>Math.max(...ws))note.push("poids hors de la table ("+Math.min(...ws)+" à "+Math.max(...ws)+" kg)");if(g<Math.min(...gs)||g>Math.max(...gs))note.push("gain hors de la table ("+Math.min(...gs)+" à "+Math.max(...gs)+" g/j)");
   return u==null?null:{vg:true,cat,u,pd,ca,ph:p,ci:cap,msi:null,note,unit:"UEB"}}
@@ -254,8 +265,8 @@ function besVG(cat){const pv=n("vpv"),g=n("vgmq");if(!(pv>0)||!(g>0))return null
  const ws=bracket(Object.keys(GEN),pv),gl=Math.min(...Object.keys(GEN[ws[0]]).concat(Object.keys(GEN[ws[1]])).map(Number));if(g<gl)note.push("gain inférieur au minimum du tableau à ce poids ("+gl+" g/j)");
  return{vg:true,cat,u,pd,ca,ph:p,ci:cap,msi:null,note,unit:"UEB"}}
 function gainPermis(b,uf,pd){const pv=n("vpv"),ve=b.cat==="ve",T=ve?VEAU:(isTa(b.cat)?TAU[$("vtyp").value].d:GEN),av=$("vph").value==="av",ku=ve?(av?0:1):0,kp=ve?(av?2:3):1;
- const ws=bracket(Object.keys(T),pv),gmin=Math.min(...Object.keys(T[ws[0]]).concat(Object.keys(T[ws[1]])).map(Number));let gU=0,gP=0,g=0;
- for(let x=gmin;x<=(isTa(b.cat)?2000:1000);x+=25){const u=interp(T,pv,x,ku),p=interp(T,pv,x,kp);if(u==null||p==null)continue;if(uf>=u)gU=x;if(pd>=p)gP=x;if(uf>=u&&pd>=p)g=x}
+ const[gmin,gmax]=gainRange(T,pv);let gU=0,gP=0,g=0;
+ for(let x=gmin;x<=gmax;x+=25){const u=interp(T,pv,x,ku),p=interp(T,pv,x,kp);if(u==null||p==null)continue;if(uf>=u)gU=x;if(pd>=p)gP=x;if(uf>=u&&pd>=p)g=x}
  return{g,gU,gP,gmin}}
 const GT=(v,m)=>v>0?f(v,0):"< "+m.gmin;
 function besV(){const el=$("besv"),b=besVG($("dc").value);if(!b){el.textContent="Renseigne le poids vif et le gain visé.";return}
@@ -330,7 +341,7 @@ function openRation(i){cur=i;const r=R[i];IDS.forEach(k=>{$(k).value=r.vals&&r.v
  document.querySelectorAll(".lv").forEach(e=>e.style.display="none");$("rv").hidden=false;$("nav").classList.remove("on");$("rn").value=r.n;$("rf").value=r.rf||0;SN=JSON.stringify(r);$("rc").value=r.cm||"";document.querySelector("input[name=un][value="+(r.un||"mb")+"]").checked=true;$("s1").textContent=r.c+" · Contexte · "+fd(r.d)+" ✎";dirty=false;drawR();scrollTo(0,0)}
 const refMS=()=>{const r=R[cur];if(!r||!HB(r))return null;const b=calcBes();return b?b.msi:null};
 const unitOf=a=>{const u=(R[cur]&&R[cur].un)||"mb";return u=="mix"?(a[2]=="f"?"ms":"mb"):u};
-function drawR(){const r=R[cur];$("plan").hidden=!(r.v==="ve");r.ali=r.ali||{};r.cfg=r.cfg||{};const REF=refMS();const ids=Object.keys(r.ali).filter(c=>AM[c]);
+function drawR(){const r=R[cur];$("plan").hidden=!(r.v==="ve");$("aplan").hidden=!(r.v==="tv"||r.v==="tl"||r.v==="ge");r.ali=r.ali||{};r.cfg=r.cfg||{};const REF=refMS();const ids=Object.keys(r.ali).filter(c=>AM[c]);
  const rowOf=c=>{const a=AM[c],q=r.ali[c],g=cf(c),cc=a[2]!="m",u=unitOf(a);
   return`<tr><td>${{f:"🌿",c:"🌾",m:"💎",l:"🥛"}[a[2]]}</td><td>${a[1]}<small>${c}</small></td><td>${cc?`<input type="checkbox" data-k="${c}" ${g.c?"checked":""} aria-label="À calculer : ${a[1]}">`:""}</td><td><input type="number" step="${a[2]=="m"?0.05:0.5}" min="0" data-q="${c}" data-u="${u}" value="${+(u=="ms"?q*a[3]/100:q).toFixed(2)}" ${g.c?"disabled":""} aria-label="kg ${u=="ms"?"de MS":"bruts"} de ${a[1]}"><small>${u.toUpperCase()}</small></td><td id="ms_${c}"></td><td id="mt_${c}"></td><td>${cc?`<input type="number" step="0.5" min="0" data-mn="${c}" value="${g.mn}" aria-label="Minimum ${a[1]}">`:""}</td><td>${cc?`<input type="number" step="0.5" min="0" data-mx="${c}" value="${g.mx}" aria-label="Maximum ${a[1]}">`:""}</td><td id="pc_${c}">${a[2]=="f"&&REF?`<input type="number" step="1" min="0" data-pc="${c}" aria-label="Part de ${a[1]} en % de la MS">`:""}</td><td>${f(a[4],2)}</td><td>${f(a[5],2)}</td><td>${f(a[6],0)}</td><td>${a[16]==null?"–":f(a[16],0)}</td><td><input type="number" step="50" min="0" data-px="${c}" class="${PR[c]>0&&PR[c]<50?"err":""}" title="Prix en DH par tonne, pas par kg" value="${PR[c]!=null?PR[c]:""}" aria-label="Prix en dirhams par tonne : ${a[1]}"></td><td><button class="rm" data-d="${c}" aria-label="Retirer ${a[1]}">×</button></td></tr>`};
  const sec=(t,nm)=>{const L=ids.filter(c=>AM[c][2]==t);return L.length?`<tr class="sec"><td colspan="15">${nm}</td></tr>`+L.map(rowOf).join(""):""};
@@ -561,6 +572,29 @@ $("ln_no").onclick=()=>{$("lform").hidden=true;fillA()};
 $("ln_ok").onclick=()=>{const nm=$("ln_n").value.trim(),ms=+$("ln_ms").value,u=+$("ln_u").value,pd=+$("ln_p").value;$("ln_n").classList.toggle("err",!nm);if(!nm||!(ms>0)||!(u>0)||!(pd>0))return;
  const a=["LAC"+Date.now().toString(36),nm,"l",ms,u,u*1.05,pd,0,null,null];AL.push(a);AM[a[0]]=a;CUS.push(a);try{localStorage.setItem("rat_min",JSON.stringify(CUS))}catch(e){}$("lform").hidden=true;fillA()};
 $("dc").addEventListener("change",()=>{const v=$("dc").value;if(v==="tl")$("vtyp").value="5.8";if(v==="tv")$("vtyp").value="5.3"});
+function openPlan(){const r=R[cur],df={tl:600,tv:650,ge:450}[r.v]||600;$("pl0").value=n("vpv");$("pl1").value=Math.max(n("vpv"),df);$("pln").hidden=false;fillPlan()}
+function fillPlan(){const r=R[cur],cat=r.v,keep=$("vpv").value,ali0={...r.ali},ids=Object.keys(ali0).filter(c=>AM[c]),g=n("vgmq"),el=$("plb");
+ const a0=Math.max(1,n("pl0")),z=Math.max(a0,n("pl1")),cm=$("plm").value==="cm",eff=EFF()||1,fac=rfac();
+ if(!ids.length||!ids.some(c=>cf(c).c)){el.innerHTML='<p class="hint">Compose la ration, puis coche « À calc. » pour les aliments dont la quantité doit s’adapter à chaque palier (en général les concentrés).</p>';$("plwa").removeAttribute("href");return}
+ const W=[];for(let w=a0;w<=z+1e-9&&W.length<16;w+=50)W.push(w);const cap0=besVG(cat)?besVG(cat).ci:null,cols=[];
+ try{W.forEach(w=>{$("vpv").value=w;const b=besVG(cat);if(!b){cols.push(null);return}
+  const sc=$("plsc").checked&&cap0?b.ci/cap0:1,A={};ids.forEach(c=>{A[c]=cf(c).c?ali0[c]:Math.round(ali0[c]*sc*10)/10});
+  r.ali=A;const s=solve(cm,true);if(s&&s.fl)s.fl.forEach((c,i)=>{A[c]=s.out[i]});
+  const M=metrics(A,b);cols.push({w,A:{...A},b,M,warn:b.note.length>0,days:g>0?50000/g:0})})}finally{r.ali=ali0;$("vpv").value=keep}
+ const C=cols.filter(Boolean);if(!C.length){el.innerHTML='<p class="hint">Renseigne le poids vif et le gain visé dans le contexte.</p>';return}
+ const last=C.length-1,dj=(k)=>k<last?C[k].days:0,tot=c=>C.reduce((s,x,k)=>s+x.A[c]*dj(k),0),days=C.reduce((s,x,k)=>s+dj(k),0);
+ let cost=0;C.forEach((x,k)=>{x.cost=0;Object.keys(x.A).forEach(c=>{if(PR[c]!=null)x.cost+=x.A[c]*PR[c]/1000});cost+=x.cost*dj(k)});
+ const en=UEN(),head='<tr><th>Aliment (kg brut / animal / jour)</th>'+C.map(x=>`<th>${f(x.w,0)} kg${x.warn?" ⚠":""}</th>`).join("")+'<th>Total période (kg / animal)</th><th>Total troupeau (kg)</th></tr>';
+ const rows=ids.map(c=>`<tr><td>${AM[c][1]}${cf(c).c?" <small>(calculé)</small>":""}</td>${C.map(x=>`<td>${f(x.A[c],1)}</td>`).join("")}<td>${f(tot(c),0)}</td><td>${f(tot(c)*eff*fac,0)}</td></tr>`).join("");
+ const mr=(nm,fn,tail)=>`<tr class="tot"><td>${nm}</td>${C.map(x=>`<td>${fn(x)}</td>`).join("")}<td>${tail||""}</td><td></td></tr>`;
+ el.innerHTML=`<div class="ent"><span>${esc(r.n)}</span><span>${esc(r.c)}</span><span>${f(eff,0)} ${eff>1?"animaux":"animal"}</span><span>gain visé ${f(g,0)} g/j</span>${isTa(cat)?`<span>${TAUN[$("vtyp").value]}</span>`:""}</div><div class="tw" style="padding:0"><table>${head}${rows}`+
+ mr("Durée du palier (jours)",x=>x===C[last]?"–":f(x.days,0),f(days,0)+" j")+mr("Énergie ("+en+", % du besoin)",x=>f(x.M.uf/x.b.u*100,0))+mr("PDI (% du besoin)",x=>f(x.M.pd/x.b.pd*100,0))+mr("Encombrement (% de la capacité)",x=>f(x.M.uel/x.b.ci*100,0))+(C.every(x=>x.b.ca!=null)?mr("Calcium abs. (% du besoin)",x=>f(x.M.ca/x.b.ca*100,0)):"")+mr("Gain permis (g/j)",x=>GT(x.M.g,x.M))+mr("Coût (DH/animal/jour)",x=>x.cost?f(x.cost,2):"–",cost?f(cost,0)+" DH":"")+`</table></div>`+
+ `<p class="hint">Le palier au poids final marque la fin de la période : il n’est pas compté dans les durées. Chaque palier dure le temps de prendre 50 kg au gain visé. ${$("plsc").checked?"Les aliments non calculés sont proportionnels à la capacité d’ingestion de chaque palier.":"Les aliments non calculés restent à leur quantité de départ."} ${C.some(x=>x.warn)?" ⚠ : poids ou gain hors de la table pour ce palier, les besoins sont pris à la limite du tableau.":""} Besoins : tableaux du livre INRA 2007.</p>`;
+ const txt="Plan de rationnement par paliers – "+r.n+" ("+r.c+"), "+f(eff,0)+" animal(aux), gain visé "+f(g,0)+" g/j\n"+C.map(x=>f(x.w,0)+" kg : "+ids.filter(c=>x.A[c]>0).map(c=>AM[c][1]+" "+f(x.A[c],1)).join(", ")+" (kg brut/jour)").join("\n")+"\nDurée : "+f(days,0)+" jours"+(cost?" · coût : "+f(cost,0)+" DH par animal":"");
+ $("plwa").href="https://wa.me/?text="+encodeURIComponent(txt)}
+$("aplan").onclick=openPlan;$("plx").onclick=()=>{$("pln").hidden=true};
+["pl0","pl1","plsc","plm"].forEach(id=>{$(id).addEventListener("input",fillPlan);$(id).addEventListener("change",fillPlan)});
+$("plpr").onclick=()=>{try{window.print()}catch(e){}};
 rows();
 </script>
 </body>
