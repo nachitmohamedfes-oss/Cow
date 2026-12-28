@@ -168,8 +168,8 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
  <p class="hint" id="soon" hidden>Les champs de cette catégorie seront ajoutés ensuite.</p>
  <div id="vg" hidden><h3>Animal en croissance</h3>
   <div class="f"><label for="veff">Effectif</label><input id="veff" type="number" min="1" value="1"></div>
-  <div class="f"><label for="vpv">Poids vif (kg)</label><input id="vpv" type="number" value="100"></div>
-  <div class="f"><label for="vgmq">Gain de poids visé (g/jour)</label><input id="vgmq" type="number" step="50" value="800"></div>
+  <div class="f"><label for="vpv">Poids vif (kg)</label><input id="vpv" type="number" step="10" min="0" value="100"></div>
+  <div class="f"><label for="vgmq">Gain de poids visé (g/jour)</label><input id="vgmq" type="number" step="100" min="0" value="800"><select id="vgl" aria-label="Choisir le gain visé" style="margin-top:4px"></select><small id="vgh" class="hint"></small></div>
   <div class="f w" id="vtw" hidden><label for="vtyp">Type de taurillon</label><select id="vtyp"><option value="19.7">Charolais et croisés</option><option value="19.8">Limousin, Blond d’Aquitaine</option><option value="19.9">Salers, précocité moyenne</option><option value="19.10">Laitier : Holstein, Normand, Montbéliard</option><option value="5.5">Taureau de 2 ans (INRA 2007)</option></select></div>
   <div class="f" id="vphw"><label for="vph">Phase</label><select id="vph"><option value="av">Avant sevrage</option><option value="ap" selected>Après sevrage</option></select></div>
   <h3>Besoins du jour</h3><div id="besv" class="hint bt"></div>
@@ -308,7 +308,7 @@ function chk(){const nm=$("dn").value.trim(),vl=$("dc").value==="vl",vg=isVG($("
  $("dok").disabled=!(nm&&$("dc").value&&!ms);$("dok").textContent=ei===null?"Créer":"Enregistrer";if(vg)besV();if(vl){chart("g1",(s,p)=>PL(s,pic(p),p),0,60,10);chart("g2",CI,10,24,2);
  const sl=Math.max(1,Math.round(n("st")*4.33)),pp=n("pp")/100;$("pot").textContent=$("st").value!==""?"Lait potentiel à ce stade : "+f(pp*PL(sl,pic(true),true)+(1-pp)*PL(sl,pic(false),false))+" kg/j.":"";bes()}}
 function openCtx(i){ei=i;const r=i===null?{n:"",d:today(),v:"",vals:{}}:R[i];$("dt").textContent=i===null?"Nouveau contexte":"Contexte de la ration";
- $("dn").value=r.n;$("dd").value=r.d;$("dc").value=r.v;IDS.forEach(k=>{$(k).value=r.vals&&r.vals[k]!==undefined?r.vals[k]:DEFV[k]});tab(1);$("dlg").hidden=false;chk();$("dn").focus()}
+ $("dn").value=r.n;$("dd").value=r.d;$("dc").value=r.v;IDS.forEach(k=>{$(k).value=r.vals&&r.vals[k]!==undefined?r.vals[k]:DEFV[k]});tab(1);$("dlg").hidden=false;syncGain(!(r.vals&&r.vals.vgmq));chk();$("dn").focus()}
 $("dc").innerHTML='<option value="">&nbsp;</option><optgroup label="Bovin lait"><option value="ve">Veau d’élevage</option><option value="vl">Vache laitière</option><option>Vache tarie</option><option value="ge">Génisse laitière</option><option value="tl">Taurillon laitier</option><option>Vache de réforme laitière</option><option>Bœuf laitier</option></optgroup><optgroup label="Bovin viande"><option>Vache allaitante</option><option>Génisse viande de renouvellement</option><option value="tv">Taurillon viande</option><option>Génisse viande à l’engraissement</option><option>Vache allaitante à l’engraissement</option><option>Bœufs viande</option></optgroup>';
 $("menu").onclick=()=>$("nav").classList.toggle("on");$("goList").onclick=()=>{$("nav").classList.remove("on");showList()};
 $("nouv").onclick=()=>openCtx(null);$("dno").onclick=$("dno2").onclick=()=>{$("dlg").hidden=true};$("ddr").onclick=()=>{$("dd").value=today()};
@@ -355,7 +355,7 @@ AL.forEach(a=>{a[20]=a[0] in UB?UB[a[0]]:(a[2]=="m"?0:a[7])});
 CUS.forEach(a=>{AL.push(a);AM[a[0]]=a});
 function showList(){$("rv").hidden=true;$("sb").hidden=true;document.querySelectorAll(".lv").forEach(e=>e.style.display="");cur=null;rows()}
 function rfac(){const x=Math.min(.9,Math.max(0,n("rf")/100));return 1/(1-x)}
-function openRation(i){cur=i;const r=R[i];const OLD={"5.3":"19.7","5.4":"19.8","5.6":"19.9","5.7":"19.10","5.8":"19.10"};if(r.vals&&OLD[r.vals.vtyp])r.vals.vtyp=OLD[r.vals.vtyp];IDS.forEach(k=>{$(k).value=r.vals&&r.vals[k]!==undefined?r.vals[k]:DEFV[k]});$("dc").value=r.v;
+function openRation(i){cur=i;const r=R[i];const OLD={"5.3":"19.7","5.4":"19.8","5.6":"19.9","5.7":"19.10","5.8":"19.10"};if(r.vals&&OLD[r.vals.vtyp])r.vals.vtyp=OLD[r.vals.vtyp];IDS.forEach(k=>{$(k).value=r.vals&&r.vals[k]!==undefined?r.vals[k]:DEFV[k]});$("dc").value=r.v;syncGain(!(r.vals&&r.vals.vgmq));
  document.querySelectorAll(".lv").forEach(e=>e.style.display="none");$("rv").hidden=false;$("nav").classList.remove("on");$("rn").value=r.n;$("rf").value=r.rf||0;SN=JSON.stringify(r);$("rc").value=r.cm||"";document.querySelector("input[name=un][value="+(r.un||"mb")+"]").checked=true;$("s1").textContent=r.c+" · Contexte · "+fd(r.d)+" ✎";dirty=false;drawR();scrollTo(0,0)}
 const refMS=()=>{const r=R[cur];if(!r||!HB(r))return null;const b=calcBes();return b?b.msi:null};
 const unitOf=a=>{const u=(R[cur]&&R[cur].un)||"mb";return u=="mix"?(a[2]=="f"?"ms":"mb"):u};
@@ -597,15 +597,16 @@ function fillPlan(){const r=R[cur],cat=r.v,keep=$("vpv").value,ali0={...r.ali},i
  const a0=Math.max(1,n("pl0")),z=Math.max(a0,n("pl1")),cm=$("plm").value==="cm",eff=EFF()||1,fac=rfac();
  if(!ids.length||!ids.some(c=>cf(c).c)){el.innerHTML='<p class="hint">Compose la ration, puis coche « À calc. » pour les aliments dont la quantité doit s’adapter à chaque palier (en général les concentrés).</p>';$("plwa").removeAttribute("href");return}
  const W=[];for(let w=a0;w<z-1e-9&&W.length<15;w+=50)W.push(w);W.push(z);const cap0=besVG(cat)?besVG(cat).ci:null,cols=[];
- try{W.forEach(w=>{$("vpv").value=w;const b=besVG(cat);if(!b){cols.push(null);return}
+ try{W.forEach(w=>{$("vpv").value=w;const R_=gmaxAt(cat);$("vgmq").value=R_?Math.min(g,R_[1]):g;const gp=n("vgmq");const b=besVG(cat);if(!b){cols.push(null);return}
   const sc=$("plsc").checked&&cap0?b.ci/cap0:1,A={};ids.forEach(c=>{A[c]=cf(c).c?ali0[c]:Math.round(ali0[c]*sc*10)/10});
   r.ali=A;const s=solve(cm,true);if(s&&s.fl)s.fl.forEach((c,i)=>{A[c]=s.out[i]});
-  const M=metrics(A,b);cols.push({w,A:{...A},b,M,warn:b.note.length>0})})}finally{r.ali=ali0;$("vpv").value=keep}
+  const M=metrics(A,b);cols.push({w,g:gp,A:{...A},b,M,warn:b.note.length>0})})}finally{r.ali=ali0;$("vpv").value=keep;$("vgmq").value=g}
  const C=cols.filter(Boolean);if(!C.length){el.innerHTML='<p class="hint">Renseigne le poids vif et le gain visé dans le contexte.</p>';return}
- const last=C.length-1;C.forEach((x,k)=>{x.days=k<last&&g>0?(C[k+1].w-x.w)*1000/g:0});const dj=(k)=>k<last?C[k].days:0,tot=c=>C.reduce((s,x,k)=>s+x.A[c]*dj(k),0),days=C.reduce((s,x,k)=>s+dj(k),0);
+ const last=C.length-1;C.forEach((x,k)=>{x.days=k<last&&x.g>0?(C[k+1].w-x.w)*1000/x.g:0});const dj=(k)=>k<last?C[k].days:0,tot=c=>C.reduce((s,x,k)=>s+x.A[c]*dj(k),0),days=C.reduce((s,x,k)=>s+dj(k),0);
  let cost=0;C.forEach((x,k)=>{x.cost=0;Object.keys(x.A).forEach(c=>{if(PR[c]!=null)x.cost+=x.A[c]*PR[c]/1000});cost+=x.cost*dj(k)});
  const en=UEN(),head='<tr><th>Aliment (kg brut / animal / jour)</th>'+C.map(x=>`<th>${f(x.w,0)} kg${x.warn?" ⚠":""}</th>`).join("")+'<th>Total période (kg / animal)</th><th>Total troupeau (kg)</th></tr>';
- const rows=ids.map(c=>`<tr><td>${AM[c][1]}${cf(c).c?" <small>(calculé)</small>":""}</td>${C.map(x=>`<td>${f(x.A[c],1)}</td>`).join("")}<td>${f(tot(c),0)}</td><td>${f(tot(c)*eff*fac,0)}</td></tr>`).join("");
+ const gr=`<tr class="tot"><td>Gain visé (g/j)</td>${C.map(x=>`<td>${f(x.g,0)}</td>`).join("")}<td></td><td></td></tr>`;
+ const rows=gr+ids.map(c=>`<tr><td>${AM[c][1]}${cf(c).c?" <small>(calculé)</small>":""}</td>${C.map(x=>`<td>${f(x.A[c],1)}</td>`).join("")}<td>${f(tot(c),0)}</td><td>${f(tot(c)*eff*fac,0)}</td></tr>`).join("");
  const mr=(nm,fn,tail)=>`<tr class="tot"><td>${nm}</td>${C.map(x=>`<td>${fn(x)}</td>`).join("")}<td>${tail||""}</td><td></td></tr>`;
  el.innerHTML=`<div class="ent"><span>${esc(r.n)}</span><span>${esc(r.c)}</span><span>${f(eff,0)} ${eff>1?"animaux":"animal"}</span><span>gain visé ${f(g,0)} g/j</span>${isTa(cat)?`<span>${TAUN[$("vtyp").value]}</span>`:""}</div><div class="tw" style="padding:0"><table>${head}${rows}`+
  mr("Durée du palier (jours)",x=>x===C[last]?"–":f(x.days,0),f(days,0)+" j")+mr("Énergie ("+en+", % du besoin)",x=>f(x.M.uf/x.b.u*100,0))+mr("PDI (% du besoin)",x=>f(x.M.pd/x.b.pd*100,0))+mr("Encombrement (% de la capacité)",x=>f(x.M.uel/x.b.ci*100,0))+(C.every(x=>x.b.ca!=null)?mr("Calcium abs. (% du besoin)",x=>f(x.M.ca/x.b.ca*100,0)):"")+mr("Gain permis (g/j)",x=>GT(x.M.g,x.M))+mr("Coût (DH/animal/jour)",x=>x.cost?f(x.cost,2):"–",cost?f(cost,0)+" DH":"")+`</table></div>`+
@@ -616,6 +617,22 @@ $("aplan").onclick=openPlan;$("plx").onclick=()=>{$("pln").hidden=true};
 ["pl0","pl1","plsc","plm"].forEach(id=>{$(id).addEventListener("input",fillPlan);$(id).addEventListener("change",fillPlan)});
 $("plpr").onclick=()=>{try{window.print()}catch(e){}};
 rows();
+
+// Gain visé : maximum du tableau par défaut, liste de choix, boutons − / + sur les nombres
+function gmaxAt(cat){const pv=n("vpv");if(!(cat==="ve"||cat==="ge"||isTa(cat))||!(pv>0))return null;return gainRange(cat==="ve"?VEAU:isTa(cat)?TAU[$("vtyp").value].d:GEN,pv)}
+function syncGain(toMax){const R_=gmaxAt(catNow()),sel=$("vgl"),h=$("vgh"),g=$("vgmq");sel.hidden=!R_;if(!R_){h.textContent="";return}
+ const [lo,hi]=R_,old=g.value,v=toMax||!(n("vgmq")>0)||n("vgmq")>hi?hi:n("vgmq"),L=[];for(let x=hi;x>lo;x-=100)L.push(x);L.push(lo);
+ sel.innerHTML='<option value="">Choisir un autre gain…</option>'+L.map(x=>`<option value="${x}">${x} g/j${x===hi?" (maximum)":""}</option>`).join("");
+ g.value=v;h.textContent="Maximum à ce poids : "+hi+" g/j";
+ if(String(v)!==old){g.dispatchEvent(new Event("input",{bubbles:true}))}}
+$("vgl").addEventListener("change",e=>{if(!e.target.value)return;const g=$("vgmq");g.value=e.target.value;g.dispatchEvent(new Event("input",{bubbles:true}));g.dispatchEvent(new Event("change",{bubbles:true}));e.target.value=""});
+$("vpv").addEventListener("change",()=>syncGain(true));$("vtyp").addEventListener("change",()=>syncGain(true));$("vgmq").addEventListener("change",()=>syncGain(false));
+$("dc").addEventListener("change",()=>syncGain(true));
+document.head.insertAdjacentHTML("beforeend","<style>.stp{display:inline-flex;align-items:center;gap:2px;max-width:100%}.stp input{min-width:4.5em;flex:1}.stp button{min-width:30px;min-height:30px;padding:0 6px;font-size:18px}@media print{.stp button{display:none}}</style>");
+function steppers(){document.querySelectorAll('input[type="number"]').forEach(i=>{if(i.parentNode.classList.contains("stp"))return;const w=document.createElement("span");w.className="stp";i.before(w);
+ const bt=(t,d)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",d>0?"Augmenter":"Diminuer");b.onclick=e=>{e.preventDefault();e.stopPropagation();const st=+i.step||1;let v=Math.round(((+i.value||0)+d*st)*1000)/1000;if(i.min!=="")v=Math.max(+i.min,v);if(i.max!=="")v=Math.min(+i.max,v);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))};return b};
+ w.append(bt("−",-1),i,bt("+",1))})}
+steppers();new MutationObserver(steppers).observe(document.body,{childList:true,subtree:true});
 </script>
 </body>
 </html>
