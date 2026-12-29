@@ -400,7 +400,7 @@ const refMS=()=>{const r=R[cur];if(!r||!HB(r))return null;const b=calcBes();retu
 const unitOf=a=>{const u=(R[cur]&&R[cur].un)||"mb";return u=="mix"?(a[2]=="f"?"ms":"mb"):u};
 function drawR(){const r=R[cur];$("plan").hidden=!(r.v==="ve");$("aplan").hidden=!(r.v==="tv"||r.v==="tl"||r.v==="ge"||r.v==="ag");r.ali=r.ali||{};r.cfg=r.cfg||{};const REF=refMS();const ids=Object.keys(r.ali).filter(c=>AM[c]);
  const rowOf=c=>{const a=AM[c],q=r.ali[c],g=cf(c),cc=a[2]!="m",u=unitOf(a);
-  return`<tr><td>${{f:"🌿",c:"🌾",m:"💎",l:"🥛"}[a[2]]}</td><td>${a[1]}<small>${c}</small></td><td>${cc?`<input type="checkbox" data-k="${c}" ${g.c?"checked":""} aria-label="À calculer : ${a[1]}">`:""}</td><td><input type="number" step="${a[2]=="m"?0.05:0.5}" min="0" data-q="${c}" data-u="${u}" value="${+(u=="ms"?q*a[3]/100:q).toFixed(2)}" ${g.c?"disabled":""} aria-label="kg ${u=="ms"?"de MS":"bruts"} de ${a[1]}"><small>${u.toUpperCase()}</small></td><td id="ms_${c}"></td><td id="mt_${c}"></td><td>${cc?`<input type="number" step="0.5" min="0" data-mn="${c}" value="${g.mn}" aria-label="Minimum ${a[1]}">`:""}</td><td>${cc?`<input type="number" step="0.5" min="0" data-mx="${c}" value="${g.mx}" aria-label="Maximum ${a[1]}">`:""}</td><td id="pc_${c}">${a[2]=="f"&&REF?`<input type="number" step="1" min="0" data-pc="${c}" aria-label="Part de ${a[1]} en % de la MS">`:""}</td><td>${f(a[4],2)}</td><td>${f(a[5],2)}</td><td>${f(a[6],0)}</td><td>${a[16]==null?"–":f(a[16],0)}</td><td><input type="number" step="50" min="0" data-px="${c}" class="${PR[c]>0&&PR[c]<50?"err":""}" title="Prix en DH par tonne, pas par kg" value="${PR[c]!=null?PR[c]:""}" aria-label="Prix en dirhams par tonne : ${a[1]}"></td><td><button class="rm" data-d="${c}" aria-label="Retirer ${a[1]}">×</button></td></tr>`};
+  return`<tr><td>${{f:"🌿",c:"🌾",m:"💎",l:"🥛"}[a[2]]}</td><td>${a[1]}<small>${c}</small></td><td>${cc?`<input type="checkbox" data-k="${c}" ${g.c?"checked":""} aria-label="À calculer : ${a[1]}">`:""}</td><td><input type="number" step="${a[2]=="m"||catNow()=="ag"||catNow()=="br"?0.05:0.5}" min="0" data-q="${c}" data-u="${u}" value="${+(u=="ms"?q*a[3]/100:q).toFixed(2)}" ${g.c?"disabled":""} aria-label="kg ${u=="ms"?"de MS":"bruts"} de ${a[1]}"><small>${u.toUpperCase()}</small></td><td id="ms_${c}"></td><td id="mt_${c}"></td><td>${cc?`<input type="number" step="0.5" min="0" data-mn="${c}" value="${g.mn}" aria-label="Minimum ${a[1]}">`:""}</td><td>${cc?`<input type="number" step="0.5" min="0" data-mx="${c}" value="${g.mx}" aria-label="Maximum ${a[1]}">`:""}</td><td id="pc_${c}">${a[2]=="f"&&REF?`<input type="number" step="1" min="0" data-pc="${c}" aria-label="Part de ${a[1]} en % de la MS">`:""}</td><td>${f(a[4],2)}</td><td>${f(a[5],2)}</td><td>${f(a[6],0)}</td><td>${a[16]==null?"–":f(a[16],0)}</td><td><input type="number" step="50" min="0" data-px="${c}" class="${PR[c]>0&&PR[c]<50?"err":""}" title="Prix en DH par tonne, pas par kg" value="${PR[c]!=null?PR[c]:""}" aria-label="Prix en dirhams par tonne : ${a[1]}"></td><td><button class="rm" data-d="${c}" aria-label="Retirer ${a[1]}">×</button></td></tr>`};
  const sec=(t,nm)=>{const L=ids.filter(c=>AM[c][2]==t);return L.length?`<tr class="sec"><td colspan="15">${nm}</td></tr>`+L.map(rowOf).join(""):""};
  $("rt").innerHTML=ids.length?sec("l","Lait et aliments d’allaitement")+sec("f","Fourrages")+sec("c","Concentrés")+sec("m","Minéraux et vitamines"):'<tr><td colspan="15" class="hint">Aucun aliment. Utilise « Ajouter un aliment ».</td></tr>';updTot()}
 const cf=c=>{const r=R[cur];r.cfg=r.cfg||{};return r.cfg[c]=r.cfg[c]||{c:false,mn:"",mx:""}};
@@ -467,7 +467,7 @@ $("aok").onclick=()=>{const r=R[cur];selA.forEach(c=>{if(!(c in r.ali))r.ali[c]=
 $("rt").addEventListener("input",e=>{const t=e.target,r=R[cur];
  if(t.dataset.pc){const ref=refMS();if(ref){const c=t.dataset.pc,a=AM[c],v=Math.max(0,parseFloat(t.value)||0);r.ali[c]=(v/100*ref)/(a[3]/100);const qi=document.querySelector('[data-q="'+c+'"]');if(qi)qi.value=+(qi.dataset.u=="ms"?v/100*ref:r.ali[c]).toFixed(2);if(Object.keys(r.ali).some(k=>cf(k).c)){dirty=true;setDirty()}sv();updTot()}return}
  if(t.dataset.px){t.classList.toggle("err",t.value!==""&&+t.value>0&&+t.value<50);if(t.value==="")delete PR[t.dataset.px];else PR[t.dataset.px]=+t.value;try{localStorage.setItem("rat_prix",JSON.stringify(PR))}catch(x){}updTot();return}
- if(t.dataset.q){const v=Math.max(0,parseFloat(t.value)||0),a=AM[t.dataset.q];r.ali[t.dataset.q]=t.dataset.u=="ms"?v*100/a[3]:v;if(Object.keys(r.ali).some(c=>cf(c).c)){dirty=true;setDirty()}}
+ if(t.dataset.q){const v=Math.max(0,parseFloat(t.value)||0),a=AM[t.dataset.q];const comp=compenser(r,t,t.dataset.u=="ms"?v*100/a[3]:v);if(!comp&&Object.keys(r.ali).some(c=>cf(c).c)){dirty=true;setDirty()}}
  if(t.dataset.mn){cf(t.dataset.mn).mn=t.value;dirty=true;setDirty()}
  if(t.dataset.mx){cf(t.dataset.mx).mx=t.value;dirty=true;setDirty()}
  sv();updTot()});
@@ -669,7 +669,7 @@ $("vpv").addEventListener("change",()=>syncGain(true));$("vtyp").addEventListene
 $("dc").addEventListener("change",()=>{const ag=$("dc").value==="ag";$("vgmq").step=ag?50:100;$("vpv").step=ag?1:10;if(ag&&!(n("vpv")>=15&&n("vpv")<=120))$("vpv").value=25;if($("dc").value==="br"){if(!(n("vpv")>=30&&n("vpv")<=110))$("vpv").value=60;if(!(n("vgmq")>0))$("vgmq").value=1}syncGain(true)});
 document.head.insertAdjacentHTML("beforeend","<style>.stp{display:inline-flex;align-items:center;gap:2px;max-width:100%}.stp input{min-width:4.5em;flex:1}.stp button{min-width:30px;min-height:30px;padding:0 6px;font-size:18px}@media print{.stp button{display:none}}</style>");
 function steppers(){document.querySelectorAll('input[type="number"]').forEach(i=>{if(i.parentNode.classList.contains("stp"))return;const w=document.createElement("span");w.className="stp";i.before(w);
- const bt=(t,d)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",d>0?"Augmenter":"Diminuer");b.onclick=e=>{e.preventDefault();e.stopPropagation();const st=+i.step||1;let v=Math.round(((+i.value||0)+d*st)*1000)/1000;if(i.min!=="")v=Math.max(+i.min,v);if(i.max!=="")v=Math.min(+i.max,v);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))};return b};
+ const bt=(t,d)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",d>0?"Augmenter":"Diminuer");b.onclick=e=>{e.preventDefault();e.stopPropagation();if(i.disabled)return;const st=+i.step||1;let v=Math.round(((+i.value||0)+d*st)*1000)/1000;if(i.min!=="")v=Math.max(+i.min,v);if(i.max!=="")v=Math.min(+i.max,v);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))};return b};
  w.append(bt("−",-1),i,bt("+",1))})}
 steppers();new MutationObserver(steppers).observe(document.body,{childList:true,subtree:true});
 
@@ -687,6 +687,17 @@ function setSpecies(x){SP=x;document.querySelectorAll("#home [data-sp]").forEach
  document.querySelectorAll("#dc optgroup").forEach(g=>g.hidden=[...g.children].every(o=>o.hidden));spRows()}
 document.querySelectorAll("#home [data-sp]").forEach(b=>b.onclick=()=>setSpecies(b.dataset.sp));$("spall").onclick=()=>setSpecies(null);
 new MutationObserver(spRows).observe($("rows"),{childList:true,subtree:true});
+
+// Compensation : les aliments « À calc. » s’ajustent dans leur groupe (fourrages ou concentrés), à matière sèche constante
+let BASE=null;document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.q)BASE=null});
+function compenser(r,t,val){const c=t.dataset.q,type=AM[c][2],focus=document.activeElement===t;
+ if(!focus||!BASE||BASE.c!==c)BASE={c,ali:{...r.ali}};const B=BASE.ali;
+ const adj=(type==="f"||type==="c")?Object.keys(B).filter(k=>k!==c&&AM[k]&&AM[k][2]===type&&cf(k).c):[];
+ r.ali[c]=val;if(!adj.length)return false;
+ const ms=k=>(B[k]||0)*AM[k][3]/100,tot=adj.reduce((s,k)=>s+ms(k),0),reste=Math.max(0,tot-(val-(B[c]||0))*AM[c][3]/100);
+ adj.forEach(k=>{const m=tot>0?reste*ms(k)/tot:reste/adj.length;r.ali[k]=Math.round(m*100/AM[k][3]*100)/100;
+  const i=document.querySelector('[data-q="'+k+'"]');if(i)i.value=+(i.dataset.u==="ms"?r.ali[k]*AM[k][3]/100:r.ali[k]).toFixed(2)});
+ return true}
 </script>
 </body>
 </html>
