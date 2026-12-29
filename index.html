@@ -115,7 +115,7 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
   <div class="f w" style="margin:0 0 8px"><label for="rn">Nom <i>*</i></label><input id="rn" autocomplete="off"></div>
   <div class="f w" style="margin:0 0 8px"><label for="rc">Commentaire</label><input id="rc" autocomplete="off"></div>
   <button class="band" id="s1"></button>
-  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Calculer moins cher</button><label class="sw2">Maximum d’un seul concentré <select id="lmax"><option value="0.3">30 %</option><option value="0.4" selected>40 %</option><option value="0.5">50 %</option><option value="1">sans limite</option></select></label><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
+  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Calculer moins cher</button><label class="sw2">Substitution <select id="sub"><option value="1">avec</option><option value="0">sans</option></select></label><small id="subv" class="hint"></small><label class="sw2">Maximum d’un seul concentré <select id="lmax"><option value="0.3">30 %</option><option value="0.4" selected>40 %</option><option value="0.5">50 %</option><option value="1">sans limite</option></select></label><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
   <div class="dirty" id="dirty" hidden></div>
   <div id="syn" hidden></div>
   <details id="plan" hidden><summary>Plan d’allaitement (tableaux 4.1 et 4.2 du livre INRA 2007)</summary>
@@ -239,7 +239,7 @@ const EFF=()=>{const v=catNow();return n(isVG(v)?"veff":"eff")};
 const ENC=a=>{if(a[2]=="l")return 0;const v=catNow();return v==="ge"||isTa(v)?(a[20]==null?a[7]:a[20]):v==="ve"||v==="ag"||v==="br"?1:a[7]};
 // Encombrement total ; génisses et taurillons : substitution fourrage-concentré (INRA 2018, éq. 19.20)
 const ENCT=ali=>{let ef=0,mf=0,mc=0,brut=0;Object.entries(ali||{}).forEach(([c,q])=>{const a=AM[c];if(!a||!(q>0))return;const m=q*a[3]/100;if(a[2]=="c"){mc+=m;brut+=m*ENC(a)}else if(a[2]=="f"){mf+=m;ef+=m*ENC(a)}else brut+=m*ENC(a)});
- const v=catNow();if(!(v==="ge"||isTa(v))||!mf||!mc)return ef+brut;
+ const v=catNow();if($("sub").value==="0"||!(v==="ge"||isTa(v))||!mf||!mc)return ef+brut;
  const u=ef/mf,A=u*(1-1.26*Math.pow(Math.max(0,u-.85),.84)),B=u*u/(2.04*(1-A*u)),K=(1-A)*Math.exp(B/.7),pco=mc/(mc+mf),uec=.86*(1-K*Math.exp(-B/(1-pco)));
  return ef+mc*uec};
 const encLabel=()=>{const v=catNow();return v==="ve"||v==="ag"||v==="br"?"Matière sèche (kg MS)":v==="ge"||isTa(v)?"Encombrement (UEB)":"Encombrement (UEL)"};
@@ -313,7 +313,7 @@ function detFic(r,ids,eff,fac,M,tms){if(!ids.length||!tms)return"";
  if(M){ind.push([UEN()+" par kg de MS",f(M.uf/tms,2)]);if(M.uf)ind.push(["PDI (g) par "+UEN(),f(M.pd/M.uf,0)]);if(M.p)ind.push(["Rapport Ca / P absorbables",f(M.ca/M.p,2)])}
  let h="<h3>Indicateurs de la ration</h3>"+T(["Indicateur","Valeur"],ind);
  if((r.v==="ag"||r.v==="br")&&ids.some(c=>c.startsWith("CMV")))h+='<p><b>⚠ Vérifier le cuivre du CMV : un CMV pour bovins peut intoxiquer les ovins.</b></p>';
- const dg=diagVG(r,M);if(dg.length)h+="<h3>Diagnostic (INRA 2018)</h3>"+T(["Critère","Ration","Repère","Avis"],dg)+'<p class="hint">Encombrement calculé avec la substitution fourrage-concentré (INRA 2018, équation 19.20).</p>';
+ const dg=diagVG(r,M);if(dg.length)h+="<h3>Diagnostic (INRA 2018)</h3>"+T(["Critère","Ration","Repère","Avis"],dg)+'<p class="hint">'+($("sub").value==="0"?"Encombrement calculé sans la substitution fourrage-concentré : densité énergétique probablement trop favorable.":"Encombrement calculé avec la substitution fourrage-concentré (INRA 2018, équation 19.20).")+'</p>';
  if(r.ali.MIXTX>0)h+="<h3>Préparation du mélange fermier</h3>"+T(["Matière première","kg pour 100 kg","kg / animal / j","kg / troupeau / j"],[["Son de blé tendre",22],["Févrole coloré",20],["Pulpe de betterave",18],["Maïs",16],["Orge",13],["Blé tendre",11]].map(([nm,p])=>[nm,p,f(r.ali.MIXTX*p/100,2),f(r.ali.MIXTX*p/100*eff*fac,1)]));
  h+="<h3>Stock à prévoir (troupeau, kg brut)</h3>"+T(["Aliment","7 jours","30 jours"],ids.map(c=>[AM[c][1],f(r.ali[c]*eff*fac*7,0),f(r.ali[c]*eff*fac*30,0)]));
  return h+`<p>Signature du technicien : ____________ &nbsp; Éleveur : ____________</p>`}
@@ -719,6 +719,13 @@ function maxPart(c){const a=AM[c];if(!a||a[2]!=="c"||c==="MIXTX")return 1;const 
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{},r=R[cur];if(!r)return;
  if(d.q){r.auto=false;return}
  if(r.auto&&(d.px||d.k||d.mn||d.mx||t.id==="lmax"))setTimeout(()=>solve(true),0)});
+
+// Choix avec / sans substitution (génisses et taurillons), les deux totaux affichés
+try{$("sub").value=localStorage.getItem("rat_sub")||"1"}catch(x){}
+function showSub(){const r=R[cur],el=$("subv");if(!r)return;const vg=r.v==="ge"||isTa(r.v);$("sub").parentNode.hidden=!vg;el.hidden=!vg;if(!vg)return;
+ const v=$("sub").value;$("sub").value="1";const a=ENCT(r.ali);$("sub").value="0";const b=ENCT(r.ali);$("sub").value=v;el.textContent="Encombrement : "+f(b,2)+" UEB sans · "+f(a,2)+" UEB avec"}
+{const bil0=bilan;bilan=function(){bil0();showSub()}}
+$("sub").addEventListener("change",()=>{try{localStorage.setItem("rat_sub",$("sub").value)}catch(x){}drawR();if(R[cur].auto)solve(true)});
 </script>
 </body>
 </html>
