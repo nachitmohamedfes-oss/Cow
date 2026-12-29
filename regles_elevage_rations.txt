@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function conseiller() {
+      return request.auth != null && request.auth.uid == 'IzQWDRV7SMTw8TGr7kTe50pFtxb2';
+    }
+    function actif(uid) {
+      return exists(/databases/$(database)/documents/abonnements/$(uid))
+        && request.time < get(/databases/$(database)/documents/abonnements/$(uid)).data.fin;
+    }
+    match /rations/{uid}/envois/{id} {
+      allow read: if conseiller() || (request.auth != null && request.auth.uid == uid && actif(uid));
+      allow create, delete: if conseiller();
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vu']);
+    }
+    match /abonnements/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || conseiller());
+      allow write: if conseiller();
+    }
+    match /farms/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || conseiller());
+      allow write: if request.auth != null && request.auth.uid == uid;
+      match /kv/{cle} {
+        allow read: if request.auth != null && (request.auth.uid == uid || conseiller());
+        allow write: if request.auth != null && request.auth.uid == uid && actif(uid);
+      }
+    }
+  }
+}
