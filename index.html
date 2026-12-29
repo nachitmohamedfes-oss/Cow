@@ -86,6 +86,7 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
 #home::before{content:"";position:absolute;inset:-12px;height:auto;z-index:-1;border:0;background:var(--zel) repeat;background-size:96px 96px;filter:blur(3px);opacity:.75}
 #home::after{display:none}
 #home h1,#home .an{background:rgba(255,253,247,.93);padding:10px 22px;border-radius:12px;border:2px solid #c9a227}
+#home .an{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#home .an button{min-width:86px;display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #c9a227;border-radius:10px;padding:6px;cursor:pointer}#home .an button span{font-size:34px}#home .an button[aria-pressed="true"]{background:#173a7a;color:#fff}#home .an button[hidden],#spall[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -98,7 +99,8 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
 </nav>
 <div id="home" class="noprint">
  <h1>Rationnement <span>des ruminants</span></h1>
- <p class="an" aria-hidden="true">🐄 &nbsp;|&nbsp; 🐑 &nbsp;|&nbsp; 🐂</p>
+ <div class="an"><button type="button" data-sp="vache"><span>🐄</span>Vaches</button><button type="button" data-sp="taureau"><span>🐂</span>Taureaux</button><button type="button" data-sp="ovin"><span>🐑</span>Ovins</button></div>
+ <button type="button" id="spall" hidden>↺ Tous les animaux</button>
  <div class="hb">Créer une ration</div>
  <button data-go="start">Nouvelle ration</button><button data-go="menu">≡ Menu · mes rations</button>
 </div>
@@ -676,6 +678,15 @@ document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest
  h.hidden=true;
  if(t==="menu"){showList();$("nav").classList.add("on")}else{$("nav").classList.remove("on");if(t==="start"||t==="nouv")openCtx(null);else $(t).click()}});
 $("bst").addEventListener("change",()=>chk());
+
+// Choix d’une espèce sur l’écran d’entrée : seules ses catégories et ses rations restent visibles
+const SPEC={vache:["ve","vl","ge"],taureau:["tl","tv"],ovin:["ag","br"]};let SP=null;
+function spRows(){document.querySelectorAll('#rows [data-x]').forEach(e=>{const r=R[+e.dataset.x],tr=e.closest("tr");if(tr&&r)tr.style.display=!SP||SPEC[SP].includes(r.v)?"":"none"})}
+function setSpecies(x){SP=x;document.querySelectorAll("#home [data-sp]").forEach(b=>{b.hidden=!!x&&b.dataset.sp!==x;b.setAttribute("aria-pressed",b.dataset.sp===x)});$("spall").hidden=!x;
+ document.querySelectorAll("#dc option").forEach(o=>{o.hidden=o.disabled=!!x&&o.value!==""&&!SPEC[x].includes(o.value)||!!x&&o.value===""&&o.textContent.trim()!==""});
+ document.querySelectorAll("#dc optgroup").forEach(g=>g.hidden=[...g.children].every(o=>o.hidden));spRows()}
+document.querySelectorAll("#home [data-sp]").forEach(b=>b.onclick=()=>setSpecies(b.dataset.sp));$("spall").onclick=()=>setSpecies(null);
+new MutationObserver(spRows).observe($("rows"),{childList:true,subtree:true});
 </script>
 </body>
 </html>
