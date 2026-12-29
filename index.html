@@ -82,6 +82,10 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
 #fcb{background:#fffdf7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #fcb::before,#fcb::after{content:"";display:block;height:48px;background:var(--zel) repeat-x;border-top:2px solid #c9a227;border-bottom:2px solid #c9a227;margin:8px 0}
 #fcb h2,#fcb h3{color:#173a7a;border-bottom:2px solid #c9a227}
+#home{isolation:isolate;overflow:hidden;background:#fdfbf4}
+#home::before{content:"";position:absolute;inset:-12px;height:auto;z-index:-1;border:0;background:var(--zel) repeat;background-size:96px 96px;filter:blur(3px);opacity:.75}
+#home::after{display:none}
+#home h1,#home .an{background:rgba(255,253,247,.93);padding:10px 22px;border-radius:12px;border:2px solid #c9a227}
 </style>
 </head>
 <body>
