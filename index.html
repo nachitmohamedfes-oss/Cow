@@ -115,7 +115,7 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
   <div class="f w" style="margin:0 0 8px"><label for="rn">Nom <i>*</i></label><input id="rn" autocomplete="off"></div>
   <div class="f w" style="margin:0 0 8px"><label for="rc">Commentaire</label><input id="rc" autocomplete="off"></div>
   <button class="band" id="s1"></button>
-  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Au moindre coût</button><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
+  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Calculer moins cher</button><label class="sw2">Maximum d’un seul concentré <select id="lmax"><option value="0.3">30 %</option><option value="0.4" selected>40 %</option><option value="0.5">50 %</option><option value="1">sans limite</option></select></label><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
   <div class="dirty" id="dirty" hidden></div>
   <div id="syn" hidden></div>
   <details id="plan" hidden><summary>Plan d’allaitement (tableaux 4.1 et 4.2 du livre INRA 2007)</summary>
@@ -420,20 +420,33 @@ function solve(cm,dry){const r=R[cur],b=calcBes();if(!b){dirty=true;setDirty("Re
  const ET=qq=>{const A={};fx.forEach(c=>A[c]=r.ali[c]);fl.forEach((c,i)=>A[c]=qq[i]);return ENCT(A)};
  const PX=fl.map(c=>PR[c]!=null?PR[c]/1000:0);
  const J=()=>{let u=F[0],p=F[1],e=F[2],s=0,co=0;q.forEach((x,i)=>{u+=x*V[i][0];p+=x*V[i][1];e+=x*V[i][2];s+=x*x;co+=x*PX[i]});e=ET(q);const ex=Math.max(0,e-b.ci);
-  if(cm)return co/50+5000*(Math.max(0,(b.u-u)/b.u)**2+Math.max(0,(b.pd-p)/b.pd)**2)+4*(ex/b.ci)**2+1e-6*s;
+  if(cm)return 4*over(q)**2+co/50+5000*(Math.max(0,(b.u-u)/b.u)**2+Math.max(0,(b.pd-p)/b.pd)**2)+4*(ex/b.ci)**2+1e-6*s;
   return((u-b.u)/b.u)**2+((p-b.pd)/b.pd)**2+4*(ex/b.ci)**2+1e-5*s};
+// part maximale d'un concentré, parmi tous les concentrés de la ration (MS)
+ const msk=c=>AM[c][3]/100,conc=ids.filter(c=>AM[c][2]=="c"),FC=fx.filter(c=>AM[c][2]=="c").reduce((t,c)=>t+r.ali[c]*msk(c),0),
+  L=cm&&conc.length>1?Math.max(+$("lmax").value,1/conc.length+.05):1,
+  LI=fl.map(c=>Math.min(L,maxPart(c))),som=conc.reduce((t,c)=>t+Math.min(L,maxPart(c)),0),
+  SH=cm&&conc.length>1?fl.map((c,i)=>{if(AM[c][2]!="c")return null;const l=som<1.05?Math.min(1,LI[i]*1.05/som):LI[i];return l<1?{a:fl.map((d,j)=>AM[d][2]=="c"?((i==j?1:0)-l)*msk(d):0),b:l*FC}:null}).filter(Boolean):[];
+ const over=qq=>SH.reduce((t,h)=>t+Math.max(0,h.a.reduce((x,k,j)=>x+k*qq[j],0)-h.b),0);
  let done=false;
  if(cm){let best=null;const n=fl.length;
   const tryq=qq=>{if(qq.some((x,i)=>!(x>=lo[i]-1e-9&&x<=hi[i]+1e-9)))return;let u=F[0],p=F[1],e=F[2],co=0;qq.forEach((x,i)=>{u+=x*V[i][0];p+=x*V[i][1];e+=x*V[i][2];co+=x*PX[i]});e=ET(qq);
-   if(u>=b.u-1e-6&&p>=b.pd-1e-6&&e<=b.ci+1e-6&&(best==null||co<best.co))best={co,q:qq.slice()}};
+   if(over(qq)<1e-6&&u>=b.u-1e-6&&p>=b.pd-1e-6&&e<=b.ci+1e-6&&(best==null||co<best.co))best={co,q:qq.slice()}};
   tryq(lo.slice());
   for(let i=0;i<n;i++)for(const k of [0,1]){let u=F[0],p=F[1];lo.forEach((x,j)=>{u+=x*V[j][0];p+=x*V[j][1]});const need=k?b.pd-p:b.u-u;if(V[i][k]>0&&need>0){const qq=lo.slice();qq[i]=lo[i]+need/V[i][k];tryq(qq)}}
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let u=F[0],p=F[1];lo.forEach((x,k)=>{if(k!=i&&k!=j){u+=x*V[k][0];p+=x*V[k][1]}});
    const det=V[i][0]*V[j][1]-V[j][0]*V[i][1];if(Math.abs(det)<1e-9)continue;const R0=b.u-u,R1=b.pd-p;
    const qq=lo.slice();qq[i]=(R0*V[j][1]-V[j][0]*R1)/det;qq[j]=(V[i][0]*R1-R0*V[i][1])/det;tryq(qq)}
+  // tous les sommets du programme linéaire (jusqu'à 7 aliments calculés)
+  let x0=fl.map((c,i)=>Math.max(lo[i],1));
+  if(n<=7)for(let tour=0;tour<3;tour++){const e0=ET(x0),g=x0.map((x,i)=>ET(x0.map((y,j)=>i==j?y+.1:y))*10-e0*10),CAP={a:g,b:b.ci-e0+g.reduce((t,k,i)=>t+k*x0[i],0)};const C=[{a:V.map(v=>v[0]),b:b.u-F[0]},{a:V.map(v=>v[1]),b:b.pd-F[1]},CAP,...SH];
+   fl.forEach((c,i)=>{const a=fl.map((d,j)=>+(i==j));C.push({a,b:lo[i]},{a,b:hi[i]})});
+   const gauss=S=>{const M=S.map(h=>[...h.a,h.b]);for(let k=0;k<n;k++){let p=k;for(let i=k+1;i<n;i++)if(Math.abs(M[i][k])>Math.abs(M[p][k]))p=i;if(Math.abs(M[p][k])<1e-9)return null;[M[k],M[p]]=[M[p],M[k]];
+     for(let i=0;i<n;i++)if(i!=k){const f=M[i][k]/M[k][k];for(let j=k;j<=n;j++)M[i][j]-=f*M[k][j]}}return M.map((row,i)=>row[n]/row[i])};
+   const pick=(from,S)=>{if(S.length==n){const x=gauss(S);if(x)tryq(x.map(v=>Math.abs(v)<1e-7?0:v));return}for(let i=from;i<=C.length-(n-S.length);i++)pick(i+1,[...S,C[i]])};pick(0,[]);if(best)x0=best.q.slice();else x0=x0.map(x=>x*1.5)}
   if(best){q.splice(0,q.length,...best.q);done=true}}
  if(!done)for(let it=0;it<60;it++)q.forEach((_,i)=>{let l=lo[i],hh=hi[i];for(let k=0;k<40;k++){const m1=l+(hh-l)/3,m2=hh-(hh-l)/3;q[i]=m1;const j1=J();q[i]=m2;const j2=J();if(j1<j2)hh=m2;else l=m1}q[i]=(l+hh)/2});
- const out=fl.map((c,i)=>cm?Math.ceil(q[i]*10-1e-9)/10:Math.round(q[i]*10)/10);if(dry)return{fl,out};fl.forEach((c,i)=>{r.ali[c]=out[i]});dirty=false;sv();drawR()}
+ const PAS=r.v==="ag"||r.v==="br"?20:10,out=fl.map((c,i)=>cm?Math.ceil(q[i]*PAS-1e-6)/PAS:Math.round(q[i]*PAS)/PAS);if(dry)return{fl,out};r.auto=!!cm;fl.forEach((c,i)=>{r.ali[c]=out[i]});dirty=false;sv();drawR();if(cm&&!done)setDirty("Attention : aucune ration ne respecte tout à la fois (besoins, encombrement, part maximale). Résultat approché : vérifiez le bilan, ajoutez une matière première ou relevez la limite.")}
 function fillA(){const r=R[cur],t=document.querySelector("input[name=at]:checked").value,q=$("aq").value.trim().toLowerCase();
  $("mnew").hidden=t!=="m"||!$("mform").hidden;$("lnew").hidden=t!=="l"||!$("lform").hidden;$("atb").innerHTML=AL.filter(a=>a[2]==t&&!(a[0] in r.ali)&&(a[0]+" "+a[1]).toLowerCase().includes(q)).map(a=>`<tr data-a="${a[0]}" class="${selA.has(a[0])?"sel":""}"><td>${{f:"🌿",c:"🌾",m:"💎",l:"🥛"}[a[2]]}</td><td>${a[0]}</td><td>${a[1]}</td><td>${a[3]}</td><td>${f(a[4],2)}</td><td>${f(a[5],2)}</td><td>${f(a[6],0)}</td><td>${f(a[7],2)}</td><td>${a[8]==null?"–":f(a[8])}</td><td>${a[9]==null?"–":f(a[9])}</td></tr>`).join("")||'<tr><td colspan="10" class="hint">Aucun aliment.</td></tr>'}
 let dirty=false,selA=new Set(),SN=null;
@@ -698,6 +711,14 @@ function compenser(r,t,val){const c=t.dataset.q,type=AM[c][2],focus=document.act
  adj.forEach(k=>{const m=tot>0?reste*ms(k)/tot:reste/adj.length;r.ali[k]=Math.round(m*100/AM[k][3]*100)/100;
   const i=document.querySelector('[data-q="'+k+'"]');if(i)i.value=+(i.dataset.u==="ms"?r.ali[k]*AM[k][3]/100:r.ali[k]).toFixed(2)});
  return true}
+
+// Part maximale conseillée de chaque matière dans les concentrés (repères pratiques, à adapter)
+const MAXP=[[/urée/i,.01],[/mélasse/i,.1],[/graine.*coton|lin\b|graisse|huile/i,.1],[/coque|drêche|radicelle|caroube|grignon/i,.2],[/colza/i,.2],[/féverole|pois|lupin|soja|tournesol|tourteau/i,.25],[/\bson\b|remoulage|pulpe/i,.3],[/blé|triticale/i,.35],[/orge|maïs|avoine|sorgho/i,.6]];
+function maxPart(c){const a=AM[c];if(!a||a[2]!=="c"||c==="MIXTX")return 1;const m=MAXP.find(x=>x[0].test(a[1]));return m?m[1]:1}
+// Après « Calculer moins cher », le calcul se relance seul si un prix, une case ou une limite change
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{},r=R[cur];if(!r)return;
+ if(d.q){r.auto=false;return}
+ if(r.auto&&(d.px||d.k||d.mn||d.mx||t.id==="lmax"))setTimeout(()=>solve(true),0)});
 </script>
 </body>
 </html>
