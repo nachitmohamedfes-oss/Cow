@@ -103,6 +103,7 @@ svg{width:100%;height:auto;display:block}.hint{font-size:13px;color:var(--mute)}
 #home h1,#home h1 span{color:#fff}#home .hb{background:rgba(255,255,255,.14);border:2px solid #fff}#home button{background:#fff;color:#0f4a2c;border:0;border-radius:12px;z-index:1}#home .an button{border:2px solid #fff;color:#0f4a2c}#home .an button[aria-pressed="true"]{background:#c9e8cf}
 img.mes{width:100%;max-width:420px;display:block;border-radius:10px;background:#fff;margin:8px 0}img.ico{width:52px;height:52px;border-radius:50%;background:#fff;display:block;margin:auto}
 #gate{position:fixed;inset:0;z-index:70;overflow:auto;padding:24px 16px;background:linear-gradient(160deg,#23893c,#0f4a2c);color:#fff;text-align:center}#gate>div{max-width:420px;margin:auto}#gate input[type=text],#gate input[type=tel]{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin:5px 0;border-radius:10px;border:0;padding:0 10px}#gate .rg{background:#fff;color:#222;text-align:start;border-radius:10px;padding:8px 12px;max-height:34vh;overflow:auto;font-size:14px}#gate button{width:100%;min-height:48px;font-size:17px;margin:6px 0;border:0;border-radius:12px;background:#fff;color:#0f4a2c}#gate label{display:block;margin:8px 0}@media print{#gate{display:none}}
+#gate input[type=email],#gate input[type=password]{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin:5px 0;border-radius:10px;border:0;padding:0 10px}#gate summary{font-size:13px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -808,26 +809,25 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
 function rationTexte(){const r=R[cur];if(!r||!r.ali)return"";const v=r.vals||{},L=Object.entries(r.ali).filter(([c,q])=>AM[c]&&q>0).map(([c,q])=>"- "+AM[c][1]+" : "+f(q,2)+" kg brut");if(!L.length)return"";
  return "\n\nContexte : "+r.c+(v.vpv?", "+v.vpv+" kg de poids vif":"")+(r.v!=="br"&&r.v!=="vl"&&v.vgmq?", gain visé "+v.vgmq+" g/j":"")+"\nRation par animal et par jour :\n"+L.join("\n")}
 
-// Compte sur cet appareil, règles et verrou par empreinte (verrou local, pas une sécurité serveur)
+// Compte e-mail + mot de passe, enregistré sur cet appareil uniquement (pas de serveur)
 {const KEY="rat_acc";let A=null;try{A=JSON.parse(localStorage.getItem(KEY))}catch(x){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(x){}};
-const bio=()=>!!(window.PublicKeyCredential&&navigator.credentials);
-const rnd=()=>crypto.getRandomValues(new Uint8Array(32));
-const enrol=async()=>{const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:"la casa"},user:{id:rnd(),name:A.n,displayName:A.n},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});A.f=btoa(String.fromCharCode(...new Uint8Array(c.rawId)));save()};
-const unlock=()=>navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:"public-key",id:Uint8Array.from(atob(A.f),c=>c.charCodeAt(0))}],userVerification:"required",timeout:60000}});
-function gate(html){let g=document.getElementById("gate");if(!g){g=document.createElement("div");g.id="gate";document.body.appendChild(g)}g.innerHTML="<div>"+html+'<p id="gm"></p></div>';return g}
-const open_=()=>{const g=document.getElementById("gate");if(g)g.remove()},msg=t=>{const m=document.getElementById("gm");if(m)m.textContent=t};
-function lock(){gate('<h2>la casa</h2><button type="button" id="gu">🔓 Entrer avec l’empreinte</button><button type="button" id="gr">Empreinte indisponible ?</button>');
- const go=()=>unlock().then(open_,()=>msg("Empreinte non reconnue. Réessayez."));
- document.getElementById("gu").onclick=go;
- document.getElementById("gr").onclick=()=>{const t=(A.t?prompt("Saisissez le téléphone de votre compte pour retirer le verrou :"):confirm("Retirer le verrou sur ce téléphone ?")?"":null);if(t===null)return;if(!A.t||t.trim()===A.t){delete A.f;save();open_()}else msg("Numéro différent.")};go()}
-function offer(){if(!bio()){open_();return}gate('<h2>Empreinte</h2><p>Protéger l’ouverture avec l’empreinte de ce téléphone ?</p><button type="button" id="gy">Activer</button><button type="button" id="gn">Plus tard</button>');
- document.getElementById("gy").onclick=()=>enrol().then(open_,()=>msg("Activation impossible sur cet appareil ou annulée."));document.getElementById("gn").onclick=open_}
-function signup(){gate('<h2 id="gt">Créer un compte</h2><input type="text" id="gnm" placeholder="Nom et prénom" autocomplete="name"><input type="tel" id="gtl" placeholder="Téléphone" autocomplete="tel"><div class="rg"><b>Règles d’utilisation</b><ol><li>Les rations et conseils sont indicatifs. Ils ne remplacent ni le technicien ni le vétérinaire.</li><li>Vérifiez la ration, les aliments et le cuivre des CMV pour les ovins avant de distribuer.</li><li>Vos données restent sur ce téléphone. Faites des sauvegardes régulières.</li><li>Une question à l’assistant est envoyée à un service externe : n’y mettez pas de données personnelles.</li></ol></div><label><input type="checkbox" id="gok"> J’accepte les règles</label><button type="button" id="gc">Créer mon compte</button>');
- document.getElementById("gc").onclick=()=>{const nm=document.getElementById("gnm").value.trim(),t=document.getElementById("gtl").value.trim();if(!nm||t.length<8||!document.getElementById("gok").checked){msg("Saisissez le nom, le téléphone et acceptez les règles.");return}A={n:nm,t,d:today()};save();offer()};
- // Accès propriétaire : 5 touches sur le titre, empreinte seule, sans formulaire
- let c=0;document.getElementById("gt").onclick=()=>{if(++c<5)return;A={n:"Propriétaire",t:"",d:today()};if(!bio()){msg("Empreinte indisponible sur cet appareil.");A=null;return}enrol().then(open_,()=>{A=null;msg("Empreinte annulée.")})}}
-if(!A)signup();else if(A.f&&bio())lock()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A));return true}catch(x){return false}};
+const hash=async(p,sel)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(sel+"|"+p)))));
+const open_=()=>{const g=document.getElementById("gate");if(g)g.remove()},msg=t=>{const m=document.getElementById("gm");if(m)m.textContent=t},v=i=>document.getElementById(i).value.trim();
+function gate(login){let g=document.getElementById("gate");if(!g){g=document.createElement("div");g.id="gate";document.body.appendChild(g)}
+ g.innerHTML='<div><h2 id="gt">'+(login?"Se connecter":"Créer un compte")+'</h2><input type="email" id="ge" placeholder="Adresse e-mail" autocomplete="email"><input type="password" id="gp" placeholder="Mot de passe (6 caractères au moins)" autocomplete="'+(login?"current":"new")+'-password">'+
+ (login?'':'<label><input type="checkbox" id="gok"> J’accepte les règles</label><details><summary>Lire les règles</summary><small>Les rations sont indicatives et ne remplacent ni le technicien ni le vétérinaire. Vérifiez la ration (et le cuivre des CMV pour les ovins) avant de distribuer. Les données restent sur ce téléphone : sauvegardez-les. Ne mettez pas de données personnelles dans les questions à l’assistant.</small></details>')+
+ '<button type="button" id="gc">'+(login?"Entrer":"Créer mon compte")+'</button>'+(login?'<button type="button" id="gn">Mot de passe oublié : créer un nouveau compte</button>':'')+'<p id="gm"></p></div>';
+ document.getElementById("gc").onclick=async()=>{const e=v("ge").toLowerCase(),p=document.getElementById("gp").value;
+  if(login){if(e===A.e&&await hash(p,A.s)===A.h){A.out=false;save();open_()}else msg("E-mail ou mot de passe incorrect.");return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)||p.length<6||!document.getElementById("gok").checked){msg("Saisissez un e-mail valide, 6 caractères au moins, et acceptez les règles.");return}
+  const sel=String(Math.random()).slice(2);A={e,s:sel,h:await hash(p,sel),d:today()};save();open_()};
+ if(login)document.getElementById("gn").onclick=()=>gate(false);
+ // Accès propriétaire : 5 touches sur le titre, entrée directe
+ let c=0;document.getElementById("gt").onclick=()=>{if(++c>=5){A={owner:true};save();open_()}}}
+if(!A)gate(false);else if(A.out&&A.h)gate(true);
+document.getElementById("nav").insertAdjacentHTML("beforeend",'<a id="gout" tabindex="0">Se déconnecter</a>');
+document.getElementById("gout").onclick=()=>{if(!A||!A.h)return alert("Aucun compte client sur ce téléphone.");A.out=true;save();document.getElementById("nav").classList.remove("on");gate(true)}}
 </script>
 </body>
 </html>
