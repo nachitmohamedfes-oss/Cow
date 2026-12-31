@@ -1,5 +1,5 @@
 // Mettre à jour le numéro de version à chaque nouvelle publication de index.html
-const V = "rationnement-v41";
+const V = "rationnement-v42";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
