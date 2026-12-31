@@ -1,5 +1,5 @@
 // Mettre à jour le numéro de version à chaque nouvelle publication de index.html
-const V = "rationnement-v39";
+const V = "rationnement-v40";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -19,6 +19,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith("/annonces.json")) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => {
       const net = fetch(e.request).then(r => {

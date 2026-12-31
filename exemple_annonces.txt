@@ -1,0 +1,10 @@
+Pour publier : modifiez annonces.json sur GitHub (crayon), puis « Commit changes ».
+"whatsapp" : numéro de la coopérative, avec l'indicatif, sans + ni espaces (212 puis le numéro sans le 0).
+
+{
+  "whatsapp": "212600000000",
+  "annonces": [
+    {"type": "Je vends", "produit": "Foin de luzerne", "quantite": "200 bottes", "prix": "50 DH la botte", "ville": "Fès", "date": "2026-12-31"}
+  ]
+}
+(Ceci est un exemple : numéro et annonce fictifs.)
