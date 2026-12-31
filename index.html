@@ -828,6 +828,32 @@ function gate(login){let g=document.getElementById("gate");if(!g){g=document.cre
 if(!A)gate(false);else if(A.out&&A.h)gate(true);
 document.getElementById("nav").insertAdjacentHTML("beforeend",'<a id="gout" tabindex="0">Se déconnecter</a>');
 document.getElementById("gout").onclick=()=>{if(!A||!A.h)return alert("Aucun compte client sur ce téléphone.");A.out=true;save();document.getElementById("nav").classList.remove("on");gate(true)}}
+
+// Météo (Open-Meteo) dans Outils, avec conseils d’élevage
+{const T=document.getElementById("tools"),G=T.querySelector(".g");
+G.insertAdjacentHTML("beforeend",'<button type="button" id="mb"><span>⛅</span>Météo</button>');
+T.insertAdjacentHTML("beforeend",'<section id="mt" hidden><h3>Météo de l’élevage</h3><button type="button" id="mg">📍 Utiliser ma position</button><p id="ms"></p><div id="md"></div><p><small>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>. Votre position (arrondie) lui est envoyée.</small></p></section>');
+const el=i=>document.getElementById(i),r=x=>Math.round(x);
+// THI : indice température-humidité (stress thermique)
+const thi=(t,h)=>1.8*t+32-(0.55-0.0055*h)*(1.8*t-26);
+function conseils(c,D){const L=[],i=thi(Math.max(...[D.temperature_2m_max[0],c.temperature_2m]),c.relative_humidity_2m);
+ if(i>=78)L.push("🔴 Fort risque de chaleur : ombre, eau fraîche à volonté, distribuer tôt le matin et le soir, pas de manipulation ni de transport aux heures chaudes.");
+ else if(i>=72)L.push("🟠 Chaleur : vérifier les abreuvoirs, ombre et aération, distribuer surtout aux heures fraîches.");
+ if(Math.min(...D.temperature_2m_min.slice(0,2))<=3)L.push("❄️ Nuits froides : protéger les jeunes, litière sèche, abri contre le vent, surveiller que l’eau ne gèle pas et que les rations sont bien consommées.");
+ if(Math.max(...D.precipitation_sum.slice(0,3))>=10)L.push("🌧️ Fortes pluies : mettre foin, paille et concentrés à l’abri, écarter les aliments moisis, garder la litière sèche.");
+ if(Math.max(...D.wind_speed_10m_max.slice(0,2))>=40)L.push("💨 Vent fort : abriter les animaux, fixer les bâches des stocks.");
+ return L.length?L:["✅ Pas d’alerte particulière pour le troupeau."]}
+function show(d,when){const c=d.current,D=d.daily;
+ el("md").innerHTML=`<p style="font-size:34px;margin:6px 0"><b>${r(c.temperature_2m)} °C</b></p><p>Humidité ${r(c.relative_humidity_2m)} % · Vent ${r(c.wind_speed_10m)} km/h · Pluie ${c.precipitation} mm</p><ul>${conseils(c,D).map(x=>`<li>${x}</li>`).join("")}</ul><table style="width:100%;text-align:center"><tr><th>Jour</th><th>Max / min</th><th>Pluie</th><th>Vent</th></tr>${D.time.map((t,i)=>`<tr><td>${new Date(t+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})}</td><td>${r(D.temperature_2m_max[i])}° / ${r(D.temperature_2m_min[i])}°</td><td>${D.precipitation_sum[i]} mm<br><small>${D.precipitation_probability_max[i]??"–"} %</small></td><td>${r(D.wind_speed_10m_max[i])} km/h</td></tr>`).join("")}</table>`;
+ el("ms").textContent="Relevé du "+new Date(when).toLocaleString("fr-FR")}
+function last(){try{const m=JSON.parse(localStorage.getItem("rat_meteo"));if(m)show(m.d,m.t)}catch(x){}}
+async function load(lat,lon){el("ms").textContent="Chargement…";
+ try{const q=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=5`);if(!q.ok)throw 0;const d=await q.json(),t=Date.now();show(d,t);try{localStorage.setItem("rat_meteo",JSON.stringify({d,t}))}catch(x){}}
+ catch(x){last();el("ms").textContent="Pas de connexion : "+(el("md").innerHTML?"voici le dernier relevé enregistré.":"réessayez avec Internet.")}}
+el("mg").onclick=()=>{if(!navigator.geolocation){el("ms").textContent="Localisation indisponible sur cet appareil.";return}el("ms").textContent="Recherche de votre position…";
+ navigator.geolocation.getCurrentPosition(p=>load(p.coords.latitude,p.coords.longitude),e=>{el("ms").textContent=e.code===1?"Localisation refusée : autorisez-la dans les réglages du navigateur.":"Position introuvable : activez la localisation du téléphone."},{timeout:15000,maximumAge:600000})};
+el("mb").onclick=()=>{el("mt").hidden=false;el("tw").hidden=el("tia").hidden=true;last()};
+T.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&b.dataset.t!=="calc"&&b.dataset.t!=="ask")el("mt").hidden=true})}
 </script>
 </body>
 </html>
