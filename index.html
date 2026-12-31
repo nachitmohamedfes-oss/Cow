@@ -106,6 +106,7 @@ img.mes{width:100%;max-width:420px;display:block;border-radius:10px;background:#
 #gate input[type=email],#gate input[type=password]{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin:5px 0;border-radius:10px;border:0;padding:0 10px}#gate summary{font-size:13px;text-decoration:underline}
 #tools .g button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:128px;box-shadow:0 2px 8px rgba(0,0,0,.07)}#tools .g span{display:block}#tools svg.ti,#tools img.ico{width:64px;height:64px;max-width:64px;margin:0 auto;background:none;border-radius:50%}
 .an{}#mk .card{border:1px solid var(--line);border-left:5px solid #35a853;border-radius:10px;padding:10px;margin:10px 0}#mk input,#mk select{width:100%;box-sizing:border-box}#mk a.wa{display:inline-block;background:#1f8f4a;color:#fff;border-radius:10px;padding:10px 14px;text-decoration:none;margin:4px 0}
+#mk .card img,#mki{width:100%;max-height:260px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}#mki[hidden],#mk .card[hidden]{display:none}#mk label{display:block}
 </style>
 </head>
 <body>
@@ -860,14 +861,22 @@ T.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&b.data
 // Marché : annonces validées par la coopérative (fichier annonces.json sur GitHub), demandes par WhatsApp
 {const T=document.getElementById("tools"),el=i=>document.getElementById(i);
 T.querySelector(".g").insertAdjacentHTML("beforeend",'<button type="button" id="mkb"><span><svg class="ti" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#e6f4ea"/><g fill="none" stroke="#0f4a2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20l3-9h16l3 9M13 20q2.800 5 5.500 0q2.800 5 5.500 0q2.800 5 5.500 0q2.800 5 5.500 0M15 24v13h18V24M21 37v-8h6v8"/></g></svg></span>Marché</button>');
-T.insertAdjacentHTML("beforeend",'<section id="mk" hidden><h3>Marché de la coopérative</h3><p id="mks"></p><div id="mkl"></div><h3>Proposer une annonce</h3><select id="mkt"><option>Je vends</option><option>Je cherche</option></select><input id="mkp" placeholder="Produit : foin, orge, agneaux…"><input id="mkq" placeholder="Quantité"><input id="mkx" placeholder="Prix (DH)"><input id="mkv" placeholder="Ville"><button type="button" id="mke">Envoyer par WhatsApp à la coopérative</button></section>');
+T.insertAdjacentHTML("beforeend",'<section id="mk" hidden><h3>Marché de la coopérative</h3><p id="mks"></p><p><small>⚠ Voyez le produit ou l’animal avant de payer.</small></p><input id="mkr" type="search" placeholder="Rechercher : foin, agneau, ville…"><div id="mkl"></div><h3>Proposer une annonce</h3><select id="mkt"><option>Je vends</option><option>Je cherche</option></select><input id="mkp" placeholder="Produit : foin, orge, agneaux…"><input id="mkq" placeholder="Quantité"><input id="mkx" placeholder="Prix (DH)"><input id="mkv" placeholder="Ville"><label>📷 Photo du produit<input type="file" id="mkf" accept="image/*"></label><img id="mki" alt="Aperçu de la photo" hidden><button type="button" id="mke">Envoyer par WhatsApp à la coopérative</button></section>');
 let tel="";const wa=t=>"https://wa.me/"+tel+"?text="+encodeURIComponent(t),x=v=>esc(clean(String(v??"")));
 function show(d){tel=String(d.whatsapp||"").replace(/\D/g,"");const L=Array.isArray(d.annonces)?d.annonces:[];
- el("mkl").innerHTML=L.map(a=>`<div class="card"><b>${x(a.type)} · ${x(a.produit)}</b><br>${x(a.quantite)} · ${x(a.prix)} · ${x(a.ville)}<br><small>${x(a.date)}</small><br><a class="wa" target="_blank" rel="noopener" href="${wa("Bonjour, je suis intéressé par l’annonce : "+a.produit+" ("+a.ville+")")}">Contacter la coopérative</a></div>`).join("")||"<p>Aucune annonce pour le moment.</p>"}
+ el("mkl").innerHTML=L.map(a=>`<div class="card">${/^[\w-]+\.(jpe?g|png|webp)$/i.test(a.photo||"")?`<img loading="lazy" src="${a.photo}" alt="Photo : ${x(a.produit)}">`:""}<b>${x(a.type)} · ${x(a.produit)}</b><br>${x(a.quantite)} · ${x(a.prix)} · ${x(a.ville)}<br><small>${x(a.date)}</small><br><a class="wa" target="_blank" rel="noopener" href="${wa("Bonjour, je suis intéressé par l’annonce : "+a.produit+" ("+a.ville+")")}">Contacter la coopérative</a></div>`).join("")||"<p>Aucune annonce pour le moment.</p>"}
 async function load(){el("mks").textContent="Chargement…";try{const q=await fetch("annonces.json?t="+Date.now(),{cache:"no-store"});if(!q.ok)throw 0;const d=await q.json();show(d);el("mks").textContent="";try{localStorage.setItem("rat_marche",JSON.stringify(d))}catch(e){}}
  catch(e){let d={};try{d=JSON.parse(localStorage.getItem("rat_marche"))||{}}catch(z){}show(d);el("mks").textContent="Annonces indisponibles en ligne : dernière liste enregistrée."}}
 el("mkb").onclick=()=>{el("mk").hidden=false;["tw","tia","mt"].forEach(i=>{if(el(i))el(i).hidden=true});load()};
-el("mke").onclick=()=>{const p=el("mkp").value.trim();if(!p){el("mks").textContent="Indiquez le produit.";el("mkp").focus();return}window.open(wa("Annonce à publier\n"+el("mkt").value+" : "+p+"\nQuantité : "+el("mkq").value+"\nPrix : "+el("mkx").value+"\nVille : "+el("mkv").value),"_blank","noopener")};
+let photo=null;
+el("mkr").oninput=()=>{const q=el("mkr").value.trim().toLowerCase();el("mkl").querySelectorAll(".card").forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q))};
+el("mkf").onchange=()=>{photo=null;el("mki").hidden=true;const f=el("mkf").files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(b=>{if(!b)return;photo=new File([b],"annonce-"+Date.now()+".jpg",{type:"image/jpeg"});el("mki").src=URL.createObjectURL(b);el("mki").hidden=false},"image/jpeg",.8)};
+ im.onerror=()=>{el("mks").textContent="Cette photo n’a pas pu être lue."};im.src=u};
+el("mke").onclick=()=>{const p=el("mkp").value.trim();if(!p){el("mks").textContent="Indiquez le produit.";el("mkp").focus();return}const txt="Annonce à publier\n"+el("mkt").value+" : "+p+"\nQuantité : "+el("mkq").value+"\nPrix : "+el("mkx").value+"\nVille : "+el("mkv").value;
+ if(photo&&navigator.canShare&&navigator.canShare({files:[photo]})){el("mks").textContent="Choisissez WhatsApp, puis le contact de la coopérative.";navigator.share({files:[photo],text:txt}).catch(()=>{});return}
+ if(photo)el("mks").textContent="Ajoutez la photo dans la discussion WhatsApp qui s’ouvre.";window.open(wa(txt),"_blank","noopener")};
 T.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id!=="mkb"&&b.id!=="mke")el("mk").hidden=true})}
 </script>
 </body>

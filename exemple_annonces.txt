@@ -8,3 +8,6 @@ Pour publier : modifiez annonces.json sur GitHub (crayon), puis « Commit change
   ]
 }
 (Ceci est un exemple : numéro et annonce fictifs.)
+
+PHOTOS : enregistrez la photo reçue sur WhatsApp, renommez-la simplement (ex. foin1.jpg, sans espaces ni accents),
+déposez-la sur GitHub à côté de index.html, puis ajoutez dans l'annonce : "photo": "foin1.jpg"
