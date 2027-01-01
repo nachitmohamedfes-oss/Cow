@@ -118,6 +118,7 @@ body{padding-bottom:70px}#bar{position:fixed;left:0;right:0;bottom:0;z-index:65;
 html[dir=rtl] th,html[dir=rtl] td,html[dir=rtl] .f{text-align:right}
 #bar{width:auto;right:0;top:auto;box-sizing:border-box}.sb{bottom:62px;flex-wrap:wrap}@media print{.sb{display:none}}html[dir=rtl] #pg{text-align:right}
 [hidden]{display:none!important}
+#pg button.big{display:block;width:100%;min-height:52px;font-size:17px;font-weight:bold;background:#0f4a2c;color:#fff;border:0;border-radius:12px}#al button{min-height:40px;margin:6px 4px 0 0}
 </style>
 </head>
 <body>
@@ -921,9 +922,9 @@ function animal(C,A){const h=cur_(A),r=h&&R.find(x=>x.n===h.r),e=h&&etat(h),rs=o
  const msg=h&&`Bonjour ${C.n}, la ration « ${h.r} » (${A.n}) est à changer le ${fd(fin(h))}.`;
  pg.innerHTML=`<button data-v="cli|${C.id}">← ${C.n}</button><h2>${A.n}</h2><p>${A.esp} · ${A.q} tête(s) · ${A.p.length?"dernier poids "+A.p.at(-1).kg+" kg":"pas de pesée"}</p>
 ${h?`<div class="card"><b>${e[0]} ${h.r}</b><br>Début ${fd(h.ds)} · prévu ${fd(add(h.ds,h.dur))} (${h.dur} j)${h.ext.length?`<br>Prolongée au <b>${fd(fin(h))}</b> : ${h.ext.map(x=>"+"+x.j+" j "+x.t).join(", ")}`:""}<br>${e[1]}<br><a class="lk" target="_blank" rel="noopener" href="${wa(C,msg)}">Rappeler par WhatsApp</a> <button data-do="ics">📅 Ajouter à l’agenda</button>${r?`<button data-do="ouv">Ouvrir la ration</button>`:""}
-<h4>Prolonger</h4>${inp("pj","Jours en plus","number",5,'min="1"')}${inp("pn","Raison (facultatif)")}<button data-do="pr">Prolonger</button>
+<button data-do="pre" class="big">🧮 Préparer la ration suivante</button><h4>Prolonger</h4>${inp("pj","Jours en plus","number",5,'min="1"')}${inp("pn","Raison (facultatif)")}<button data-do="pr">Prolonger</button>
 <h4>Changement de ration</h4>${inp("fd","Date réelle","date",today())}${inp("fk","Poids à cette date (kg)","number","",'min="0"')}<button data-do="ff">Terminer cette ration</button><button data-do="cr">Ajouter son coût aux dépenses</button></div>`:""}
-${!h?`<div class="card"><h4>Démarrer une ration</h4>${R.length?`<select id="nr">${rs}</select>${inp("nd","Date de début","date",today())}${inp("nj","Durée (jours)","number",25,'min="1"')}<button data-do="st">Démarrer</button>`:"<p>Créez d’abord une ration.</p>"}${A.h.length?`<button data-do="su">Préparer la ration suivante</button>`:""}</div>`:""}
+${!h?`<div class="card"><button data-do="pre" class="big">🧮 Préparer la ration</button><h4>Ou utiliser une ration existante</h4>${R.length?`<select id="nr">${rs}</select>${inp("nd","Date de début","date",today())}${inp("nj","Durée (jours)","number",25,'min="1"')}<button data-do="st">Démarrer</button>`:"<p>Créez d’abord une ration.</p>"}${A.h.length?`<button data-do="su">Préparer la ration suivante</button>`:""}</div>`:""}
 ${A.vente?`<div class="card"><b>✔ Vendu le ${fd(A.vente.d)}</b><br>${f(A.vente.m,0)} DH${A.vente.kg?" · "+A.vente.kg+" kg":""}${A.vente.a?" · acheteur : "+A.vente.a:""}<br><button data-do="av">Annuler la vente</button></div>`:`<div class="card"><h4>Enregistrer la vente</h4>${inp("vd","Date de vente","date",today())}${inp("vm","Prix total (DH)","number","",'min="0"')}${inp("vk","Poids à la vente (kg)","number","",'min="0"')}${inp("va","Acheteur (facultatif)")}<button data-do="vv">💰 Enregistrer la vente</button></div>`}${h&&r?`<h3>Distribution</h3><a class="lk" target="_blank" rel="noopener" href="${wa(C,msgJour(C,A,r))}">📲 WhatsApp : صباح وعشية</a>${transition(A,h,r)}`:""}<h3>Pesée</h3>${inp("kd","Date","date",today())}${inp("kk","Poids (kg)","number","",'min="0"')}<button data-do="kg">＋ Pesée</button>
 <h3>Historique</h3>${A.h.filter(x=>x.fin).reverse().map(x=>{const j=diff(x.ds,x.fin),g=x.k0&&x.k1&&j>0?Math.round((x.k1-x.k0)/j*1000):null;return `<p><b>${x.r}</b><br>${fd(x.ds)} → ${fd(x.fin)} · prévu ${x.dur} j, réel ${j} j${g!==null?" · gain réel "+g+" g/j":""}</p>`}).join("")||"<p>Pas encore d’historique.</p>"}<button data-do="da">Supprimer cet animal</button>`}
 const ali=r=>Object.entries(r&&r.ali||{}).filter(([c,q])=>AM[c]&&q>0);
@@ -934,6 +935,20 @@ const conso=(C,c)=>C.a.reduce((t,A)=>{const h=!A.vente&&cur_(A),r=h&&R.find(x=>x
 function stockHTML(C){const codes=[...new Set(C.a.flatMap(A=>{const h=cur_(A),r=h&&R.find(x=>x.n===h.r);return ali(r).map(x=>x[0])}))],S=C.stock||{};
  const L=Object.entries(S).filter(([c])=>AM[c]).map(([c,v])=>{const j=conso(C,c),reste=Math.max(0,v.kg-j*Math.max(0,diff(v.d,today()))),n=j?Math.floor(reste/j):null;return `<p>${n!==null&&n<=7?"🔴":"🟢"} ${esc(AM[c][1])} : ≈ ${f(reste,0)} kg${n!==null?" · "+n+" jours":""}</p>`}).join("");
  return `<h3>Stock d’aliments</h3>${L}${codes.length?`<select id="sa">${opt(codes.map(c=>[c,esc(AM[c][1])]))}</select>${inp("sk","Quantité en stock aujourd’hui (kg)","number","",'min="0"')}<button data-do="sk">Enregistrer le stock</button>`:"<p>Démarrez une ration pour suivre le stock.</p>"}`}
+function agenda(C,A,h){const u=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//la casa//FR\r\nBEGIN:VEVENT\r\nUID:"+id()+"@lacasa\r\nDTSTAMP:"+today().replace(/-/g,"")+"T000000Z\r\nDTSTART;VALUE=DATE:"+fin(h).replace(/-/g,"")+"\r\nSUMMARY:Changer la ration : "+A.n+" ("+C.n+")\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Rappel\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR"],{type:"text/calendar"})),l=document.createElement("a");l.href=u;l.download="ration.ics";l.click();}
+{const or=openRation;openRation=function(i){or(i);let el_=document.getElementById("prep");if(!el_){el_=document.createElement("div");el_.id="prep";$("rv").prepend(el_)}
+ const r=R[i],C=r&&r.pour&&DB.CL.find(x=>x.id===r.pour[0]),A=C&&C.a.find(x=>x.id===r.pour[1]);if(!A||A.h.some(x=>x.r===r.n)){el_.innerHTML="";return}
+ el_.innerHTML=`<div class="card" style="border:2px solid #35a853;border-radius:10px;padding:10px;margin:8px 0"><b>Ration pour ${A.n} (${C.n})</b><br><label>Date de début <input type="date" id="pd" value="${today()}"></label> <label>Durée (jours) <input type="number" id="pdu" min="1" value="25"></label><br><button type="button" id="pok" class="btn2">✔ Enregistrer la ration</button></div>`;
+ document.getElementById("pok").onclick=()=>{const day=document.getElementById("pd").value,dur=Math.round(+document.getElementById("pdu").value);if(!day||!(dur>0))return alert("Saisissez la date et la durée.");
+  if(!Object.values(r.ali).some(q=>q>0))return alert("Ajoutez d’abord les aliments et leurs quantités.");
+  const old=cur_(A);if(old&&day<old.ds)return alert("La date doit suivre le début de la ration en cours.");if(old)old.fin=day;
+  r.n=$("rn").value.trim()||r.n;const h={r:r.n,ds:day,dur,ext:[],k0:A.p.length?A.p[A.p.length-1].kg:0};A.h.push(h);sv();save();el_.innerHTML="";
+  if(confirm("Ration enregistrée. Changement prévu le "+fd(fin(h))+". Ajouter l’alerte à l’agenda du téléphone ?"))agenda(C,A,h);go("cli",C.id,A.id)}}}
+// alerte à l’ouverture
+setTimeout(function alerte(){if(document.getElementById("splash")||document.getElementById("gate"))return setTimeout(alerte,800);
+ const n=DB.CL.reduce((t,C)=>t+C.a.filter(A=>{const h=!A.vente&&cur_(A);return h&&diff(today(),fin(h))<=3}).length,0);if(!n)return;
+ document.body.insertAdjacentHTML("beforeend",`<div id="al" role="alertdialog" style="position:fixed;left:12px;right:12px;bottom:80px;z-index:68;background:#fff;color:#222;border:3px solid #e09a12;border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.35)"><b>🔔 ${n} ration(s) à changer</b><br><button type="button" id="alv">Voir</button> <button type="button" id="alx">Plus tard</button></div>`);
+ const x=()=>document.getElementById("al").remove();document.getElementById("alx").onclick=x;document.getElementById("alv").onclick=()=>{x();hide();H.hidden=false;dash()}},1200);
 const bilanF=L=>{const d=L.filter(x=>x.t==="dep").reduce((t,x)=>t+x.m,0),r=L.filter(x=>x.t==="rev").reduce((t,x)=>t+x.m,0);return `<p>Dépenses <b>${f(d,0)} DH</b> · Revenus <b>${f(r,0)} DH</b> · Marge <b style="color:${r-d<0?"#d03b2c":"#2e9e44"}">${f(r-d,0)} DH</b></p>`};
 let mois="";
 function finances(){const c=view[1]||"",L=DB.F.filter(x=>(!c||x.cl===c)&&(!mois||x.d.startsWith(mois))).sort((a,b)=>b.d.localeCompare(a.d)),C=DB.CL.find(x=>x.id===c);
@@ -944,7 +959,7 @@ ${L.map(x=>{const k=DB.CL.find(y=>y.id===x.cl),a=k&&k.a.find(y=>y.id===x.an);ret
 pg.addEventListener("click",ev=>{const b=ev.target.closest("[data-v],[data-do]");if(!b)return;if(b.dataset.v)return go(...b.dataset.v.split("|"));
  const[k,c,a]=view,C=DB.CL.find(x=>x.id===c),A=C&&C.a.find(x=>x.id===a),h=A&&cur_(A),d=b.dataset.do;
  if(d==="nc"){if(!val("cn"))return alert("Saisissez le nom.");DB.CL.push({id:id(),n:val("cn"),tel:val("ct"),v:val("cv"),a:[],notes:[]})}
- else if(d==="na"){if(!val("an"))return alert("Saisissez la boucle ou le nom.");const kg=num("ak");C.a.push({id:id(),n:val("an"),esp:val("ae"),q:Math.max(1,Math.round(num("aq"))),p:kg?[{d:today(),kg}]:[],h:[]})}
+ else if(d==="na"){if(!val("an"))return alert("Saisissez la boucle ou le nom.");const kg=num("ak");const na=id();C.a.push({id:na,n:val("an"),esp:val("ae"),q:Math.max(1,Math.round(num("aq"))),p:kg?[{d:today(),kg}]:[],h:[]});save();return go("cli",c,na)}
  else if(d==="nn"){if(!val("nt"))return;C.notes.push({d:today(),t:val("nt")})}
  else if(d==="dc"){if(!confirm("Supprimer le client « "+C.n+" » et ses animaux ?"))return;DB.CL=DB.CL.filter(x=>x!==C);view=["cli"]}
  else if(d==="da"){if(!confirm("Supprimer « "+A.n+" » et son historique ?"))return;C.a=C.a.filter(x=>x!==A);view=["cli",c]}
@@ -952,10 +967,15 @@ pg.addEventListener("click",ev=>{const b=ev.target.closest("[data-v],[data-do]")
  else if(d==="pr"){if(!(num("pj")>0))return;h.ext.push({j:Math.round(num("pj")),t:val("pn")})}
  else if(d==="ff"){const day=el("fd").value,kg=num("fk");if(!day||day<h.ds)return alert("La date doit suivre le début.");h.fin=day;if(kg){h.k1=kg;A.p.push({d:day,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}}
  else if(d==="kg"){const kg=num("kk");if(!kg||!el("kd").value)return;A.p.push({d:el("kd").value,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}
- else if(d==="su"){const o=R.find(x=>x.n===A.h.at(-1).r);if(!o)return alert("L’ancienne ration n’existe plus.");const n=JSON.parse(JSON.stringify(o));n.n=A.n+" · ration "+(A.h.length+1)+" ("+C.n+")";n.d=today();if(n.vals&&A.p.length)n.vals.vpv=String(A.p.at(-1).kg);R.push(n);sv();rows();hide();return openRation(R.length-1)}
+ else if(d==="su"){const o=R.find(x=>x.n===A.h.at(-1).r);if(!o)return alert("L’ancienne ration n’existe plus.");const n=JSON.parse(JSON.stringify(o));n.n=A.n+" · ration "+(A.h.length+1)+" ("+C.n+")";n.pour=[c,a];n.d=today();if(n.vals&&A.p.length)n.vals.vpv=String(A.p.at(-1).kg);R.push(n);sv();rows();hide();return openRation(R.length-1)}
+ else if(d==="pre"){const old=A.h.length&&R.find(x=>x.n===A.h.at(-1).r);let n;
+  if(old){n=JSON.parse(JSON.stringify(old));if(n.vals&&A.p.length)n.vals.vpv=String(A.p.at(-1).kg)}
+  else{const[v,cat,kg]={Taurillon:["tv","Taurillon viande",300],Vache:["vl","Vache laitière",600],"Génisse":["ge","Génisse laitière",250],Veau:["ve","Veau d’élevage",80],Mouton:["ag","Agneau à l’engrais",25],Brebis:["br","Brebis allaitante",60]}[A.esp];
+   n={c:cat,v,vals:{[v==="vl"?"pv":"vpv"]:String(A.p.length?A.p.at(-1).kg:kg),[v==="vl"?"eff":"veff"]:String(A.q)},ali:{},cfg:{}}}
+  const base=A.n+" · ration "+(A.h.length+1)+" ("+C.n+")";let nm=base,k=2;while(R.some(x=>x.n===nm))nm=base+" "+k++;n.n=nm;n.d=today();n.pour=[c,a];R.push(n);sv();rows();hide();return openRation(R.length-1)}
  else if(d==="ouv"){hide();return openRation(R.findIndex(x=>x.n===h.r))}
  else if(d==="cr"){const r=R.find(x=>x.n===h.r),j=Math.max(1,diff(h.ds,today())),m=Math.round(cout(r)*A.q*j);if(!m)return alert("Saisissez les prix des aliments dans la ration.");if(!confirm((manque(r)?"Attention : des prix manquent. ":"")+"Ajouter "+m+" DH ("+j+" jours, "+A.q+" tête(s)) aux dépenses ? Vérifiez de ne pas le compter deux fois."))return;DB.F.push({id:id(),d:today(),m,t:"dep",cat:"Aliments",cl:c,an:a})}
- else if(d==="ics"){const u=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//la casa//FR\r\nBEGIN:VEVENT\r\nUID:"+id()+"@lacasa\r\nDTSTAMP:"+today().replace(/-/g,"")+"T000000Z\r\nDTSTART;VALUE=DATE:"+fin(h).replace(/-/g,"")+"\r\nSUMMARY:Changer la ration : "+A.n+" ("+C.n+")\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Rappel\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR"],{type:"text/calendar"})),l=document.createElement("a");l.href=u;l.download="ration.ics";l.click();return}
+ else if(d==="ics"){agenda(C,A,h);return}
  else if(d==="nf"){const m=num("fv");if(!(m>0)||!el("fx").value)return alert("Saisissez la date et le montant.");DB.F.push({id:id(),d:el("fx").value,m,t:el("ft").value,cat:el("fg").value,cl:c||"",an:el("fa")?el("fa").value:""})}
  else if(d==="vv"){const m=num("vm"),day=el("vd").value,kg=num("vk");if(!(m>0)||!day)return alert("Saisissez la date et le prix de vente.");if(!confirm("Enregistrer la vente de « "+A.n+" » à "+m+" DH ?"))return;
   const fid=id();DB.F.push({id:fid,d:day,m,t:"rev",cat:"Vente d’animaux",cl:c,an:a});A.vente={d:day,m,kg,a:val("va"),f:fid};if(kg){A.p.push({d:day,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}if(h){h.fin=day;if(kg)h.k1=kg}}
