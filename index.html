@@ -146,7 +146,7 @@ html[dir=rtl] th,html[dir=rtl] td,html[dir=rtl] .f{text-align:right}
   <div class="f w" style="margin:0 0 8px"><label for="rn">Nom <i>*</i></label><input id="rn" autocomplete="off"></div>
   <div class="f w" style="margin:0 0 8px"><label for="rc">Commentaire</label><input id="rc" autocomplete="off"></div>
   <button class="band" id="s1"></button>
-  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Calculer moins cher</button><label class="sw2">Substitution <select id="sub"><option value="1">avec</option><option value="0">sans</option></select></label><small id="subv" class="hint"></small><label class="sw2">Maximum d’un seul concentré <select id="lmax"><option value="0.3">30 %</option><option value="0.4" selected>40 %</option><option value="0.5">50 %</option><option value="1">sans limite</option></select></label><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
+  <div class="bar2"><button class="btn2" id="aopen">＋ Ajouter un aliment</button><button class="btn2" id="acmv" type="button">＋ Saisir votre CMV</button><button class="btn2 or" id="acalc">Calculer la ration</button><button class="btn2" id="afic">Fiche à imprimer</button><button class="btn2" id="aplan" hidden>Plan par paliers</button><button class="btn2 or" id="acost">Calculer moins cher</button><label class="sw2">Substitution <select id="sub"><option value="1">avec</option><option value="0">sans</option></select></label><small id="subv" class="hint"></small><label class="sw2">Maximum d’un seul concentré <select id="lmax"><option value="0.3">30 %</option><option value="0.4" selected>40 %</option><option value="0.5">50 %</option><option value="1">sans limite</option></select></label><button class="btn3" id="acomp">Comparer les solutions</button><button class="btn3" id="atec">Analyse technique</button><label class="sw2"><input type="checkbox" id="syn-t"> Vue synthétique</label><button class="btn3" id="rsave">Enregistrer</button><button class="btn3" id="rcancel">Annuler</button><button class="btn3" id="rcopy">Copier</button><button class="btn3" id="rclose">Fermer</button></div>
   <div class="dirty" id="dirty" hidden></div>
   <div id="syn" hidden></div>
   <details id="plan" hidden><summary>Plan d’allaitement (tableaux 4.1 et 4.2 du livre INRA 2007)</summary>
@@ -345,6 +345,7 @@ function detFic(r,ids,eff,fac,M,tms){if(!ids.length||!tms)return"";
  if(M){ind.push([UEN()+" par kg de MS",f(M.uf/tms,2)]);if(M.uf)ind.push(["PDI (g) par "+UEN(),f(M.pd/M.uf,0)]);if(M.p)ind.push(["Rapport Ca / P absorbables",f(M.ca/M.p,2)])}
  let h="<h3>Indicateurs de la ration</h3>"+T(["Indicateur","Valeur"],ind);
  if((r.v==="ag"||r.v==="br")&&ids.some(c=>c.startsWith("CMV")))h+='<p><b>⚠ Vérifier le cuivre du CMV : un CMV pour bovins peut intoxiquer les ovins.</b></p>';
+ if(r.v==="ag"||r.v==="br"){const L=fibreOv(r);if(L.length)h+="<h3>Fibre et encombrement</h3>"+T(["Indicateur","Valeur"],L)}
  const dg=diagVG(r,M);if(dg.length)h+="<h3>Diagnostic (INRA 2018)</h3>"+T(["Critère","Ration","Repère","Avis"],dg)+'<p class="hint">'+($("sub").value==="0"?"Encombrement calculé sans la substitution fourrage-concentré : densité énergétique probablement trop favorable.":"Encombrement calculé avec la substitution fourrage-concentré (INRA 2018, équation 19.20).")+'</p>';
  if(r.ali.MIXTX>0)h+="<h3>Préparation du mélange fermier</h3>"+T(["Matière première","kg pour 100 kg","kg / animal / j","kg / troupeau / j"],[["Son de blé tendre",22],["Févrole coloré",20],["Pulpe de betterave",18],["Maïs",16],["Orge",13],["Blé tendre",11]].map(([nm,p])=>[nm,p,f(r.ali.MIXTX*p/100,2),f(r.ali.MIXTX*p/100*eff*fac,1)]));
  h+="<h3>Stock à prévoir (troupeau, kg brut)</h3>"+T(["Aliment","7 jours","30 jours"],ids.map(c=>[AM[c][1],f(r.ali[c]*eff*fac*7,0),f(r.ali[c]*eff*fac*30,0)]));
@@ -914,7 +915,7 @@ function dossier(C){pg.innerHTML=`<button data-v="cli">← Clients</button><h2>$
 ${C.a.map(x=>{const h=cur_(x),e=h&&etat(h);return `<button class="card" data-v="cli|${C.id}|${x.id}"><b>${x.n}</b> · ${x.q>1?x.q+" têtes":x.esp}${x.vente?" · ✔ vendu":""}<br>${h?`${e[0]} ${h.r} · changement le ${fd(fin(h))} (${e[1]})`:"Aucune ration en cours"}</button>`}).join("")}
 <h4>Ajouter</h4>${inp("an","Boucle, nom ou lot")}<select id="ae">${opt([["Taurillon","Taurillon"],["Vache","Vache"],["Génisse","Génisse"],["Veau","Veau"],["Mouton","Mouton / agneau"],["Brebis","Brebis"]])}</select>${inp("aq","Nombre de têtes (1 = individuel)","number",1,'min="1"')}${inp("ak","Poids (kg)","number","",'min="0"')}<button data-do="na">＋ Ajouter</button>
 <h3>Visites et notes</h3>${C.notes.map(x=>`<p>${fd(x.d)} : ${x.t}</p>`).join("")}${inp("nt","Note de visite")}<button data-do="nn">Enregistrer la note</button>
-<h3>Argent</h3>${bilanF(DB.F.filter(x=>x.cl===C.id))}<button data-v="fin|${C.id}">Voir ou ajouter</button><button data-do="dc">Supprimer le client</button>`}
+${stockHTML(C)}<h3>Argent</h3>${bilanF(DB.F.filter(x=>x.cl===C.id))}<button data-v="fin|${C.id}">Voir ou ajouter</button><button data-do="dc">Supprimer le client</button>`}
 function animal(C,A){const h=cur_(A),r=h&&R.find(x=>x.n===h.r),e=h&&etat(h),rs=opt(R.map(x=>[x.n,x.n]));
  const msg=h&&`Bonjour ${C.n}, la ration « ${h.r} » (${A.n}) est à changer le ${fd(fin(h))}.`;
  pg.innerHTML=`<button data-v="cli|${C.id}">← ${C.n}</button><h2>${A.n}</h2><p>${A.esp} · ${A.q} tête(s) · ${A.p.length?"dernier poids "+A.p.at(-1).kg+" kg":"pas de pesée"}</p>
@@ -922,8 +923,16 @@ ${h?`<div class="card"><b>${e[0]} ${h.r}</b><br>Début ${fd(h.ds)} · prévu ${f
 <h4>Prolonger</h4>${inp("pj","Jours en plus","number",5,'min="1"')}${inp("pn","Raison (facultatif)")}<button data-do="pr">Prolonger</button>
 <h4>Changement de ration</h4>${inp("fd","Date réelle","date",today())}${inp("fk","Poids à cette date (kg)","number","",'min="0"')}<button data-do="ff">Terminer cette ration</button><button data-do="cr">Ajouter son coût aux dépenses</button></div>`:""}
 ${!h?`<div class="card"><h4>Démarrer une ration</h4>${R.length?`<select id="nr">${rs}</select>${inp("nd","Date de début","date",today())}${inp("nj","Durée (jours)","number",25,'min="1"')}<button data-do="st">Démarrer</button>`:"<p>Créez d’abord une ration.</p>"}${A.h.length?`<button data-do="su">Préparer la ration suivante</button>`:""}</div>`:""}
-${A.vente?`<div class="card"><b>✔ Vendu le ${fd(A.vente.d)}</b><br>${f(A.vente.m,0)} DH${A.vente.kg?" · "+A.vente.kg+" kg":""}${A.vente.a?" · acheteur : "+A.vente.a:""}<br><button data-do="av">Annuler la vente</button></div>`:`<div class="card"><h4>Enregistrer la vente</h4>${inp("vd","Date de vente","date",today())}${inp("vm","Prix total (DH)","number","",'min="0"')}${inp("vk","Poids à la vente (kg)","number","",'min="0"')}${inp("va","Acheteur (facultatif)")}<button data-do="vv">💰 Enregistrer la vente</button></div>`}<h3>Pesée</h3>${inp("kd","Date","date",today())}${inp("kk","Poids (kg)","number","",'min="0"')}<button data-do="kg">＋ Pesée</button>
+${A.vente?`<div class="card"><b>✔ Vendu le ${fd(A.vente.d)}</b><br>${f(A.vente.m,0)} DH${A.vente.kg?" · "+A.vente.kg+" kg":""}${A.vente.a?" · acheteur : "+A.vente.a:""}<br><button data-do="av">Annuler la vente</button></div>`:`<div class="card"><h4>Enregistrer la vente</h4>${inp("vd","Date de vente","date",today())}${inp("vm","Prix total (DH)","number","",'min="0"')}${inp("vk","Poids à la vente (kg)","number","",'min="0"')}${inp("va","Acheteur (facultatif)")}<button data-do="vv">💰 Enregistrer la vente</button></div>`}${h&&r?`<h3>Distribution</h3><a class="lk" target="_blank" rel="noopener" href="${wa(C,msgJour(C,A,r))}">📲 WhatsApp : صباح وعشية</a>${transition(A,h,r)}`:""}<h3>Pesée</h3>${inp("kd","Date","date",today())}${inp("kk","Poids (kg)","number","",'min="0"')}<button data-do="kg">＋ Pesée</button>
 <h3>Historique</h3>${A.h.filter(x=>x.fin).reverse().map(x=>{const j=diff(x.ds,x.fin),g=x.k0&&x.k1&&j>0?Math.round((x.k1-x.k0)/j*1000):null;return `<p><b>${x.r}</b><br>${fd(x.ds)} → ${fd(x.fin)} · prévu ${x.dur} j, réel ${j} j${g!==null?" · gain réel "+g+" g/j":""}</p>`}).join("")||"<p>Pas encore d’historique.</p>"}<button data-do="da">Supprimer cet animal</button>`}
+const ali=r=>Object.entries(r&&r.ali||{}).filter(([c,q])=>AM[c]&&q>0);
+const msgJour=(C,A,r)=>"السلام "+C.n+"، الراسيون ديال "+A.n+" (لكل راس):\n"+ali(r).map(([c,q])=>"• "+AM[c][1]+" : "+f(q/2,2)+" كلغ فالصباح + "+f(q/2,2)+" كلغ فالعشية").join("\n")+"\nالما ديما موجود.";
+function transition(A,h,r){const i=A.h.indexOf(h),old=i>0&&R.find(x=>x.n===A.h[i-1].r);if(!old||old===r)return"";const codes=[...new Set([...ali(old),...ali(r)].map(x=>x[0]))];
+ return `<h4>Transition sur 12 jours (kg par tête et par jour)</h4><div style="overflow-x:auto"><table style="width:100%"><tr><th>Aliment</th><th>J1–4</th><th>J5–8</th><th>J9–12</th><th>Ensuite</th></tr>${codes.map(c=>`<tr><td>${esc(AM[c]?AM[c][1]:c)}</td>${[.25,.5,.75,1].map(p=>`<td>${f((old.ali[c]||0)*(1-p)+(r.ali[c]||0)*p,2)}</td>`).join("")}</tr>`).join("")}</table></div><p><small>Repère pratique. Ralentissez en cas de refus, de diarrhée ou de ballonnement.</small></p>`}
+const conso=(C,c)=>C.a.reduce((t,A)=>{const h=!A.vente&&cur_(A),r=h&&R.find(x=>x.n===h.r);return t+(r&&r.ali[c]||0)*A.q},0);
+function stockHTML(C){const codes=[...new Set(C.a.flatMap(A=>{const h=cur_(A),r=h&&R.find(x=>x.n===h.r);return ali(r).map(x=>x[0])}))],S=C.stock||{};
+ const L=Object.entries(S).filter(([c])=>AM[c]).map(([c,v])=>{const j=conso(C,c),reste=Math.max(0,v.kg-j*Math.max(0,diff(v.d,today()))),n=j?Math.floor(reste/j):null;return `<p>${n!==null&&n<=7?"🔴":"🟢"} ${esc(AM[c][1])} : ≈ ${f(reste,0)} kg${n!==null?" · "+n+" jours":""}</p>`}).join("");
+ return `<h3>Stock d’aliments</h3>${L}${codes.length?`<select id="sa">${opt(codes.map(c=>[c,esc(AM[c][1])]))}</select>${inp("sk","Quantité en stock aujourd’hui (kg)","number","",'min="0"')}<button data-do="sk">Enregistrer le stock</button>`:"<p>Démarrez une ration pour suivre le stock.</p>"}`}
 const bilanF=L=>{const d=L.filter(x=>x.t==="dep").reduce((t,x)=>t+x.m,0),r=L.filter(x=>x.t==="rev").reduce((t,x)=>t+x.m,0);return `<p>Dépenses <b>${f(d,0)} DH</b> · Revenus <b>${f(r,0)} DH</b> · Marge <b style="color:${r-d<0?"#d03b2c":"#2e9e44"}">${f(r-d,0)} DH</b></p>`};
 let mois="";
 function finances(){const c=view[1]||"",L=DB.F.filter(x=>(!c||x.cl===c)&&(!mois||x.d.startsWith(mois))).sort((a,b)=>b.d.localeCompare(a.d)),C=DB.CL.find(x=>x.id===c);
@@ -950,6 +959,7 @@ pg.addEventListener("click",ev=>{const b=ev.target.closest("[data-v],[data-do]")
  else if(d==="vv"){const m=num("vm"),day=el("vd").value,kg=num("vk");if(!(m>0)||!day)return alert("Saisissez la date et le prix de vente.");if(!confirm("Enregistrer la vente de « "+A.n+" » à "+m+" DH ?"))return;
   const fid=id();DB.F.push({id:fid,d:day,m,t:"rev",cat:"Vente d’animaux",cl:c,an:a});A.vente={d:day,m,kg,a:val("va"),f:fid};if(kg){A.p.push({d:day,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}if(h){h.fin=day;if(kg)h.k1=kg}}
  else if(d==="av"){if(!confirm("Annuler la vente et retirer ce revenu ?"))return;DB.F=DB.F.filter(x=>x.id!==A.vente.f);delete A.vente}
+ else if(d==="sk"){const kg=num("sk");if(el("sk").value===""||kg<0)return;C.stock=C.stock||{};C.stock[el("sa").value]={kg,d:today()}}
  else if(d==="df"){if(!confirm("Supprimer cette ligne ?"))return;DB.F=DB.F.filter(x=>x.id!==b.dataset.i)}
  save();draw()});
 // Accueil en tableau de bord
@@ -970,6 +980,27 @@ el("bar").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;const k=
  if(k==="cli"||k==="fin")return go(k);hide();el("nav").classList.remove("on");
  if(k==="home"){H.hidden=false;dash()}else if(k==="out")el("tools").hidden=false;else showList()};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-herd],[data-tools],[data-go]"))pg.hidden=true})}
+
+// Ovins : fibre (NDF) et encombrement en matière sèche
+function fibreOv(r){let ms=0,mf=0,nd=0,ndf=0;const miss=[];Object.entries(r.ali||{}).forEach(([c,q])=>{const a=AM[c];if(!a||!(q>0)||a[2]==="m")return;const m=q*a[3]/100;ms+=m;if(a[2]==="f")mf+=m;if(a[14]==null)miss.push(a[1]);else{nd+=m*a[14];if(a[2]==="f")ndf+=m*a[14]}});
+ if(!ms)return[];const b=besVG(r.v),na=miss.length?"donnée absente : "+miss.map(esc).join(", "):null;
+ return[...uemRows(r),["NDF de la ration (g/kg MS)",na||f(nd/ms,0)],["dont NDF des fourrages (g/kg MS)",na||f(ndf/ms,0)],["Fourrages (% de la matière sèche)",f(mf/ms*100,0)+" %"],["Matière sèche / capacité (kg)",f(ms,2)+(b&&b.ci?" / "+f(b.ci,2)+" ("+f(ms/b.ci*100,0)+" %)":"")]]}
+function showFibre(){const r=R[cur];if(!r)return;let el=$("fib");if(!el){el=document.createElement("div");el.id="fib";$("bil").before(el)}
+ const L=(r.v==="ag"||r.v==="br")?fibreOv(r):[];el.innerHTML=L.length?`<div style="border:1px solid var(--line);border-left:5px solid #35a853;border-radius:10px;padding:8px;margin:8px 0"><b>Fibre et encombrement (ovins)</b>${Object.keys(r.ali).some(c=>c.startsWith("CMV"))?`<p style="color:#d03b2c"><b>⚠ CMV bovin : vérifiez sa teneur en cuivre avant de le donner aux ovins.</b></p>`:""}<br><small>L’encombrement des concentrés (substitution) n’est pas compté.</small>${L.map(([a,v])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${a}</span><b>${v}</b></div>`).join("")}</div>`:""}
+{const b2=bilan;bilan=function(){b2();showFibre()}}
+
+// UEM des fourrages (tables INRA 2018, chapitre 25) et écrans ovins sans les données bovines
+const UEM={FP0020:2.41,FP0060:2.47,FP0090:2.30,FF3330:1.20,FF3350:1.23,FF3450:1.34,FF0700:1.30,FF0710:1.48,FF0720:1.25,FE4720:1.28,FE4710:1.28,FR0010:.91};
+const ovin=()=>{const v=catNow();return v==="ag"||v==="br"},bovinSeul=a=>a[0]==="MIXTX"||a[2]==="l";
+function uemRows(r){let t=0;const L=[],miss=[];Object.entries(r.ali||{}).forEach(([c,q])=>{const a=AM[c];if(!a||a[2]!=="f"||!(q>0))return;if(!UEM[c]){miss.push(a[1]);return}const u=q*a[3]/100*UEM[c];t+=u;L.push([esc(a[1])+" ("+f(UEM[c],2)+" UEM/kg MS)",f(u,2)+" UEM"])});
+ if(!L.length&&!miss.length)return[];const b=r.v==="br"&&besVG(r.v),cap=b&&b.ci?b.ci*1.23:0;
+ L.push(["Encombrement des fourrages"+(cap?" / capacité":""),miss.length?"UEM absente : "+miss.map(esc).join(", "):f(t,2)+(cap?" / "+f(cap,2)+" UEM ("+f(t/cap*100,0)+" %)":" UEM")]);return L}
+function ovinUI(){const o=ovin(),l=document.querySelector('input[name=at][value=l]');if(l){l.parentNode.hidden=o;l.parentNode.style.display=o?"none":"";if(o&&l.checked)document.querySelector('input[name=at][value=f]').checked=true}}
+{const fa=fillA;fillA=function(){ovinUI();fa();if(ovin())document.querySelectorAll('#atb tr[data-a]').forEach(tr=>{const a=AM[tr.dataset.a];if(a&&bovinSeul(a))tr.remove()})}}
+{const ss=setSpecies;setSpecies=function(x){ss(x);const h=(q,v)=>document.querySelectorAll(q).forEach(e=>e.style.display=v?"none":"");h('#tools [data-t=bov]',x==="ovin");h('#tools [data-t=ov]',x==="vache"||x==="taureau")}
+ document.querySelectorAll("#home [data-sp]").forEach(b=>b.onclick=()=>setSpecies(b.dataset.sp));document.getElementById("spall").onclick=()=>setSpecies(null)}
+
+$("acmv").onclick=()=>{$("aopen").click();const m=document.querySelector('input[name=at][value=m]');m.checked=true;fillA();$("mnew").click();$("mn_n").focus()};
 </script>
 </body>
 </html>
