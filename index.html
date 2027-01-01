@@ -895,7 +895,7 @@ T.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id!=="
 // Clients, suivi des rations par animal, dépenses et revenus, accueil et barre du bas
 {const LOGO=(document.querySelector("#splash img")||{}).src||"icon-192.png";
 let DB={CL:[],F:[]};try{const j=clean(JSON.parse(localStorage.getItem("rat_clients")));if(j)DB=j}catch(x){}
-const save=()=>{try{localStorage.setItem("rat_clients",JSON.stringify(DB))}catch(x){alert("Enregistrement impossible : exportez une sauvegarde.")}};
+const U=[];let AV=JSON.stringify(DB);const save=()=>{const n=JSON.stringify(DB);if(n!==AV){U.push(AV);if(U.length>20)U.shift();AV=n}try{localStorage.setItem("rat_clients",n)}catch(x){alert("Enregistrement impossible : exportez une sauvegarde.")}};
 window.suivi={get:()=>DB,set:j=>{if(j&&Array.isArray(j.CL)){DB=j;save()}}};
 const el=i=>document.getElementById(i),val=i=>clean(el(i).value.trim()),num=i=>+el(i).value||0,id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const add=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},diff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5),fd=d=>d?d.split("-").reverse().join("/"):"";
@@ -906,7 +906,7 @@ document.body.insertAdjacentHTML("beforeend",'<div id="pg" hidden></div><nav id=
 const pg=el("pg");let view=["cli"];
 const hide=()=>["home","herd","tools","pg"].forEach(i=>{if(el(i))el(i).hidden=true});
 function go(...v){view=v;hide();el("nav").classList.remove("on");pg.hidden=false;draw();pg.scrollTop=0}
-function draw(){const[k,c,a]=view,C=DB.CL.find(x=>x.id===c),A=C&&C.a.find(x=>x.id===a);
+function draw(){if(U.length)setTimeout(()=>{if(!pg.hidden&&!el("undo"))pg.insertAdjacentHTML("afterbegin",'<button type="button" id="undo" data-do="undo">↩ Annuler la dernière action</button>')},0);const[k,c,a]=view,C=DB.CL.find(x=>x.id===c),A=C&&C.a.find(x=>x.id===a);
  if(k==="fin")return finances();
  if(A)return animal(C,A);
  if(C)return dossier(C);
@@ -915,7 +915,7 @@ function draw(){const[k,c,a]=view,C=DB.CL.find(x=>x.id===c),A=C&&C.a.find(x=>x.i
 const wa=(C,t)=>{let n=C.tel.replace(/\D/g,"");if(n.startsWith("0"))n="212"+n.slice(1);return "https://wa.me/"+n+"?text="+encodeURIComponent(t)};
 function dossier(C){pg.innerHTML=`<button data-v="cli">← Clients</button><h2>${C.n}</h2><p>${C.v}<br>${C.tel?`<a class="lk" href="tel:${C.tel}">📞 ${C.tel}</a> <a class="lk" target="_blank" rel="noopener" href="${wa(C,"Bonjour "+C.n)}">WhatsApp</a>`:""}</p><h3>Animaux et lots</h3>
 ${C.a.map(x=>{const h=cur_(x),e=h&&etat(h);return `<button class="card" data-v="cli|${C.id}|${x.id}"><b>${x.n}</b> · ${x.q>1?x.q+" têtes":x.esp}${x.vente?" · ✔ vendu":""}<br>${h?`${e[0]} ${h.r} · changement le ${fd(fin(h))} (${e[1]})`:"Aucune ration en cours"}</button>`}).join("")}
-<h4>Ajouter</h4>${inp("an","Boucle, nom ou lot")}<select id="ae">${opt([["Taurillon","Taurillon"],["Vache","Vache"],["Génisse","Génisse"],["Veau","Veau"],["Mouton","Mouton / agneau"],["Brebis","Brebis"]])}</select>${inp("aq","Nombre de têtes (1 = individuel)","number",1,'min="1"')}${inp("ak","Poids (kg)","number","",'min="0"')}<button data-do="na">＋ Ajouter</button>
+<h4>Ajouter</h4>${inp("an","Boucle, nom ou lot")}<select id="ae">${opt([["Taurillon","Taurillon"],["Vache","Vache"],["Génisse","Génisse"],["Veau","Veau"],["Mouton","Mouton / agneau"],["Brebis","Brebis"]])}</select>${inp("aq","Nombre de têtes (1 = individuel)","number",1,'min="1"')}${inp("ak","Poids moyen par tête à l’achat (kg)","number","",'min="0"')}${inp("ap","Prix d’achat total du lot (DH)","number","",'min="0"')}<p id="pmk"></p><button data-do="na">＋ Ajouter</button>
 <h3>Visites et notes</h3>${C.notes.map(x=>`<p>${fd(x.d)} : ${x.t}</p>`).join("")}${inp("nt","Note de visite")}<button data-do="nn">Enregistrer la note</button>
 ${stockHTML(C)}<h3>Argent</h3>${bilanF(DB.F.filter(x=>x.cl===C.id))}<button data-v="fin|${C.id}">Voir ou ajouter</button><button data-do="dc">Supprimer le client</button>`}
 function animal(C,A){const h=cur_(A),r=h&&R.find(x=>x.n===h.r),e=h&&etat(h),rs=opt(R.map(x=>[x.n,x.n]));
@@ -925,8 +925,8 @@ ${h?`<div class="card"><b>${e[0]} ${h.r}</b><br>Début ${fd(h.ds)} · prévu ${f
 <button data-do="pre" class="big">🧮 Préparer la ration suivante</button><h4>Prolonger</h4>${inp("pj","Jours en plus","number",5,'min="1"')}${inp("pn","Raison (facultatif)")}<button data-do="pr">Prolonger</button>
 <h4>Changement de ration</h4>${inp("fd","Date réelle","date",today())}${inp("fk","Poids à cette date (kg)","number","",'min="0"')}<button data-do="ff">Terminer cette ration</button><button data-do="cr">Ajouter son coût aux dépenses</button></div>`:""}
 ${!h?`<div class="card"><button data-do="pre" class="big">🧮 Préparer la ration</button><h4>Ou utiliser une ration existante</h4>${R.length?`<select id="nr">${rs}</select>${inp("nd","Date de début","date",today())}${inp("nj","Durée (jours)","number",25,'min="1"')}<button data-do="st">Démarrer</button>`:"<p>Créez d’abord une ration.</p>"}${A.h.length?`<button data-do="su">Préparer la ration suivante</button>`:""}</div>`:""}
-${A.vente?`<div class="card"><b>✔ Vendu le ${fd(A.vente.d)}</b><br>${f(A.vente.m,0)} DH${A.vente.kg?" · "+A.vente.kg+" kg":""}${A.vente.a?" · acheteur : "+A.vente.a:""}<br><button data-do="av">Annuler la vente</button></div>`:`<div class="card"><h4>Enregistrer la vente</h4>${inp("vd","Date de vente","date",today())}${inp("vm","Prix total (DH)","number","",'min="0"')}${inp("vk","Poids à la vente (kg)","number","",'min="0"')}${inp("va","Acheteur (facultatif)")}<button data-do="vv">💰 Enregistrer la vente</button></div>`}${h&&r?`<h3>Distribution</h3><a class="lk" target="_blank" rel="noopener" href="${wa(C,msgJour(C,A,r))}">📲 WhatsApp : صباح وعشية</a>${transition(A,h,r)}`:""}<h3>Pesée</h3>${inp("kd","Date","date",today())}${inp("kk","Poids (kg)","number","",'min="0"')}<button data-do="kg">＋ Pesée</button>
-<h3>Historique</h3>${A.h.filter(x=>x.fin).reverse().map(x=>{const j=diff(x.ds,x.fin),g=x.k0&&x.k1&&j>0?Math.round((x.k1-x.k0)/j*1000):null;return `<p><b>${x.r}</b><br>${fd(x.ds)} → ${fd(x.fin)} · prévu ${x.dur} j, réel ${j} j${g!==null?" · gain réel "+g+" g/j":""}</p>`}).join("")||"<p>Pas encore d’historique.</p>"}<button data-do="da">Supprimer cet animal</button>`}
+${A.vente?`<div class="card"><b>✔ Vendu le ${fd(A.vente.d)}</b><br>${f(A.vente.m,0)} DH${A.vente.kg?" · "+A.vente.kg+" kg":""}${A.vente.a?" · acheteur : "+A.vente.a:""}<br><button data-do="av">Annuler la vente</button></div>`:`<div class="card"><h4>Enregistrer la vente</h4>${inp("vd","Date de vente","date",today())}${inp("vm","Prix total (DH)","number","",'min="0"')}${inp("vk","Poids à la vente (kg)","number","",'min="0"')}${inp("va","Acheteur (facultatif)")}<button data-do="vv">💰 Enregistrer la vente</button></div>`}${h&&r?`<h3>Distribution</h3><a class="lk" target="_blank" rel="noopener" href="${wa(C,msgJour(C,A,r))}">📲 WhatsApp : صباح وعشية</a>${transition(A,h,r)}`:""}${revient(C,A)}<h3>Pesée</h3>${inp("kd","Date","date",today())}${inp("kk","Poids (kg)","number","",'min="0"')}<button data-do="kg">＋ Pesée</button>
+<h3>Corriger</h3>${corrections(A)}<h3>Historique</h3>${A.h.filter(x=>x.fin).reverse().map(x=>{const j=diff(x.ds,x.fin),g=x.k0&&x.k1&&j>0?Math.round((x.k1-x.k0)/j*1000):null;return `<p><b>${x.r}</b><br>${fd(x.ds)} → ${fd(x.fin)} · prévu ${x.dur} j, réel ${j} j${g!==null?" · gain réel "+g+" g/j":""}</p>`}).join("")||"<p>Pas encore d’historique.</p>"}<button data-do="da">Supprimer cet animal</button>`}
 const ali=r=>Object.entries(r&&r.ali||{}).filter(([c,q])=>AM[c]&&q>0);
 const msgJour=(C,A,r)=>"السلام "+C.n+"، الراسيون ديال "+A.n+" (لكل راس):\n"+ali(r).map(([c,q])=>"• "+AM[c][1]+" : "+f(q/2,2)+" كلغ فالصباح + "+f(q/2,2)+" كلغ فالعشية").join("\n")+"\nالما ديما موجود.";
 function transition(A,h,r){const i=A.h.indexOf(h),old=i>0&&R.find(x=>x.n===A.h[i-1].r);if(!old||old===r)return"";const codes=[...new Set([...ali(old),...ali(r)].map(x=>x[0]))];
@@ -949,6 +949,24 @@ setTimeout(function alerte(){if(document.getElementById("splash")||document.getE
  const n=DB.CL.reduce((t,C)=>t+C.a.filter(A=>{const h=!A.vente&&cur_(A);return h&&diff(today(),fin(h))<=3}).length,0);if(!n)return;
  document.body.insertAdjacentHTML("beforeend",`<div id="al" role="alertdialog" style="position:fixed;left:12px;right:12px;bottom:80px;z-index:68;background:#fff;color:#222;border:3px solid #e09a12;border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.35)"><b>🔔 ${n} ration(s) à changer</b><br><button type="button" id="alv">Voir</button> <button type="button" id="alx">Plus tard</button></div>`);
  const x=()=>document.getElementById("al").remove();document.getElementById("alx").onclick=x;document.getElementById("alv").onclick=()=>{x();hide();H.hidden=false;dash()}},1200);
+const pj=(A,d)=>{let al=0,miss=false;A.h.forEach(h=>{const end=h.fin&&h.fin<d?h.fin:d,j=Math.max(0,diff(h.ds,end));if(!j)return;const r=R.find(x=>x.n===h.r),cj=h.cj||cout(r);if(!cj||(!h.cj&&manque(r)))miss=true;al+=cj*A.q*j});
+ const au=DB.F.filter(x=>x.an===A.id&&x.t==="dep"&&x.cat!=="Aliments"&&x.cat!=="Achat d’animaux"&&x.d<=d).reduce((t,x)=>t+x.m,0),ac=A.achat?A.achat.m:0;return{ac,al,au,tot:ac+al+au,miss}};
+function revient(C,A){if(!A.achat)return `<h3>Prix de revient</h3><p>Saisissez l’achat pour le calculer.</p><button data-do="eac">✏️ Saisir le prix d’achat</button>`;
+ const W=[{d:A.achat.d,kg:A.achat.kg},...A.p.filter(x=>x.d>A.achat.d)].filter(x=>x.kg>0);if(!W.length)return `<p>Ajoutez le poids d’achat.</p><button data-do="eac">✏️ Modifier l’achat</button>`;
+ const L=W.map(w=>({...w,...pj(A,w.d)})),l=L[L.length-1],pkg=l.tot/(l.kg*A.q),gain=(l.kg-W[0].kg)*A.q,pv=+A.pv||0;
+ return `<h3>Prix de revient</h3><div class="card"><b style="font-size:20px">${f(pkg,2)} DH / kg vif</b><br>au ${fd(l.d)}, ${f(l.kg,0)} kg × ${A.q}<br>Achat ${f(l.ac,0)} + aliment ${f(l.al,0)} + soins et autres ${f(l.au,0)} = <b>${f(l.tot,0)} DH</b>${gain>0?`<br>Coût du kg gagné : ${f((l.tot-l.ac)/gain,2)} DH`:""}${pv?`<br>Marge estimée à ${f(pv,2)} DH/kg : <b>${f(pv*l.kg*A.q-l.tot,0)} DH</b>`:""}${L.some(x=>x.miss)?'<p style="color:#d03b2c">⚠ Prix d’aliments manquants : le coût est sous-estimé.</p>':""}</div>
+ <table style="width:100%"><tr><th>Date</th><th>kg</th><th>Coût cumulé</th><th>DH/kg</th></tr>${L.map(x=>`<tr><td>${fd(x.d)}</td><td>${f(x.kg,0)}</td><td>${f(x.tot,0)}</td><td>${f(x.tot/(x.kg*A.q),2)}</td></tr>`).join("")}</table><button data-do="eac">✏️ Modifier l’achat</button><button data-do="epv">Prix de vente prévu (DH/kg)</button>`}
+function corrections(A){const b=(d,i,t)=>`<p>${t} <button data-do="${d}" data-i="${i}">✏️</button></p>`;
+ return A.h.map((h,i)=>b("eh",i,`Ration ${esc(h.r)} : début ${fd(h.ds)}, ${h.dur} j${h.fin?", terminée le "+fd(h.fin):""}`)+h.ext.map((x,j)=>b("ex",i+":"+j,`↳ prolongation +${x.j} j`)).join("")).join("")+A.p.map((x,i)=>b("ep",i,`Pesée ${fd(x.d)} : ${x.kg} kg`)).join("")||"<p>Rien à corriger.</p>"}
+// saisies de correction (null = annulé)
+const dem=(t,v)=>prompt(t,v??""),dnum=(t,v)=>{const x=dem(t,v);if(x===null)return null;const n=parseFloat(x.replace(",","."));return n>=0?n:null};
+const ddate=(t,v)=>{const x=dem(t+" (JJ/MM/AAAA)",v?fd(v):"");if(x===null)return null;const m=x.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m){if(x.trim())alert("Date non reconnue.");return x.trim()?null:""}const iso=m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"),dt=new Date(iso+"T12:00:00Z");if(isNaN(dt)||dt.toISOString().slice(0,10)!==iso){alert("Cette date n’existe pas.");return null}return iso};
+function corriger(d,i,C,A){
+ if(d==="eh"){const h=A.h[i],ds=ddate("Date de début",h.ds);if(!ds)return;const du=dnum("Durée prévue en jours",h.dur);if(!du)return;let fi=h.fin;if(h.fin){fi=ddate("Date de fin (laisser vide = ration toujours en cours)",h.fin);if(fi===null)return}if(fi&&fi<ds)return alert("La fin doit suivre le début.");if(!fi&&h.fin&&cur_(A))return alert("Une autre ration est déjà en cours.");h.ds=ds;h.dur=Math.round(du);if(fi)h.fin=fi;else{delete h.fin;delete h.cj}}
+ else if(d==="ex"){const[a,b]=i.split(":").map(Number),n=dnum("Jours de prolongation (0 pour supprimer)",A.h[a].ext[b].j);if(n===null)return;if(n)A.h[a].ext[b].j=Math.round(n);else A.h[a].ext.splice(b,1)}
+ else if(d==="ep"){const p=A.p[i],n=dnum("Poids en kg (0 pour supprimer)",p.kg);if(n===null)return;if(!n)return void A.p.splice(i,1);const day=ddate("Date de la pesée",p.d);if(!day)return;p.kg=n;p.d=day;A.p.sort((x,y)=>x.d.localeCompare(y.d))}
+ else if(d==="epv"){const n=dnum("Prix de vente prévu, DH par kg vif",A.pv);if(n!==null)A.pv=n}
+ else{const o=A.achat||{},m=dnum("Prix d’achat total (DH)",o.m);if(!m)return;const kg=dnum("Poids moyen par tête à l’achat (kg)",o.kg||A.p[0]?.kg);if(!kg)return;const day=ddate("Date d’achat",o.d||today());if(!day)return;const fid=o.f||id();A.achat={m,kg,d:day,f:fid};DB.F=DB.F.filter(x=>x.id!==fid);DB.F.push({id:fid,d:day,m,t:"dep",cat:"Achat d’animaux",cl:C.id,an:A.id})}}
 const bilanF=L=>{const d=L.filter(x=>x.t==="dep").reduce((t,x)=>t+x.m,0),r=L.filter(x=>x.t==="rev").reduce((t,x)=>t+x.m,0);return `<p>Dépenses <b>${f(d,0)} DH</b> · Revenus <b>${f(r,0)} DH</b> · Marge <b style="color:${r-d<0?"#d03b2c":"#2e9e44"}">${f(r-d,0)} DH</b></p>`};
 let mois="";
 function finances(){const c=view[1]||"",L=DB.F.filter(x=>(!c||x.cl===c)&&(!mois||x.d.startsWith(mois))).sort((a,b)=>b.d.localeCompare(a.d)),C=DB.CL.find(x=>x.id===c);
@@ -959,13 +977,13 @@ ${L.map(x=>{const k=DB.CL.find(y=>y.id===x.cl),a=k&&k.a.find(y=>y.id===x.an);ret
 pg.addEventListener("click",ev=>{const b=ev.target.closest("[data-v],[data-do]");if(!b)return;if(b.dataset.v)return go(...b.dataset.v.split("|"));
  const[k,c,a]=view,C=DB.CL.find(x=>x.id===c),A=C&&C.a.find(x=>x.id===a),h=A&&cur_(A),d=b.dataset.do;
  if(d==="nc"){if(!val("cn"))return alert("Saisissez le nom.");DB.CL.push({id:id(),n:val("cn"),tel:val("ct"),v:val("cv"),a:[],notes:[]})}
- else if(d==="na"){if(!val("an"))return alert("Saisissez la boucle ou le nom.");const kg=num("ak");const na=id();C.a.push({id:na,n:val("an"),esp:val("ae"),q:Math.max(1,Math.round(num("aq"))),p:kg?[{d:today(),kg}]:[],h:[]});save();return go("cli",c,na)}
+ else if(d==="na"){if(!val("an"))return alert("Saisissez la boucle ou le nom.");const kg=num("ak");const na=id();C.a.push({id:na,n:val("an"),esp:val("ae"),q:Math.max(1,Math.round(num("aq"))),p:kg?[{d:today(),kg}]:[],h:[]});const pa=num("ap");if(pa>0){const nv=C.a[C.a.length-1],fid=id();nv.achat={m:pa,kg,d:today(),f:fid};DB.F.push({id:fid,d:today(),m:pa,t:"dep",cat:"Achat d’animaux",cl:c,an:na})}save();return go("cli",c,na)}
  else if(d==="nn"){if(!val("nt"))return;C.notes.push({d:today(),t:val("nt")})}
  else if(d==="dc"){if(!confirm("Supprimer le client « "+C.n+" » et ses animaux ?"))return;DB.CL=DB.CL.filter(x=>x!==C);view=["cli"]}
  else if(d==="da"){if(!confirm("Supprimer « "+A.n+" » et son historique ?"))return;C.a=C.a.filter(x=>x!==A);view=["cli",c]}
  else if(d==="st"){if(!el("nd").value||!(num("nj")>0))return;A.h.push({r:el("nr").value,ds:el("nd").value,dur:Math.round(num("nj")),ext:[],k0:A.p.at(-1)?.kg||0})}
  else if(d==="pr"){if(!(num("pj")>0))return;h.ext.push({j:Math.round(num("pj")),t:val("pn")})}
- else if(d==="ff"){const day=el("fd").value,kg=num("fk");if(!day||day<h.ds)return alert("La date doit suivre le début.");h.fin=day;if(kg){h.k1=kg;A.p.push({d:day,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}}
+ else if(d==="ff"){const day=el("fd").value,kg=num("fk");if(!day||day<h.ds)return alert("La date doit suivre le début.");h.fin=day;h.cj=cout(R.find(x=>x.n===h.r));if(kg){h.k1=kg;A.p.push({d:day,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}}
  else if(d==="kg"){const kg=num("kk");if(!kg||!el("kd").value)return;A.p.push({d:el("kd").value,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}
  else if(d==="su"){const o=R.find(x=>x.n===A.h.at(-1).r);if(!o)return alert("L’ancienne ration n’existe plus.");const n=JSON.parse(JSON.stringify(o));n.n=A.n+" · ration "+(A.h.length+1)+" ("+C.n+")";n.pour=[c,a];n.d=today();if(n.vals&&A.p.length)n.vals.vpv=String(A.p.at(-1).kg);R.push(n);sv();rows();hide();return openRation(R.length-1)}
  else if(d==="pre"){const old=A.h.length&&R.find(x=>x.n===A.h.at(-1).r);let n;
@@ -981,6 +999,8 @@ pg.addEventListener("click",ev=>{const b=ev.target.closest("[data-v],[data-do]")
   const fid=id();DB.F.push({id:fid,d:day,m,t:"rev",cat:"Vente d’animaux",cl:c,an:a});A.vente={d:day,m,kg,a:val("va"),f:fid};if(kg){A.p.push({d:day,kg});A.p.sort((x,y)=>x.d.localeCompare(y.d))}if(h){h.fin=day;if(kg)h.k1=kg}}
  else if(d==="av"){if(!confirm("Annuler la vente et retirer ce revenu ?"))return;DB.F=DB.F.filter(x=>x.id!==A.vente.f);delete A.vente}
  else if(d==="sk"){const kg=num("sk");if(el("sk").value===""||kg<0)return;C.stock=C.stock||{};C.stock[el("sa").value]={kg,d:today()}}
+ else if(d==="undo"){if(!U.length)return;DB=JSON.parse(U.pop());AV=JSON.stringify(DB);try{localStorage.setItem("rat_clients",AV)}catch(x){}el("undo").remove();return draw()}
+ else if(["eh","ex","ep","eac","epv"].includes(d)){corriger(d,d==="ex"?b.dataset.i:+b.dataset.i,C,A)}
  else if(d==="df"){if(!confirm("Supprimer cette ligne ?"))return;DB.F=DB.F.filter(x=>x.id!==b.dataset.i)}
  save();draw()});
 // Accueil en tableau de bord
@@ -995,6 +1015,7 @@ function dash(){const due=[];DB.CL.forEach(C=>C.a.forEach(A=>{const h=cur_(A);if
  const n={vache:0,taureau:0,ovin:0};DB.CL.forEach(C=>C.a.forEach(A=>n[A.esp==="Taurillon"?"taureau":A.esp==="Mouton"||A.esp==="Brebis"?"ovin":"vache"]+=A.vente?0:A.q));
  H.querySelectorAll("[data-sp]").forEach(b=>{let s=b.querySelector("small");if(!s){s=document.createElement("small");b.appendChild(s)}s.textContent=n[b.dataset.sp]+" têtes"});
  el("dash").innerHTML=(due.length?`<h3>Rations à changer</h3>${due.map(([C,A,h])=>`<button class="card" data-v="cli|${C.id}|${A.id}">${etat(h)[0]} <b>${C.n}</b> · ${A.n}<br><small>${etat(h)[1]}</small></button>`).join("")}`:"")+`<h3>Mes dernières rations</h3>${R.map((r,i)=>[r,i]).slice(-2).reverse().map(([r,i])=>`<button class="card" data-r="${i}"><b>${esc(r.n)}</b><br><small>${r.c}</small></button>`).join("")}${m}<h3>Accès rapides</h3><div class="q"><button data-herd>⚖️ Peser</button><button data-t2="mkb">🛒 Marché</button><button data-t2="ia">🤖 Assistant</button><button data-tools>🧰 Outils</button></div>`}
+pg.addEventListener("input",()=>{const o=el("pmk");if(!o)return;const q=Math.max(1,num("aq")),kg=num("ak"),m=num("ap");o.textContent=kg>0&&m>0?"Prix moyen d’achat : "+f(m/(kg*q),2)+" DH / kg vif":""});
 H.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-r],[data-t2]");if(!b)return;if(b.dataset.v)go(...b.dataset.v.split("|"));else if(b.dataset.r){hide();openRation(+b.dataset.r)}else{hide();el("tools").hidden=false;const t=b.dataset.t2;(t==="mkb"?el("mkb"):document.querySelector('#tools [data-t="ia"]')).click()}});
 new MutationObserver(()=>{if(!H.hidden)dash()}).observe(H,{attributes:true,attributeFilter:["hidden"]});dash();
 el("bar").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;const k=b.dataset.b;el("dlg").hidden=true;
